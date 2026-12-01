@@ -177,10 +177,16 @@ export const board: {
       },
       {
         name: "Asad",
+        image: "/exec_images/asad.jpg",
         role: "Mechanical Captain",
       },
       {
         name: "Vivek",
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Abheek",
+        image: "/exec_images/abheek.jpg",
         role: "Mechanical Captain",
       },
     ],
@@ -195,10 +201,12 @@ export const board: {
       },
       {
         name: "Kaushik C",
+        image: "/exec_images/kaushik.jpg",
         role: "Field Design Captain",
       },
       {
         name: "Arjun",
+        image: "/exec_images/arjun.jpg",
         role: "Safety & Organization Captain",
       },
     ],
@@ -216,11 +224,13 @@ export const board: {
         role: "Electrical Captain",
       },
       {
-        name: "Advait",
+        name: "Advaith",
+        image: "/exec_images/advaith.jpg",
         role: "Electrical Captain",
       },
       {
         name: "Ahaan",
+        image: "/exec_images/ahaan.jpg",
         role: "Electrical Captain",
       },
     ],
@@ -235,6 +245,7 @@ export const board: {
       },
       {
         name: "Kriday",
+        image: "/exec_images/kriday.jpg",
         role: "Programming Captain",
       },
     ],
@@ -244,6 +255,7 @@ export const board: {
     members: [
       {
         name: "Aryan Mittal",
+        image: "/exec_images/aryan.jpg",
         role: "Operations Programming Manager",
       },
       {
@@ -258,14 +270,17 @@ export const board: {
       },
       {
         name: "Ibrahim Ahmad",
+        image: "/exec_images/ibrahim.jpg",
         role: "Operations Manager",
       },
       {
         name: "Arya Vora",
+        image: "/exec_images/arya.jpg",
         role: "PR Manager",
       },
       {
         name: "Aadi",
+        image: "/exec_images/aadi.jpg",
         role: "Mentoring Liaison",
       },
     ],

@@ -66,6 +66,7 @@ Mechanical:
 - Dhairya P — Mechanical Captain
 - Asad — Mechanical Captain
 - Vivek — Mechanical Captain
+- Abheek — Mechanical Captain
 
 Field Design, Safety & Organization:
 - Mandar Padole — Field Design Captain
@@ -75,7 +76,7 @@ Field Design, Safety & Organization:
 Electrical:
 - Olivia — Electrical Captain
 - Advik — Electrical Captain
-- Advait — Electrical Captain
+- Advaith — Electrical Captain
 - Ahaan — Electrical Captain
 
 Programming:
