@@ -2,6 +2,7 @@ import * as React from "react"
 import { Search } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
+import { Lightbox } from "@/components/site/Lightbox"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
 import { galleryImages } from "@/data/gallery"
@@ -37,11 +38,13 @@ function GalleryImage({
   alt,
   caption,
   date,
+  onOpen,
 }: {
   src: string
   alt: string
   caption: string
   date: string
+  onOpen: () => void
 }) {
   return (
     <div className="group bg-card border-border/60 hover:border-border relative overflow-hidden rounded-2xl border transition-colors">
@@ -50,6 +53,8 @@ function GalleryImage({
           src={src}
           alt={alt}
           loading="lazy"
+          width={960}
+          height={720}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {/* Touch screens have no hover, so below md the caption is
@@ -65,6 +70,14 @@ function GalleryImage({
             {date}
           </p>
         </div>
+        {/* The whole tile opens the photo. A covering button rather
+            than a wrapping one: headings cannot sit inside a button. */}
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`Open photo: ${alt}`}
+          className="focus-visible:ring-ring/70 absolute inset-0 cursor-zoom-in rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-inset"
+        />
       </div>
     </div>
   )
@@ -74,6 +87,8 @@ export function GalleryPage() {
   const [searchQuery, setSearchQuery] = React.useState("")
   const [selectedYear, setSelectedYear] = React.useState("All Years")
   const [selectedMonth, setSelectedMonth] = React.useState("All Months")
+  /** Index into filteredImages of the photo open in the lightbox. */
+  const [openIndex, setOpenIndex] = React.useState<number | null>(null)
 
   const filteredImages = React.useMemo(() => {
     return galleryImages.filter((image) => {
@@ -160,13 +175,14 @@ export function GalleryPage() {
 
           {filteredImages.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredImages.map((image) => (
+              {filteredImages.map((image, i) => (
                 <GalleryImage
                   key={image.id}
                   src={image.src}
                   alt={image.alt}
                   caption={image.caption}
                   date={image.date}
+                  onOpen={() => setOpenIndex(i)}
                 />
               ))}
             </div>
@@ -182,6 +198,8 @@ export function GalleryPage() {
           )}
         </div>
       </section>
+
+      <Lightbox images={filteredImages} index={openIndex} onIndexChange={setOpenIndex} />
     </div>
   )
 }

@@ -103,7 +103,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Join the team", href: "/join" },
       { label: "Become a sponsor", href: "/sponsors" },
-      { label: "Contact us", href: "/#contact" },
+      { label: "Contact us", href: "/info#contact" },
     ],
   },
   {
@@ -146,7 +146,9 @@ export function Footer() {
           <div>
             <img
               src="/logo-icon.png"
-              alt="The Warhawks — Team 2554"
+              alt="The Warhawks, Team 2554"
+              width={65}
+              height={38}
               className="h-7 w-auto object-contain"
             />
             <p className="text-muted-foreground mt-5 max-w-xs text-sm text-pretty">
@@ -236,9 +238,13 @@ export function Footer() {
               fontWeight="800"
               fontSize="270"
               letterSpacing="-0.04em"
-              fill="none"
+              // Stroke first, then a background fill on top: Inter's
+              // variable glyphs have overlapping contours, and a bare
+              // stroke draws every one of them inside the digits.
+              fill="var(--background)"
+              paintOrder="stroke"
               stroke="color-mix(in oklch, var(--c-season) 60%, transparent)"
-              strokeWidth="2.5"
+              strokeWidth="5"
             >
               {team.number}
             </text>

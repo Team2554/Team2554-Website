@@ -31,11 +31,11 @@ export function AwardsPage() {
 
             <div className="border-l pl-5">
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Fourteen moments that mark the work—from a rookie season to the teams and
-                students recognized today.
+                Every award the team and its students have earned, from our
+                rookie season to today.
               </p>
               <p className="mt-4 text-sm text-muted-foreground/70">
-                <span className="mono">{firstYear}—{latestYear}</span> · {awards.length} entries
+                <span className="mono">{firstYear}–{latestYear}</span> · {awards.length} entries
               </p>
             </div>
           </Reveal>
@@ -61,7 +61,7 @@ export function AwardsPage() {
                     {award.name}
                     {award.person ? (
                       <span className="font-normal text-muted-foreground">
-                        {" "}— {award.person}
+                        , {award.person}
                       </span>
                     ) : null}
                   </p>

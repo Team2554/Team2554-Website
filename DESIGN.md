@@ -3,9 +3,6 @@
 The design system for this site. It governs `src/index.css` and everything in
 `src/components/`. If code and this file disagree, one of them is a bug.
 
-Full rationale and review history:
-`~/.gstack/projects/aadibhatia/aadibhatia-master-design-20260825-155122.md`
-
 **Direction:** Schematic Monochrome. Near-black, hairline-structured, numeral-led,
 with a technical-drawing framing language that a robotics team has actually
 earned. Reviewed by `/plan-design-review` on 2026-08-25.
@@ -19,7 +16,7 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
 2. **Hairlines are the structure.** 1px white at 8%. Card borders, in-card
    dividers, section separators, container-edge rails.
    `--card` vs `--background` is **1.06:1** — surfaces have no luminance
-   separation, so a border is not optional on `<Panel>`. Without it the panel
+   separation, so a border is not optional on a card. Without it the card
    does not look flat, it disappears.
 3. **Color is rationed to meaning.** The team accent `--team` (`#15803D`) marks
    identity and action: the primary CTA, section index marks, accent text and
@@ -30,8 +27,8 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
 4. **Cards have no shadow, no gradient, no glow.** Icon tiles are flat dark
    rounded squares with a plain icon. Never a gradient tile. One sanctioned
    exception lives outside any card: `.cta-glow`, a near-subliminal radial
-   pool of `--team` behind the closing-CTA buttons (14% at the core, gone by
-   70%). It marks the ask; it appears nowhere else.
+   pool of `--team` behind the hero robot and the closing-CTA buttons (18%
+   at the core, gone by about 70%). It marks the ask; it appears nowhere else.
 5. **Every panel leads with a number**, set large, heavy, and `tabular-nums`.
 6. **Pills carry metadata** — rounded-full, hairline, 12px.
 7. **Buttons come in a matched pair** — light primary, dark hairline secondary,
@@ -86,13 +83,12 @@ Measured contrast (WCAG, sRGB) — all pass AA for body text:
 
 ## Type
 
-Two pinned faces, both self-hosted via `@fontsource`. **No fallback chains** —
-the mono in particular must not vary by platform.
+One face, self-hosted via `@fontsource`: **Inter Variable**. It carries
+display, headings and body.
 
-- **Display** (headline, `<Stat>` numerals, the `2554` anchor): a tight grotesk.
-- **Body**: Inter.
-- **Mono**: reserved for **tabular numerals only** — years, countdown digits,
-  spec values, the class code. Never for labels or running text.
+- **Mono** (`.mono`) uses the system monospace stack and is reserved for
+  **tabular numerals only**: years, spec values. Never for labels or running
+  text.
 
 **The micro-caps eyebrow is retired.** The 11px all-caps letterspaced mono
 label (eyebrows, pills, metadata) read as boilerplate "AI dashboard" texture
@@ -117,66 +113,65 @@ puts **distinctive** words in white and the generic phrase in
 
 ## Space & breakpoints
 
-4px base: 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128. Section padding 96px mobile
-/ 128px desktop. Container max 1120px, gutter 24px.
+4px base: 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128. Container `max-w-6xl`
+(1152px), gutter 24px.
 
 ```
-sm  640px   Rail hides below this
-md  768px   Hero goes single-column; composition below the copy
-lg  1024px  Team masthead regains role column; Sponsors 2 -> 3 columns
-xl  1280px  Container reaches 1120px and stops
+sm  640px   Sponsor strip becomes one row; board grid goes 2 -> 3 columns
+md  768px   Gallery captions switch from always-on to hover
+lg  1024px  Full nav replaces the menu sheet; board grid 4 columns; About splits go two-column
 ```
 
-## The five primitives
+## Components
 
-`src/components/schematic/` — these *are* the system. Anything that looks like a
-card, a chip, or a stat must go through them.
+- `src/components/site/` holds the page sections (Hero, Nav, Footer, About,
+  Awards, Stats, SponsorStrip, ClosingCta, RobotStage, Lightbox, ImageSlot,
+  Reveal, Seo, Hawk).
+- `src/components/ui/` holds the generic primitives (Button, Input, Sheet).
 
-| Component | Job |
-|---|---|
-| `<Rail>` | Container-edge hairlines + 45°-rotated diamond nodes. Takes an explicit inset and sits OUTSIDE the text column — below ~1168px the container is gutter-bound and a rail "at the edge" lands on the text. `aria-hidden`. |
-| `<Panel>` | The card. Border is mandatory (see rule 2). No shadow. Takes `tilt` (−11° to +9°) and `scale` (0.8–1.1) for the hero orbit — composition-level only, never per-section decoration. |
-| `<Stat>` | Numeral + label + optional delta + optional pill. |
-| `<Pill>` | Metadata chip. Variants: default, tag, delta. |
-| `<LogoRow>` | Desaturated sponsor logo strip, brightening on hover. Logos are being collected; falls back to set names as type until they land. |
-| ~~`<IconTile>`~~ | **Cut** — no consumer. The rule survives: never a gradient icon tile, anywhere. |
-
-The system is five primitives. `<Connector>` was specified and cut — static SVG paths cannot know panel
-positions and rendered as stray marks. Do not reintroduce without measured
-anchors and a `ResizeObserver`.
+There is no separate card or chip library. Anything that looks like a card
+follows rules 2 and 4: a 1px border is mandatory, and there is no shadow,
+gradient or glow. `<ClosingCta>` is the one closing ask every page ends on;
+pass it two lines and the page's pair of buttons.
 
 ## Pages
 
-The site is four routes, not one scroll. Everything used to live on the front
-page, which meant the front page argued for nothing in particular.
+Nine routes. The front page argues for one thing; everything else has its own
+page.
 
 | Route | Job |
 |---|---|
-| `/` | Who we are, why it matters, what we build. Nothing else. |
-| `/journey` | How a season runs, the four subteams, the full award history. |
-| `/team` | The executive board. |
+| `/` | Who we are, the newest awards, the ask. |
+| `/about` | The team's story, its history, and the four subteams. |
+| `/team` | The executive board and past presidents. |
+| `/awards` | The full award history. |
 | `/press` | Every article, each linked to the real thing. |
+| `/sponsors` | Who backs us and how to become a sponsor. |
+| `/gallery` | Photos, searchable and filterable by date; a photo opens full-size. |
+| `/join` | Recruiting status. |
+| `/info` | Every link and contact in one place. |
 
-Client-side routing (`react-router-dom`, `BrowserRouter`). Static hosts need an
-SPA fallback: `public/_redirects` covers Netlify, `vercel.json` covers Vercel,
-and the build copies `index.html` to `404.html` for GitHub Pages.
+Routes are listed in `src/lib/seo.ts` and prerendered to static HTML at build
+time (`scripts/prerender.mjs`); React Router takes over in the browser. The
+build also writes `404.html` and `sitemap.xml`.
 
-## Section layouts (each avoids one named slop pattern)
+## Section layouts
 
-| Section | Page | Audience | Job | Layout (not this) |
+| Section | Page | Audience | Job | Layout |
 |---|---|---|---|---|
-| Hero | `/` | both | Identify + two paths | **Wordmark**: the full Warhawks wordmark centred on an empty canvas, two actions beneath (solid `--team` primary + hairline secondary), sponsor marquee below the rule. The orbit of photo tiles was cut 2026-09-21 — it crowded the fold; the photos live on in the sections below. |
-| Awards | `/` | sponsor | Credibility | The five newest awards as a ledger, linking to the full history on `/awards` |
-| Sponsors | `/sponsors` | sponsor | Who backs us | Logo strip + name table on its own page; the front page carries only the strip inside About |
-| Join | `/` | recruit | Convert | Last section, promoted out of 8th place |
-| Season arc | `/journey` | recruit | Show the work | Numbered ledger rows (not 5 icon cards) |
-| Subteams | `/journey` | recruit | Show the craft | Numbered ledger rows (not 4 icon cards) |
-| Awards | `/journey` | sponsor | Credibility | Year-grouped ledger (not badge tiles) |
-| Board | `/team` | both | Names and faces | Masthead credits table (not an avatar grid) |
-| Press | `/press` | sponsor | Credibility | Year-grouped ledger, one hairline per item, every one linked out (not image cards) |
-| Footer | all | both | Complete index | Masthead columns under an oversized `2554` |
+| Hero | `/` | both | Identify + two paths | The Warhawks wordmark and two actions (solid `--team` primary + hairline secondary) over the robot drawing. |
+| About | `/` | both | Who we are | Sponsor strip, a two-tone statement, the team photo. |
+| Stats | `/` | sponsor | Scale at a glance | Four numerals in a hairline-ruled row, every one derived from `data/site.ts`. |
+| Awards | `/` | sponsor | Credibility | The five newest awards as a ledger, linking to `/awards`. |
+| Closing CTA | every page | both | Convert | `<ClosingCta>`: two lines, two pill buttons. |
+| Story, history, subteams | `/about` | recruit | Show the work | Split rows: heading left, lead and copy right. |
+| Awards | `/awards` | sponsor | Credibility | Full ledger, newest first. |
+| Board | `/team` | both | Names and faces | Portrait grid per group, then past presidents in ruled columns. |
+| Press | `/press` | sponsor | Credibility | Year-grouped ledger, one hairline per item, every one linked out. |
+| Sponsors | `/sponsors` | sponsor | Who backs us | Logo strip, then a name table for sponsors without a logo. |
+| Footer | all | both | Complete index | Link columns over an oversized outlined `2554`. |
 
-Nav keeps four plain links plus a primary **Join** button in the accent green —
+Nav keeps six plain links plus a primary **Join** button in the accent green —
 no index numbers on the links (a menu is not a numbered run), and no team
 number beside the logo (the wordmark already carries it). The old red
 recruiting CTA is retired: every call to action is `--team` green, so action
@@ -191,15 +186,47 @@ the derived figures survived the change, the chart did not.)
 
 ## Motion
 
-150ms hover, 200ms hero entrance, `cubic-bezier(0.16, 1, 0.3, 1)`. Exactly one
-entrance animation, once. Everything else is hover/focus.
-`prefers-reduced-motion` disables all of it.
+One piece of motion is the centrepiece: the hero robot. Everything else stays
+quiet so it reads as the one moving thing on the page.
+
+- **Hero robot.** Draws in once on load, turns slowly, follows a sideways drag
+  or the arrow keys, and raises its elevator as the page scrolls.
+- **Hero copy.** Rises in once (500ms, staggered).
+- **Sections below the fold** fade up once as they scroll in (`<Reveal>`, 600ms).
+- **Stat numerals** count up once when they scroll in.
+- **Page changes** cross-fade (140ms out, 280ms in) through the View
+  Transitions API where the browser has it.
+- Hover and focus changes take 150ms.
+
+All easing is `cubic-bezier(0.16, 1, 0.3, 1)`. Under `prefers-reduced-motion`
+the robot holds still (it still turns when dragged), numerals show their final
+value, and reveals and page transitions are off. Do not add per-card hover
+effects or more entrance animations; they are what makes a page look generated.
+
+## The hero robot
+
+`src/components/site/robot/scene.ts`, mounted by `<RobotStage>`.
+
+- It is a hairline drawing, not a render: `--muted-foreground` lines for
+  structure, the accent green only for parts that move (wheels, the elevator's
+  moving stage, the scorer's rollers). Faces are filled with `--background` so
+  hidden lines stay hidden. No lighting, no textures, no shadows.
+- three.js is fetched with `import()` after the page is idle. It must never be
+  imported at the top level of anything the pages import, or it lands in the
+  main bundle and the prerender.
+- The model is an estimate built from photos of the 2025 robot. The caption
+  under it says so. **To use real CAD:** export the robot as a `.glb`, put it in
+  `public/models/`, and replace `buildRobot()` with a `GLTFLoader` that draws
+  each mesh's edges the same way. Keep the caption honest about which robot it
+  is.
+- Without WebGL the stage removes itself and the hero is the wordmark and
+  buttons.
 
 ## Accessibility
 
 - All text tokens clear AA (table above). Never rely on color alone.
 - `:focus-visible` ring on every interactive element.
-- `<Rail>` decoration is `aria-hidden`.
+- Decorative elements (the backglow, the footer numeral) are `aria-hidden`.
 - Touch targets ≥44px.
 - One `h1`, section `h2`s, logical heading order.
 - Empty states **hide their section** rather than announce absence.
@@ -221,5 +248,3 @@ couldn't.
    `--muted-foreground`.** Never inverted. `THE` is gray; `WARHAWKS` is white.
 5. **Nothing on the site carries a drop shadow.** (The one exception used to
    be the hero's `2554` tile; it was cut with the orbit on 2026-09-21.)
-
-Locked hero: `~/.gstack/projects/aadibhatia/designs/hero-anchor-20260825/APPROVED-hero.html`

@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
 import { sectionColor, sponsors, sponsorship, team } from "@/data/site"
@@ -77,57 +78,33 @@ export function SponsorsPage() {
             </ul>
           </Reveal>
 
-          {/* Closing CTA. The tier wall is gone — the packet PDF is the
-              canonical tier list, and the page ends on one clear ask
-              instead of six cards of dollar ranges. */}
-          <Reveal className="relative py-24 text-center sm:py-40">
-            {/* Backglow. One soft pool of the team green rising behind
-                the buttons — kept far below attention-grabbing: 14%
-                accent at the core, gone by 70% of the ellipse. */}
-            <div
-              aria-hidden
-              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-            />
-            {/* Sized so each sentence holds ONE line — two lines total.
-                The clamp ceiling is deliberately below what the column
-                could fit; the break is the composition. */}
-            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Help build the future.
-              <br />
-              Become a sponsor today.
-            </h2>
-            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                className="rounded-full px-7"
-                render={
-                  <a
-                    href={`mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
-                      "Sponsorship enquiry — FRC Team 2554"
-                    )}`}
-                  />
-                }
-              >
-                Contact Us
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                className="rounded-full px-7"
-                render={
-                  <a
-                    href={sponsorship.packetUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  />
-                }
-              >
-                Sponsorship Packet
-              </Button>
-            </div>
-          </Reveal>
+          {/* The packet PDF is the canonical tier list, so the page ends
+              on one ask rather than repeating the tiers. */}
+          <ClosingCta lines={["Help build the future.", "Become a sponsor today."]}>
+            <Button
+              size="lg"
+              nativeButton={false}
+              className="rounded-full px-7"
+              render={
+                <a
+                  href={`mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
+                    "Sponsorship enquiry: FRC Team 2554"
+                  )}`}
+                />
+              }
+            >
+              Contact Us
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              nativeButton={false}
+              className="rounded-full px-7"
+              render={<a href={sponsorship.packetUrl} target="_blank" rel="noreferrer" />}
+            >
+              Sponsorship Packet
+            </Button>
+          </ClosingCta>
         </div>
       </section>
     </>

@@ -48,7 +48,7 @@ There are no tests. Run `npm run build` before you commit. It fails on type erro
 - Follow `DESIGN.md`: near-black background, 1px hairlines, the team green (`--team`) only for meaning, no gradients or shadows on cards.
 - Add a page by adding it to `routes` in `src/lib/seo.ts` and to the router in `src/App.tsx`. Prerendering and the sitemap pick it up automatically.
 - `sitemap.xml` is generated at build time. Don't commit one to `public/`.
-- Exec photos go in `public/exec_images/<firstname>.png`, referenced from `board` in `src/data/site.ts`. A member with no `image` shows their initials.
+- Exec photos go in `public/exec_images/<firstname>.jpg` (480px wide, under ~100 KB), referenced from `board` in `src/data/site.ts`. A member with no `image` shows their initials.
 - Wrap animated sections in `<Reveal>`.
 - Match the code around your change: 2-space indent, no semicolons, double quotes, and short comments that explain why.
 

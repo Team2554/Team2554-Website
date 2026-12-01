@@ -27,7 +27,7 @@ export function Awards() {
             to="/awards"
             className="text-muted-foreground hover:text-foreground group -my-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
           >
-            See the coverage
+            All awards
             <ArrowUpRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
@@ -45,7 +45,7 @@ export function Awards() {
                 <p className="font-medium tracking-tight text-pretty">
                   {a.name}
                   {a.person ? (
-                    <span className="font-normal text-muted-foreground"> — {a.person}</span>
+                    <span className="font-normal text-muted-foreground">, {a.person}</span>
                   ) : null}
                 </p>
                 <p className="text-sm text-muted-foreground sm:text-right">{a.event}</p>

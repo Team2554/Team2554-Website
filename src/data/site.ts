@@ -19,9 +19,11 @@ export const team = {
   program: "FIRST Robotics Competition",
   district: "FIRST Mid-Atlantic",
   rookieYear: 2008,
+  /** Most recent season played. Bump it each January at kickoff. */
+  latestSeason: 2026,
   tagline: "Building tomorrow's engineers today.",
   intro:
-    "The Warhawks — John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
+    "The Warhawks are John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
   location: "Edison, NJ",
   email: "jpsrobotics@gmail.com",
   hackathonUrl: "https://hackjps.org",
@@ -30,7 +32,7 @@ export const team = {
 }
 
 /** Seasons competed, inclusive of the rookie year. */
-export const seasonsCompeted = 2026 - team.rookieYear + 1
+export const seasonsCompeted = team.latestSeason - team.rookieYear + 1
 
 // ─────────────────────────────────────────────────────────────
 // Routes. `nav` drives the header and the footer.
@@ -90,7 +92,7 @@ export const awards: {
   },
   {
     year: 2025,
-    name: "2nd Place — District Event Finalist",
+    name: "2nd Place, District Event Finalist",
     event: "FMA District Seneca Event",
   },
   { year: 2025, name: "Quality Award", event: "FMA District Seneca Event" },
@@ -177,10 +179,16 @@ export const board: {
       },
       {
         name: "Asad",
+        image: "/exec_images/asad.jpg",
         role: "Mechanical Captain",
       },
       {
         name: "Vivek",
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Abheek",
+        image: "/exec_images/abheek.jpg",
         role: "Mechanical Captain",
       },
     ],
@@ -195,10 +203,12 @@ export const board: {
       },
       {
         name: "Kaushik C",
+        image: "/exec_images/kaushik.jpg",
         role: "Field Design Captain",
       },
       {
         name: "Arjun",
+        image: "/exec_images/arjun.jpg",
         role: "Safety & Organization Captain",
       },
     ],
@@ -216,11 +226,13 @@ export const board: {
         role: "Electrical Captain",
       },
       {
-        name: "Advait",
+        name: "Advaith",
+        image: "/exec_images/advaith.jpg",
         role: "Electrical Captain",
       },
       {
         name: "Ahaan",
+        image: "/exec_images/ahaan.jpg",
         role: "Electrical Captain",
       },
     ],
@@ -235,6 +247,7 @@ export const board: {
       },
       {
         name: "Kriday",
+        image: "/exec_images/kriday.jpg",
         role: "Programming Captain",
       },
     ],
@@ -244,6 +257,7 @@ export const board: {
     members: [
       {
         name: "Aryan Mittal",
+        image: "/exec_images/aryan.jpg",
         role: "Operations Programming Manager",
       },
       {
@@ -258,14 +272,17 @@ export const board: {
       },
       {
         name: "Ibrahim Ahmad",
+        image: "/exec_images/ibrahim.jpg",
         role: "Operations Manager",
       },
       {
         name: "Arya Vora",
+        image: "/exec_images/arya.jpg",
         role: "PR Manager",
       },
       {
         name: "Aadi",
+        image: "/exec_images/aadi.jpg",
         role: "Mentoring Liaison",
       },
     ],
@@ -446,7 +463,7 @@ export const sponsorship = {
   ],
   /** Straight from the packet — non-cash help counts. */
   inKindNote:
-    "Non-monetary contributions count too. If your organisation would rather give materials, machining, or expertise, tell us — it may qualify for a higher sponsorship level.",
+    "Non-monetary contributions count too. If your organisation would rather give materials, machining, or expertise, tell us. It may qualify for a higher sponsorship level.",
 }
 
 // ─────────────────────────────────────────────────────────────

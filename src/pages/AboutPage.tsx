@@ -2,25 +2,22 @@ import * as React from "react"
 import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
+import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor, seasonsCompeted, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 /**
- * /about — laid out 1:1 after linear.app/about:
+ * /about: a headline, a full-width team photo, then split sections
+ * (heading left, bold lead and small copy right) for our story, our
+ * history, and each subteam.
  *
- *   Big two-line headline + one small muted line
- *   Full-width photo (their video slot → our team photo)
- *   Split sections: heading left, bold lead + small copy right
- *     — Our story, Our history, then one per subteam
- *   Closing CTA (site pattern)
- *
- * Subteam copy is carried from the previous site; history facts come
- * from the award data, so nothing here is unsourced.
+ * Subteam copy is carried from the previous site. History facts match
+ * the award data in data/site.ts; update both together.
  */
 
-/** One Linear-style split: heading on the left, a bold lead and
- *  small muted paragraphs on the right. */
+/** One split row: heading on the left, a bold lead and small muted
+ *  paragraphs on the right. */
 function Split({
   heading,
   media,
@@ -98,15 +95,12 @@ export function AboutPage() {
       <Seo page="about" />
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
-          {/* Headline: two lines, then ONE small muted sentence —
-              the reference's masthead exactly. */}
           <Reveal>
             <h1 className="cta-display max-w-2xl text-[clamp(1.9rem,3.8vw,2.9rem)]">
               Building tomorrow's engineers today
             </h1>
           </Reveal>
 
-          {/* The full-width media slot — their video, our team. */}
           <Reveal delay={80} className="mt-12 sm:mt-16">
             {/* Cropped a touch shorter than 16:9; the crop is anchored
                 low (65%) so it eats the wall above the group and keeps
@@ -114,6 +108,8 @@ export function AboutPage() {
             <img
               src="/og-image.jpg"
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
+              width={1440}
+              height={1080}
               className="aspect-[4/3] w-full rounded-lg border object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>
@@ -123,7 +119,7 @@ export function AboutPage() {
               heading="Our story"
               lead={
                 <>
-                  We're the Warhawks — Team {team.number}, the robotics team
+                  We're the Warhawks, Team {team.number}, the robotics team
                   at {team.school} in {team.location}.
                 </>
               }
@@ -146,7 +142,7 @@ export function AboutPage() {
               heading="Our history"
               lead={
                 <>
-                  We've been at this since 2008 — {seasonsCompeted} straight
+                  We've been at this since {team.rookieYear}: {seasonsCompeted} straight
                   seasons in the {team.district} district.
                 </>
               }
@@ -187,6 +183,8 @@ export function AboutPage() {
                     src={s.image}
                     alt={`The ${s.name} subteam at work`}
                     loading="lazy"
+                    width={960}
+                    height={640}
                     className="aspect-[3/2] w-full max-w-md rounded-lg border object-cover"
                   />
                 }
@@ -207,37 +205,28 @@ export function AboutPage() {
             ))}
           </div>
 
-          {/* Closing CTA — same pattern as the other pages. */}
-          <Reveal className="relative border-t py-24 text-center sm:py-40">
-            <div
-              aria-hidden
-              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-            />
-            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Sound like your kind of thing?
-              <br />
-              Come build with us.
-            </h2>
-            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                className="rounded-full px-7"
-                render={<Link to="/join" />}
-              >
-                Join the Team
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                className="rounded-full px-7"
-                render={<Link to="/team" />}
-              >
-                Meet the Team
-              </Button>
-            </div>
-          </Reveal>
+          <ClosingCta
+            className="border-t"
+            lines={["Sound like your kind of thing?", "Come build with us."]}
+          >
+            <Button
+              size="lg"
+              nativeButton={false}
+              className="rounded-full px-7"
+              render={<Link to="/join" />}
+            >
+              Join the Team
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              nativeButton={false}
+              className="rounded-full px-7"
+              render={<Link to="/team" />}
+            >
+              Meet the Team
+            </Button>
+          </ClosingCta>
         </div>
       </section>
     </div>

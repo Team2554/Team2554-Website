@@ -26,7 +26,7 @@ import {
 /** Canonical origin. No trailing slash. */
 export const SITE_URL = "https://jpsrobotics2554.org"
 
-export const SITE_NAME = `${team.name} — FRC Team ${team.number}`
+export const SITE_NAME = `${team.name} | FRC Team ${team.number}`
 
 /** 1440×1080 team photo; every route uses it for link previews. */
 export const OG_IMAGE = {
@@ -78,7 +78,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   about: {
     path: "/about",
     title: `About the Warhawks | FRC Team ${team.number} at ${school}`,
-    description: `Who the Warhawks are: ${school}'s FIRST Robotics team in ${place}, competing since ${team.rookieYear} across ${seasonsCompeted} seasons with four subteams — Mechanical, Electrical, Programming, and Operations.`,
+    description: `Who the Warhawks are: ${school}'s FIRST Robotics team in ${place}, competing since ${team.rookieYear} across ${seasonsCompeted} seasons with four subteams: Mechanical, Electrical, Programming, and Operations.`,
     pageType: "AboutPage",
     label: "About",
     changefreq: "monthly",
@@ -171,7 +171,7 @@ function organization() {
   return {
     "@type": ["Organization", "SportsTeam"],
     "@id": ORG_ID,
-    name: `FRC Team ${team.number} — ${team.name}`,
+    name: `FRC Team ${team.number}, ${team.name}`,
     alternateName: [
       `Team ${team.number}`,
       "The Warhawks",
@@ -310,7 +310,7 @@ function routeNodes(key: RouteKey): unknown[] {
               "@type": "Event",
               name: `${a.name} (${a.year})`,
               description: a.person
-                ? `${a.name}, ${a.event} — ${a.person}`
+                ? `${a.name}, ${a.event}, ${a.person}`
                 : `${a.name}, ${a.event}`,
               startDate: String(a.year),
               organizer: { "@id": ORG_ID },

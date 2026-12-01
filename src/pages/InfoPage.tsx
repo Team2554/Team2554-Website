@@ -21,14 +21,14 @@ type InfoLink = {
   linkLabel: string
 }
 
-const groups: { title: string; links: InfoLink[] }[] = [
+const groups: { title: string; id?: string; links: InfoLink[] }[] = [
   {
     title: "The program",
     links: [
       {
         title: "FIRST Robotics Competition",
         description:
-          "The program we compete in — a new game every January, a robot six weeks later.",
+          "The program we compete in. A new game every January, a robot six weeks later.",
         href: "https://www.firstinspires.org/robotics/frc",
         external: true,
         linkLabel: "firstinspires.org",
@@ -49,7 +49,7 @@ const groups: { title: string; links: InfoLink[] }[] = [
       {
         title: "Hack JPS",
         description:
-          "Our annual student hackathon — build and ship a project over one weekend.",
+          "Our annual student hackathon. Build and ship a project over one weekend.",
         href: "https://hackjps.org",
         external: true,
         linkLabel: "hackjps.org",
@@ -57,7 +57,7 @@ const groups: { title: string; links: InfoLink[] }[] = [
       {
         title: "Sponsorship packet",
         description:
-          "The tiers, the benefits, and what sponsorship pays for — as a PDF.",
+          "The tiers, the benefits, and what sponsorship pays for, as a PDF.",
         href: sponsorship.packetUrl,
         external: true,
         linkLabel: "View the PDF",
@@ -92,6 +92,8 @@ const groups: { title: string; links: InfoLink[] }[] = [
   },
   {
     title: "Get in touch",
+    // Target of the "Contact us" links (/info#contact).
+    id: "contact",
     links: [
       {
         title: "Email the team",
@@ -101,10 +103,11 @@ const groups: { title: string; links: InfoLink[] }[] = [
         linkLabel: team.email,
       },
       {
-        title: "Contact form",
-        description: "Or write to us straight from the site.",
-        href: "/#contact",
-        linkLabel: "Open the form",
+        title: "Sponsorship questions",
+        description: "For sponsors and donations.",
+        href: `mailto:${sponsorship.contactEmail}`,
+        external: true,
+        linkLabel: sponsorship.contactEmail,
       },
     ],
   },
@@ -152,7 +155,7 @@ export function InfoPage() {
               Info & links
             </h1>
             <p className="text-muted-foreground mt-4 max-w-2xl text-lg text-pretty">
-              Everything worth bookmarking — the program, our events, and
+              Everything worth bookmarking: the program, our events, and
               where to find us.
             </p>
           </Reveal>
@@ -162,7 +165,7 @@ export function InfoPage() {
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
           {groups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} id={group.id} className="scroll-mt-24">
               <Reveal>
                 <h2 className="eyebrow accent-text">{group.title}</h2>
               </Reveal>

@@ -12,6 +12,9 @@ type ImageSlotProps = {
   label?: React.ReactNode
   rounded?: string
   className?: string
+  /** Intrinsic pixel size of `src`, so the browser knows the ratio before load. */
+  width?: number
+  height?: number
   /**
    * "cover" fills the slot and crops — right for photos. "contain"
    * fits the whole mark inside with a little breathing room, which is
@@ -34,6 +37,8 @@ export function ImageSlot({
   label,
   rounded = "rounded-xl",
   className,
+  width = 640,
+  height = 640,
   fit = "cover",
 }: ImageSlotProps) {
   return (
@@ -50,8 +55,8 @@ export function ImageSlot({
           src={src}
           alt={alt}
           loading="lazy"
-          width={640}
-          height={640}
+          width={width}
+          height={height}
           className={cn(
             "absolute inset-0 h-full w-full",
             fit === "contain" ? "object-contain p-1.5" : "object-cover"
