@@ -1,7 +1,6 @@
 {
   "trailingSlash": false,
   "cleanUrls": true,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -19,6 +18,12 @@
       "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/llms\\.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     },
     {
