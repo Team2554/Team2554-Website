@@ -2,7 +2,7 @@ import { renderToString } from "react-dom/server"
 import { StaticRouter } from "react-router-dom"
 
 import { AppShell } from "./App"
-import { headTags, routes, type RouteKey } from "./lib/seo"
+import { SITE_URL, OG_IMAGE, headTags, notFoundHead, routes, type RouteKey } from "./lib/seo"
 
 /**
  * Build-time prerender entry. `scripts/prerender.mjs` calls `render`
@@ -20,5 +20,16 @@ export function render(key: RouteKey) {
   return { html, head: headTags(key) }
 }
 
+/** The 404 page: StaticRouter at an unknown path lands on the `*` route. */
+export function renderNotFound() {
+  const html = renderToString(
+    <StaticRouter location="/404">
+      <AppShell />
+    </StaticRouter>
+  )
+  return { html, head: notFoundHead() }
+}
+
 export const routeKeys = Object.keys(routes) as RouteKey[]
 export { routes }
+export const site = { url: SITE_URL, ogImagePath: OG_IMAGE.path }

@@ -1,34 +1,31 @@
 import * as React from "react"
-import { Link } from "react-router-dom"
-import { ArrowRight } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor, seasonsCompeted, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import { OG_IMAGE } from "@/lib/seo"
 
 /**
- * /about — laid out 1:1 after linear.app/about:
+ * /about — headline, a full-width team photo, then split sections
+ * (heading left, bold lead and small copy right): Our story, Our
+ * history, one per subteam, and the closing CTA.
  *
- *   Big two-line headline + one small muted line
- *   Full-width photo (their video slot → our team photo)
- *   Split sections: heading left, bold lead + small copy right
- *     — Our story, Our history, then one per subteam
- *   Closing CTA (site pattern)
- *
- * Subteam copy is carried from the previous site; history facts come
- * from the award data, so nothing here is unsourced.
+ * History facts match the award data in data/site.ts.
  */
 
-/** One Linear-style split: heading on the left, a bold lead and
- *  small muted paragraphs on the right. */
+/** One split: heading on the left, a bold lead and small muted
+ *  paragraphs on the right. */
 function Split({
+  id,
   heading,
   media,
   lead,
   paragraphs,
   children,
 }: {
+  /** Anchor for links such as /about#operations. */
+  id?: string
   heading: React.ReactNode
   /** Optional image rendered beneath the heading in the left column. */
   media?: React.ReactNode
@@ -37,7 +34,10 @@ function Split({
   children?: React.ReactNode
 }) {
   return (
-    <Reveal className="grid gap-8 border-t py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+    <Reveal
+      id={id}
+      className="grid scroll-mt-16 gap-8 border-t py-16 sm:py-20 lg:grid-cols-2 lg:gap-16"
+    >
       <div>
         <h2 className="cta-display max-w-xs text-[1.75rem] sm:text-[2rem]">
           {heading}
@@ -65,28 +65,28 @@ function Split({
 const subteams = [
   {
     name: "Mechanical",
-    image: "/gallery/mechanical-work.jpg",
+    image: { src: "/gallery/mechanical-work.jpg", width: 960, height: 540 },
     lead: "The hands that build the robot.",
     body: "The Mechanical Team is in charge of creating a prototype and the physical construction of the robot. They train new members to safely use power tools and handle build equipment to create a practice field to use before competition. They also design components such as drive chains, the chassis, and shooters.",
     focus: ["Robot design", "Shop safety", "CAD", "Field building"],
   },
   {
     name: "Electrical",
-    image: "/gallery/electrical-work.jpg",
+    image: { src: "/gallery/electrical-work.jpg", width: 960, height: 720 },
     lead: "The nervous system connecting power to motion.",
     body: "The Electrical Team organizes and puts together the electrical board. The electrical board essentially connects the power and the programming to the motors and other parts of the robot so that it may perform all the desired functions!",
     focus: ["Board design", "Power systems", "Sensors", "Motor integration"],
   },
   {
     name: "Programming",
-    image: "/gallery/programming-work-3.jpg",
+    image: { src: "/gallery/programming-work-3.jpg", width: 960, height: 720 },
     lead: "The code that makes it think.",
     body: "The Programming Team creates and runs a program in Java that allows students to control the robot. Programming code directs the robot to carry out a specific job within the limits of its hardware but also has to take into account the limits of human ability in order to program AI for competitions.",
     focus: ["Autonomous", "Vision systems", "Controls", "Data analysis"],
   },
   {
     name: "Operations",
-    image: "/gallery/outreach.jpg",
+    image: { src: "/gallery/outreach.jpg", width: 960, height: 640 },
     lead: "Everything around the robot.",
     body: "The Operations Team runs the rest: outreach events like Hack JPS and STEM Day, sponsorships and funding, social media, and the mentoring programs that bring new students into engineering.",
     focus: ["Outreach", "Funding", "PR & media", "Mentoring"],
@@ -99,22 +99,22 @@ export function AboutPage() {
       <Seo page="about" />
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
-          {/* Headline: two lines, then ONE small muted sentence —
-              the reference's masthead exactly. */}
           <Reveal>
             <h1 className="cta-display max-w-2xl text-[clamp(1.9rem,3.8vw,2.9rem)]">
               Building tomorrow's engineers today
             </h1>
           </Reveal>
 
-          {/* The full-width media slot — their video, our team. */}
+          {/* Team photo. */}
           <Reveal delay={80} className="mt-12 sm:mt-16">
             {/* Cropped a touch shorter than 16:9; the crop is anchored
                 low (65%) so it eats the wall above the group and keeps
                 the 2554 sign at their feet. */}
             <img
-              src="/og-image.jpg"
+              src={OG_IMAGE.path}
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
+              width={OG_IMAGE.width}
+              height={OG_IMAGE.height}
               className="aspect-[4/3] w-full rounded-xl img-outline object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>
@@ -147,14 +147,14 @@ export function AboutPage() {
               heading="Our history"
               lead={
                 <>
-                  We've been at this since 2008 — {seasonsCompeted} straight
+                  We've been at this since {team.rookieYear} — {seasonsCompeted} straight
                   seasons in the {team.district} district.
                 </>
               }
               paragraphs={[
                 <>
-                  The team started as rookies at the New York City Regional in
-                  2008 and won a Website Award there the next year. Since then
+                  The team started as rookies at the New York City Regional in{" "}
+                  {team.rookieYear} and won a Website Award there the next year. Since then
                   we've grown from a handful of students into four subteams
                   and a long list of alumni.
                 </>,
@@ -182,12 +182,16 @@ export function AboutPage() {
             {subteams.map((s) => (
               <Split
                 key={s.name}
+                id={s.name.toLowerCase()}
                 heading={s.name}
                 media={
                   <img
-                    src={s.image}
+                    src={s.image.src}
                     alt={`The ${s.name} subteam at work`}
+                    width={s.image.width}
+                    height={s.image.height}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[3/2] w-full max-w-md rounded-xl img-outline object-cover"
                   />
                 }
@@ -208,37 +212,12 @@ export function AboutPage() {
             ))}
           </div>
 
-          {/* Closing CTA — same pattern as the other pages. */}
-          <Reveal className="relative border-t py-24 text-center sm:py-40">
-            <div
-              aria-hidden
-              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-            />
-            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Sound like your kind of thing?
-              <br />
-              Come build with us.
-            </h2>
-            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={<Link to="/join" />}
-              >
-                Join the Team
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                render={<Link to="/team" />}
-              >
-                Meet the Team
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            </div>
-          </Reveal>
+          <ClosingCta
+            className="border-t"
+            lines={["Sound like your kind of thing?", "Come build with us."]}
+            primary={{ label: "Join the Team", href: "/join" }}
+            secondary={{ label: "Meet the Team", href: "/team" }}
+          />
         </div>
       </section>
     </div>

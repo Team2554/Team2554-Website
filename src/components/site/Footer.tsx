@@ -1,9 +1,8 @@
 import * as React from "react"
-import { Link } from "react-router-dom"
+import { AppLink } from "@/components/site/AppLink"
+import { links, socials, team } from "@/data/site"
 
-import { team } from "@/data/site"
-
-/* Brand icons, inlined — lucide-react no longer ships brand marks.
+/* Brand icons, inlined: lucide-react no longer ships brand marks.
    Paths are the classic lucide outlines, stroked in currentColor. */
 function IconBase(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -65,29 +64,20 @@ function GithubIcon() {
   )
 }
 
-type FooterLink = {
-  label: string
-  href: string
-  /** External links open in a new tab; internal ones use the router. */
-  external?: boolean
+type FooterLink = { label: string; href: string }
+
+const iconFor: Record<string, () => React.JSX.Element> = {
+  Instagram: InstagramIcon,
+  YouTube: YoutubeIcon,
+  Facebook: FacebookIcon,
+  TikTok: TiktokIcon,
+  GitHub: GithubIcon,
 }
 
-/**
- * There is deliberately NO "main site" link here. This site IS the
- * team's main site — linking jpsrobotics2554.org from its own footer
- * sent visitors in a circle. External destinations live under
- * Community only.
- *
- * Groups are by INTENT, not by link mechanics: what you can read,
- * what you can do, where else the team lives.
- */
-/*
- * Three groups, no overlaps:
- *   Pages         — the site map (Home lives on the logo, socials
- *                   live on the icon row, so neither repeats here)
- *   Get involved  — the three actions a visitor can take
- *   Resources     — off-site destinations and documents
- */
+// Grouped by intent: what you can read, what you can do, where else
+// the team lives. Home lives on the logo and socials on the icon row,
+// so neither repeats here. There is deliberately no link to
+// jpsrobotics2554.org: this site is it.
 const groups: { title: string; links: FooterLink[] }[] = [
   {
     title: "Explore",
@@ -103,7 +93,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Join the team", href: "/join" },
       { label: "Become a sponsor", href: "/sponsors" },
-      { label: "Contact us", href: "/#contact" },
+      { label: "Contact us", href: `mailto:${team.email}` },
     ],
   },
   {
@@ -111,32 +101,12 @@ const groups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Press", href: "/press" },
       { label: "Info & links", href: "/info" },
-      { label: "Documentation", href: "https://docs.jpsrobotics2554.org", external: true },
-      { label: "Hack JPS", href: "https://hackjps.org", external: true },
-      { label: "The Blue Alliance", href: "https://www.thebluealliance.com/team/2554", external: true },
+      { label: "Documentation", href: links.docs },
+      { label: "Hack JPS", href: links.hackJps },
+      { label: "The Blue Alliance", href: links.blueAlliance },
     ],
   },
 ]
-
-function FooterAnchor({ link }: { link: FooterLink }) {
-  // py-2 below sm lifts each row to a ~36px touch target (the column
-  // gap shrinks to match, so the list occupies similar space); sm+
-  // keeps the original tight desktop rhythm.
-  const className = "text-muted-foreground hover:text-foreground py-2 text-sm sm:py-0"
-
-  if (link.external) {
-    return (
-      <a href={link.href} target="_blank" rel="noreferrer" className={className}>
-        {link.label}
-      </a>
-    )
-  }
-  return (
-    <Link to={link.href} className={className}>
-      {link.label}
-    </Link>
-  )
-}
 
 export function Footer() {
   return (
@@ -146,7 +116,11 @@ export function Footer() {
           <div>
             <img
               src="/logo-icon.png"
-              alt="The Warhawks — Team 2554"
+              alt={`${team.name} — Team ${team.number}`}
+              width={65}
+              height={38}
+              loading="lazy"
+              decoding="async"
               className="h-7 w-auto object-contain"
             />
             <p className="text-muted-foreground mt-5 max-w-xs text-sm text-pretty">
@@ -154,51 +128,19 @@ export function Footer() {
               Robotics competition.
             </p>
             <div className="mt-5 flex items-center gap-5">
-              <a
-                href="https://www.instagram.com/jpsrobotics2554/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
-              >
-                <InstagramIcon />
-              </a>
-              <a
-                href="https://www.youtube.com/@warhawksteam2554"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
-              >
-                <YoutubeIcon />
-              </a>
-              <a
-                href="https://www.facebook.com/jpsrobotics/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
-              >
-                <FacebookIcon />
-              </a>
-              <a
-                href="https://www.tiktok.com/@warhawks2554"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikTok"
-                className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
-              >
-                <TiktokIcon />
-              </a>
-              <a
-                href="https://github.com/Team2554"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
-              >
-                <GithubIcon />
-              </a>
+              {socials.map(({ label, href }) => {
+                const Icon = iconFor[label]
+                return (
+                  <AppLink
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
+                  >
+                    <Icon />
+                  </AppLink>
+                )
+              })}
             </div>
           </div>
 
@@ -207,7 +149,15 @@ export function Footer() {
               <p className="eyebrow">{group.title}</p>
               <nav className="mt-4 flex flex-col items-start gap-0.5 sm:gap-2.5">
                 {group.links.map((link) => (
-                  <FooterAnchor key={link.href} link={link} />
+                  <AppLink
+                    key={link.href}
+                    href={link.href}
+                    // py-2 below sm lifts each row to a ~36px touch target;
+                    // sm+ keeps the tighter desktop rhythm.
+                    className="text-muted-foreground hover:text-foreground py-2 text-sm sm:py-0"
+                  >
+                    {link.label}
+                  </AppLink>
                 ))}
               </nav>
             </div>
@@ -237,7 +187,7 @@ export function Footer() {
               fontSize="270"
               letterSpacing="-0.04em"
               fill="none"
-              stroke="color-mix(in oklch, var(--c-season) 60%, transparent)"
+              stroke="color-mix(in oklch, var(--c-numeral) 60%, transparent)"
               strokeWidth="2.5"
             >
               {team.number}

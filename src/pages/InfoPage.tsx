@@ -1,25 +1,21 @@
 import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
-import { Link } from "react-router-dom"
 
+import { AppLink } from "@/components/site/AppLink"
 import { Reveal } from "@/components/site/Reveal"
-import { sectionColor, sponsorship, team } from "@/data/site"
+import { links, sectionColor, socials, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
-/**
- * /info — every link and resource in one place. The old site had a
- * page like this whose buttons all pointed at "#"; this one only
- * lists destinations that actually exist, drawn from data/site.ts.
- */
+/** /info — every link and resource in one place, drawn from data/site.ts. */
 
 type InfoLink = {
   title: string
   description: string
   href: string
-  /** External links open a new tab; internal ones use the router. */
-  external?: boolean
   linkLabel: string
 }
+
+const social = (label: string) => socials.find((s) => s.label === label)!.href
 
 const groups: { title: string; links: InfoLink[] }[] = [
   {
@@ -29,16 +25,14 @@ const groups: { title: string; links: InfoLink[] }[] = [
         title: "FIRST Robotics Competition",
         description:
           "The program we compete in — a new game every January, a robot six weeks later.",
-        href: "https://www.firstinspires.org/robotics/frc",
-        external: true,
+        href: links.frc,
         linkLabel: "firstinspires.org",
       },
       {
         title: "The Blue Alliance",
         description:
           "Our full competition record: every match, event, and award since 2008.",
-        href: "https://www.thebluealliance.com/team/2554",
-        external: true,
+        href: links.blueAlliance,
         linkLabel: "Team 2554 on TBA",
       },
     ],
@@ -50,8 +44,7 @@ const groups: { title: string; links: InfoLink[] }[] = [
         title: "Hack JPS",
         description:
           "Our annual student hackathon — build and ship a project over one weekend.",
-        href: "https://hackjps.org",
-        external: true,
+        href: links.hackJps,
         linkLabel: "hackjps.org",
       },
       {
@@ -59,7 +52,6 @@ const groups: { title: string; links: InfoLink[] }[] = [
         description:
           "The tiers, the benefits, and what sponsorship pays for — as a PDF.",
         href: sponsorship.packetUrl,
-        external: true,
         linkLabel: "View the PDF",
       },
     ],
@@ -70,22 +62,19 @@ const groups: { title: string; links: InfoLink[] }[] = [
       {
         title: "YouTube",
         description: "Robot reveals, event recaps, and sponsor features.",
-        href: "https://www.youtube.com/@warhawksteam2554",
-        external: true,
+        href: social("YouTube"),
         linkLabel: "@warhawksteam2554",
       },
       {
         title: "Instagram",
         description: "Day-to-day photos from the lab and competitions.",
-        href: "https://www.instagram.com/jpsrobotics2554/",
-        external: true,
+        href: social("Instagram"),
         linkLabel: "@jpsrobotics2554",
       },
       {
         title: "Facebook",
         description: "Team news and event announcements.",
-        href: "https://www.facebook.com/jpsrobotics/",
-        external: true,
+        href: social("Facebook"),
         linkLabel: "JPS Robotics",
       },
     ],
@@ -97,22 +86,18 @@ const groups: { title: string; links: InfoLink[] }[] = [
         title: "Email the team",
         description: "Students answer everything sent here.",
         href: `mailto:${team.email}`,
-        external: true,
         linkLabel: team.email,
-      },
-      {
-        title: "Contact form",
-        description: "Or write to us straight from the site.",
-        href: "/#contact",
-        linkLabel: "Open the form",
       },
     ],
   },
 ]
 
 function InfoCard({ link }: { link: InfoLink }) {
-  const inner = (
-    <>
+  return (
+    <AppLink
+      href={link.href}
+      className="row-hover group border-border/60 hover:border-border flex h-full flex-col rounded-xl border p-6"
+    >
       <h3 className="flex items-center gap-2 font-semibold tracking-tight">
         {link.title}
         <ArrowUpRight className="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -121,23 +106,7 @@ function InfoCard({ link }: { link: InfoLink }) {
         {link.description}
       </p>
       <p className="accent-text mt-auto pt-5 text-sm font-medium">{link.linkLabel}</p>
-    </>
-  )
-
-  const className =
-    "row-hover group border-border/60 hover:border-border flex h-full flex-col rounded-xl border p-6"
-
-  if (link.external) {
-    return (
-      <a href={link.href} target="_blank" rel="noreferrer" className={className}>
-        {inner}
-      </a>
-    )
-  }
-  return (
-    <Link to={link.href} className={className}>
-      {inner}
-    </Link>
+    </AppLink>
   )
 }
 

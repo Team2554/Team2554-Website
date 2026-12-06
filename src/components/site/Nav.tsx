@@ -26,11 +26,8 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  /** A page link is current when the pathname matches. Hash links
-   *  (`/#contact`) point into the front page and are never marked —
-   *  scroll position, not the route, decides where you are there. */
   const current = pathname.replace(/\/+$/, "") || "/"
-  const isCurrent = (href: string) => !href.includes("#") && current === href
+  const isCurrent = (href: string) => current === href
 
   return (
     <header
@@ -41,7 +38,13 @@ export function Nav() {
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
         <Link to="/" className="flex shrink-0 items-center">
-          <img src={warhawksLogo} alt="The Warhawks — home" className="h-10 w-auto object-contain" />
+          <img
+            src={warhawksLogo}
+            alt="The Warhawks — home"
+            width={156}
+            height={60}
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
         <nav className="ml-auto hidden items-center gap-7 lg:flex">
@@ -77,9 +80,7 @@ export function Nav() {
               <SheetHeader>
                 <SheetTitle>The Warhawks</SheetTitle>
               </SheetHeader>
-              {/* Every item closes the sheet — on a router the panel does
-                  not unmount on navigation the way a full page load used
-                  to close it. */}
+              {/* The panel outlives a client-side navigation, so every item closes it. */}
               <nav className="flex flex-col gap-1 px-4">
                 {nav.map((item) => (
                   <SheetClose

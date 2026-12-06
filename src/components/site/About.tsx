@@ -8,11 +8,9 @@ import { SponsorStrip } from "@/components/site/SponsorStrip"
 import { sectionColor, team } from "@/data/site"
 
 /**
- * The introduction immediately below the hero, laid out like Linear's
- * front page: the sponsor strip on top with a one-line caption, a
- * full-width two-tone statement beneath it (the claim in white, the
- * elaboration in gray), and the team photograph where Linear runs
- * its figures.
+ * The introduction below the hero: the sponsor strip with a one-line
+ * caption, a two-tone statement (the claim in white, the elaboration
+ * in gray), then the team photograph.
  */
 export function About() {
   return (
@@ -48,17 +46,14 @@ export function About() {
           </h2>
         </Reveal>
 
-        {team.photo ? (
-          <Reveal delay={140}>
-            <ImageSlot
-              src={team.photo}
-              alt={`Students from FIRST Robotics Team ${team.number}, the Warhawks`}
-              aspect="aspect-[4/3] sm:aspect-[16/9]"
-                            label={team.number}
-              className="mt-20 sm:mt-28"
-            />
-          </Reveal>
-        ) : null}
+        <Reveal delay={140}>
+          <ImageSlot
+            {...team.photo}
+            alt={`Students from FIRST Robotics Team ${team.number}, the Warhawks`}
+            aspect="aspect-[4/3] sm:aspect-[16/9]"
+            className="mt-20 sm:mt-28"
+          />
+        </Reveal>
       </div>
     </section>
   )

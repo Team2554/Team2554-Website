@@ -15,9 +15,10 @@ import { galleryImages } from "@/data/gallery"
 import {
   awards,
   board,
-  elsewhere,
+  links,
   press,
   seasonsCompeted,
+  socials,
   sponsors,
   sponsorship,
   team,
@@ -36,7 +37,8 @@ export const OG_IMAGE = {
   alt: `Students from FIRST Robotics Team ${team.number}, the Warhawks, with their competition robot`,
 }
 
-export const LOGO_PATH = "/warhawks-logo-2-smol_orig.png"
+/** The hero wordmark; also the Organization logo in JSON-LD. */
+export const LOGO = { path: "/warhawks-logo-2-smol_orig.png", width: 1509, height: 234 }
 
 export type RouteKey =
   | "home"
@@ -149,13 +151,14 @@ export const routes: Record<RouteKey, RouteMeta> = {
   },
 }
 
-export function routeByPath(pathname: string): RouteMeta | null {
-  const clean = pathname.replace(/\/+$/, "") || "/"
-  return Object.values(routes).find((r) => r.path === clean) ?? null
+/** Unknown URLs. Not in `routes`: it is never indexed, linked or put in the sitemap. */
+export const notFound = {
+  title: `Page not found | FRC Team ${team.number} The Warhawks`,
+  description: "This page does not exist. Head back to the Warhawks home page.",
 }
 
 export function absolute(path: string) {
-  return `${SITE_URL}${path === "/" ? "/" : path}`
+  return `${SITE_URL}${path}`
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -182,9 +185,9 @@ function organization() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absolute(LOGO_PATH),
-      width: 1509,
-      height: 234,
+      url: absolute(LOGO.path),
+      width: LOGO.width,
+      height: LOGO.height,
     },
     image: absolute(OG_IMAGE.path),
     description: routes.home.description,
@@ -216,24 +219,19 @@ function organization() {
       {
         "@type": "Organization",
         name: "FIRST Robotics Competition",
-        url: "https://www.firstinspires.org/robotics/frc",
+        url: links.frc,
       },
       { "@type": "Organization", name: team.district },
     ],
     subOrganization: {
       "@type": "Organization",
       name: "Hack JPS",
-      url: team.hackathonUrl,
+      url: links.hackJps,
       description: "The Warhawks' annual student hackathon.",
     },
     award: awards.map((a) => `${a.name}, ${a.event} (${a.year})`),
     sponsor: sponsors.map((s) => ({ "@type": "Organization", name: s.name })),
-    sameAs: [
-      ...elsewhere.filter((e) => e.href !== team.hackathonUrl).map((e) => e.href),
-      "https://www.tiktok.com/@warhawks2554",
-      "https://github.com/Team2554",
-      "https://www.thebluealliance.com/team/2554",
-    ].filter((v, i, a) => a.indexOf(v) === i),
+    sameAs: [...socials.map((s) => s.href), links.blueAlliance],
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -398,7 +396,7 @@ function routeNodes(key: RouteKey): unknown[] {
   }
 }
 
-export function jsonLd(key: RouteKey) {
+function jsonLd(key: RouteKey) {
   const route = routes[key]
   return {
     "@context": "https://schema.org",
@@ -417,40 +415,69 @@ export function jsonLdString(key: RouteKey) {
   return JSON.stringify(jsonLd(key)).replace(/</g, "\\u003c")
 }
 
+type HeadTag = { tag: "meta" | "link"; attrs: Record<string, string> }
+
+const meta = (key: "name" | "property", id: string, content: string): HeadTag => ({
+  tag: "meta",
+  attrs: { [key]: id, content },
+})
+
 /**
- * The <head> tags for a route as a string — used by the prerender to
- * write real HTML, and mirrored client-side by <Seo>.
+ * Every <head> tag a route needs, as data. The prerender writes them
+ * into the static HTML (`headTags`) and <Seo> applies the same list on
+ * the client after a route change, so the two cannot drift.
  */
-export function headTags(key: RouteKey) {
+export function headMeta(key: RouteKey): HeadTag[] {
   const r = routes[key]
   const url = absolute(r.path)
   const img = absolute(OG_IMAGE.path)
-  const esc = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
   return [
-    `<title>${esc(r.title)}</title>`,
-    `<meta name="description" content="${esc(r.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    `<meta property="og:locale" content="en_US" />`,
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:title" content="${esc(r.title)}" />`,
-    `<meta property="og:description" content="${esc(r.description)}" />`,
-    `<meta property="og:image" content="${img}" />`,
-    `<meta property="og:image:width" content="${OG_IMAGE.width}" />`,
-    `<meta property="og:image:height" content="${OG_IMAGE.height}" />`,
-    `<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(r.title)}" />`,
-    `<meta name="twitter:description" content="${esc(r.description)}" />`,
-    `<meta name="twitter:image" content="${img}" />`,
-    `<meta name="twitter:image:alt" content="${esc(OG_IMAGE.alt)}" />`,
+    meta("name", "description", r.description),
+    { tag: "link", attrs: { rel: "canonical", href: url } },
+    meta("property", "og:type", "website"),
+    meta("property", "og:site_name", SITE_NAME),
+    meta("property", "og:locale", "en_US"),
+    meta("property", "og:url", url),
+    meta("property", "og:title", r.title),
+    meta("property", "og:description", r.description),
+    meta("property", "og:image", img),
+    meta("property", "og:image:width", String(OG_IMAGE.width)),
+    meta("property", "og:image:height", String(OG_IMAGE.height)),
+    meta("property", "og:image:alt", OG_IMAGE.alt),
+    meta("name", "twitter:card", "summary_large_image"),
+    meta("name", "twitter:title", r.title),
+    meta("name", "twitter:description", r.description),
+    meta("name", "twitter:image", img),
+    meta("name", "twitter:image:alt", OG_IMAGE.alt),
+  ]
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+
+/** The <head> tags for a route as a string, for the prerender. */
+export function headTags(key: RouteKey) {
+  return [
+    `<title>${esc(routes[key].title)}</title>`,
+    ...headMeta(key).map(
+      ({ tag, attrs }) =>
+        `<${tag} ${Object.entries(attrs)
+          .map(([k, v]) => `${k}="${esc(v)}"`)
+          .join(" ")} />`
+    ),
     `<script type="application/ld+json" id="ld-json">${jsonLdString(key)}</script>`,
     // The hero wordmark is the home page's largest contentful paint;
     // preloading it anywhere else would cost bandwidth for nothing.
     ...(key === "home"
-      ? [`<link rel="preload" as="image" href="${LOGO_PATH}" fetchpriority="high" />`]
+      ? [`<link rel="preload" as="image" href="${LOGO.path}" fetchpriority="high" />`]
       : []),
+  ].join("\n    ")
+}
+
+/** The 404 head: no canonical, no Open Graph, no JSON-LD. */
+export function notFoundHead() {
+  return [
+    `<title>${esc(notFound.title)}</title>`,
+    `<meta name="description" content="${esc(notFound.description)}" />`,
   ].join("\n    ")
 }

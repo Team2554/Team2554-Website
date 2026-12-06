@@ -1,7 +1,9 @@
 import * as React from "react"
 
+import { AwardRow } from "@/components/site/AwardRow"
 import { Reveal } from "@/components/site/Reveal"
-import { awards, sectionColor } from "@/data/site"
+import { awards, sectionColor, team } from "@/data/site"
+import { spellCount } from "@/lib/utils"
 import { Seo } from "@/components/site/Seo"
 
 /** /awards — the complete recognition history, kept separate from the
@@ -22,7 +24,7 @@ export function AwardsPage() {
             <div>
               <p className="eyebrow flex items-center gap-2.5 text-muted-foreground">
                 <span className="accent-rule h-px w-6" />
-                Team 2554 / Recognition
+                Team {team.number} / Recognition
               </p>
               <h1 className="mt-7 text-3xl font-medium tracking-[-0.035em] text-balance sm:text-4xl">
                 Recognition, over time.
@@ -31,7 +33,7 @@ export function AwardsPage() {
 
             <div className="border-l pl-5">
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Fourteen moments that mark the work—from a rookie season to the teams and
+                {spellCount(awards.length)} moments that mark the work—from a rookie season to the teams and
                 students recognized today.
               </p>
               <p className="mt-4 text-sm text-muted-foreground/70">
@@ -53,22 +55,7 @@ export function AwardsPage() {
                 key={`${award.year}-${award.name}-${award.event}`}
                 delay={Math.min(index * 35, 210)}
               >
-                <li className="row-hover grid gap-x-6 gap-y-2 border-b py-6 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(12rem,0.65fr)] sm:items-baseline">
-                  <span className="mono accent-text text-sm font-semibold tabular-nums">
-                    {award.year}
-                  </span>
-                  <p className="font-medium tracking-tight text-pretty">
-                    {award.name}
-                    {award.person ? (
-                      <span className="font-normal text-muted-foreground">
-                        {" "}— {award.person}
-                      </span>
-                    ) : null}
-                  </p>
-                  <p className="text-sm text-muted-foreground sm:text-right">
-                    {award.event}
-                  </p>
-                </li>
+                <AwardRow award={award} />
               </Reveal>
             ))}
           </ol>

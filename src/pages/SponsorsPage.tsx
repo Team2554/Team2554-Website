@@ -1,34 +1,18 @@
 import * as React from "react"
 
-import { ArrowRight, ArrowUpRight } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
 import { sectionColor, sponsors, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import { spellCount } from "@/lib/utils"
 
 /**
- * /sponsors — the companies backing the team, and what it takes to
- * join them.
- *
- * Same shape as /team and /press: a page masthead, then one bordered
- * section carrying the full list. The front page keeps a short
- * sponsor strip; the tiers and their dollar figures live here only.
- *
- * Tier copy comes from `sponsorship` in data/site.ts, transcribed
- * from the team's own packet (public/sponsorship-packet.pdf).
+ * /sponsors — the sponsor logo strip, the sponsors without a mark,
+ * and the closing ask. The front page carries only the strip. The
+ * sponsorship tiers live in the packet PDF (`sponsorship` in
+ * data/site.ts transcribes them for structured data).
  */
-/** Spells small counts out — "Eight companies", not "8 companies".
- *  Falls back to digits past twelve, where a numeral reads better. */
-function spellCount(n: number) {
-  const words = [
-    "Zero", "One", "Two", "Three", "Four", "Five", "Six",
-    "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
-  ]
-  return words[n] ?? String(n)
-}
-
 export function SponsorsPage() {
   // Sponsors without a usable mark fill a bare name/description
   // table beneath the shared logo strip.
@@ -58,7 +42,7 @@ export function SponsorsPage() {
 
           {/* The logo strip — shared with the front-page About section. */}
           <Reveal delay={80}>
-            <SponsorStrip className="mt-16 sm:mt-24" />
+            <SponsorStrip eager className="mt-16 sm:mt-24" />
           </Reveal>
 
           {/* Sponsors without a usable mark. No column headers — the
@@ -79,57 +63,18 @@ export function SponsorsPage() {
             </ul>
           </Reveal>
 
-          {/* Closing CTA. The tier wall is gone — the packet PDF is the
-              canonical tier list, and the page ends on one clear ask
-              instead of six cards of dollar ranges. */}
-          <Reveal className="relative py-24 text-center sm:py-40">
-            {/* Backglow. One soft pool of the team green rising behind
-                the buttons — kept far below attention-grabbing: 14%
-                accent at the core, gone by 70% of the ellipse. */}
-            <div
-              aria-hidden
-              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-            />
-            {/* Sized so each sentence holds ONE line — two lines total.
-                The clamp ceiling is deliberately below what the column
-                could fit; the break is the composition. */}
-            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Help build the future.
-              <br />
-              Become a sponsor today.
-            </h2>
-            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={
-                  <a
-                    href={`mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
-                      "Sponsorship enquiry — FRC Team 2554"
-                    )}`}
-                  />
-                }
-              >
-                Contact Us
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                render={
-                  <a
-                    href={sponsorship.packetUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  />
-                }
-              >
-                Sponsorship Packet
-                <ArrowUpRight data-icon="inline-end" />
-              </Button>
-            </div>
-          </Reveal>
+          {/* The tier wall is gone: the packet PDF is the canonical tier
+              list, and the page ends on one clear ask. */}
+          <ClosingCta
+            lines={["Help build the future.", "Become a sponsor today."]}
+            primary={{
+              label: "Contact Us",
+              href: `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
+                `Sponsorship enquiry — FRC Team ${team.number}`
+              )}`,
+            }}
+            secondary={{ label: "Sponsorship Packet", href: sponsorship.packetUrl }}
+          />
         </div>
       </section>
     </>

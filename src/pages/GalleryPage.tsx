@@ -4,16 +4,13 @@ import { Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
-import { galleryImages } from "@/data/gallery"
+import { galleryImages, type GalleryImage as GalleryImageData } from "@/data/gallery"
 import { Seo } from "@/components/site/Seo"
 
 /**
- * /gallery — ported 1:1 from the team's previous site
- * (app/gallery/page.tsx): a green banner header, a filter row
- * (search + year + month + count, hidden on mobile), and a boxy
- * 4:3 grid whose captions slide up over a gradient on hover.
- * Adapted only where the stacks differ: next/image → <img>,
- * hardcoded neutrals → this site's tokens.
+ * /gallery — a masthead, a filter row (search, year, month) and a 4:3
+ * photo grid. Captions slide up over a scrim on hover; below md, where
+ * there is no hover, they are always shown.
  */
 
 const months = [
@@ -32,24 +29,18 @@ const years = [
 const selectClass =
   "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
 
-function GalleryImage({
-  src,
-  alt,
-  caption,
-  date,
-}: {
-  src: string
-  alt: string
-  caption: string
-  date: string
-}) {
+function GalleryImage({ image }: { image: GalleryImageData }) {
+  const { src, alt, caption, date, width, height } = image
   return (
     <div className="group bg-card border-border/60 hover:border-border relative overflow-hidden rounded-xl border transition-colors duration-150 ease-site">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={src}
           alt={alt}
+          width={width}
+          height={height}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {/* Touch screens have no hover, so below md the caption is
@@ -98,8 +89,7 @@ export function GalleryPage() {
       style={{ ["--accent"]: sectionColor.team } as React.CSSProperties}
     >
       <Seo page="gallery" />
-      {/* Same masthead voice as /team, /press, and /sponsors: a
-          full-width two-tone .cta-display headline, no rule beneath. */}
+      {/* Same masthead voice as /team, /press and /sponsors. */}
       <header>
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
           <Reveal>
@@ -161,13 +151,7 @@ export function GalleryPage() {
           {filteredImages.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredImages.map((image) => (
-                <GalleryImage
-                  key={image.id}
-                  src={image.src}
-                  alt={image.alt}
-                  caption={image.caption}
-                  date={image.date}
-                />
+                <GalleryImage key={image.id} image={image} />
               ))}
             </div>
           ) : (

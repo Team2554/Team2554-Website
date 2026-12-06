@@ -12,8 +12,8 @@ const app = (
 )
 
 // Prerendered pages (see scripts/prerender.mjs) arrive with markup
-// already in #root — attach to it rather than throwing it away. A
-// bare index.html (dev server, unknown routes) still client-renders.
+// already in #root — attach to it rather than throwing it away. The
+// bare index.html the dev server serves still client-renders.
 if (root.hasChildNodes()) {
   hydrateRoot(root, app)
 } else {

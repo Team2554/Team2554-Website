@@ -39,7 +39,7 @@ There are no automated tests. **Run `npm run build` and `npm run lint` before ev
 ```
 src/
   data/site.ts        All site content: team info, exec board, past presidents,
-                      awards, sponsors, press, nav links
+                      awards, sponsors, press, nav and social links
   data/gallery.ts     Gallery photos and captions
   pages/              One component per route (HomePage, TeamPage, …)
   components/site/    Page sections: Nav, Footer, Hero, Reveal, Seo, …
@@ -60,11 +60,11 @@ Almost all content lives in **`src/data/site.ts`**. Edit it there, not in the pa
 
 ### Update the executive board
 1. Add or replace the photo in `public/exec_images/` as a **JPEG about 480px wide** (`firstname.jpg`). Keep it under ~100 KB.
-2. Edit the `board` array in `src/data/site.ts`. Set `image: "/exec_images/firstname.jpg"`, or leave `image` out to show the person's initials.
+2. Edit the `board` array in `src/data/site.ts`. Set `image: portrait("firstname", <the file's pixel height>)`, or leave `image` out to show the person's initials.
 3. When a year ends, add the outgoing presidents to `legacyPresidents` in the same file.
 
 ### Add a gallery photo
-Put the image in `public/gallery/`, resized to about **960px wide**, then add an entry to `src/data/gallery.ts`. The year filter updates on its own.
+Put the image in `public/gallery/`, resized to about **960px wide**, then add an entry to `src/data/gallery.ts` with the file's own `width` and `height`. The year filter updates on its own.
 
 To resize on macOS:
 ```bash
@@ -72,11 +72,11 @@ sips --resampleWidth 960 -s format jpeg -s formatOptions 70 photo.jpg
 ```
 
 ### Add a new page
-1. Create `src/pages/MyPage.tsx` and render `<Seo page="mypage" />` at the top.
+1. Create `src/pages/MyPage.tsx` (the file name must be the route key capitalised plus `Page`, which the sitemap's `lastmod` relies on) and render `<Seo page="mypage" />` at the top. Give it exactly one `h1`.
 2. Add a `mypage` entry to `routes` in `src/lib/seo.ts` (path, title, description).
 3. Add a `<Route>` for it in `src/App.tsx`.
 
-The page is then prerendered and added to the sitemap automatically. Don't commit a `sitemap.xml`; the build generates it.
+The page is then prerendered and added to the sitemap automatically. Don't commit a `sitemap.xml`; the build generates it. Unknown URLs render `src/pages/NotFoundPage.tsx`, which the build also writes to `dist/404.html`.
 
 ### Change the look
 Read `DESIGN.md` first. In short: near-black background, 1px hairline borders, the team green (`--team`) used only where it means something, and no gradients or shadows on cards.

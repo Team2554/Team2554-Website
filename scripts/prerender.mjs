@@ -5,11 +5,11 @@
 //   2. renders every route through src/entry-server.tsx
 //   3. writes dist/<route>/index.html with the markup in #root and the
 //      route's title/description/canonical/OG/JSON-LD in <head>
-//   4. writes sitemap.xml from the same route table
+//   4. writes 404.html from the not-found page
+//   5. writes sitemap.xml from the same route table
 //
-// Vercel serves a matching file before it applies the SPA rewrite, so
-// /about returns dist/about/index.html and only unknown paths fall
-// through to the bare template (copied to 404.html by the build).
+// Hosts serve the matching file for each route (/about returns
+// dist/about/index.html) and 404.html, with a 404 status, for anything else.
 
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { execFileSync } from "node:child_process"
@@ -21,33 +21,23 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 const template = await readFile(path.join(dist, "index.html"), "utf8")
-const { render, routeKeys, routes } = await import(
+const { render, renderNotFound, routeKeys, routes, site } = await import(
   pathToFileURL(path.join(serverDir, "entry-server.js")).href
 )
 
-const SITE_URL = "https://jpsrobotics2554.org"
 const today = new Date().toISOString().slice(0, 10)
 
 // lastmod should be when the content last changed, not the build date:
 // crawlers learn to ignore a lastmod that moves on every deploy. Use the
 // newest commit touching the route's page or the shared content files;
 // fall back to today where history is unavailable (shallow CI clone).
-const pageFile = {
-  "/": "HomePage",
-  "/about": "AboutPage",
-  "/team": "TeamPage",
-  "/press": "PressPage",
-  "/sponsors": "SponsorsPage",
-  "/gallery": "GalleryPage",
-  "/awards": "AwardsPage",
-  "/join": "JoinPage",
-  "/info": "InfoPage",
-}
-function lastmod(route) {
+// Pages live at src/pages/<Key>Page.tsx, keyed like the route table.
+const pageFile = (key) => `${key[0].toUpperCase()}${key.slice(1)}Page`
+function lastmod(key) {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%cs", "--", `src/pages/${pageFile[route]}.tsx`, "src/data"],
+      ["log", "-1", "--format=%cs", "--", `src/pages/${pageFile(key)}.tsx`, "src/data"],
       { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
     ).trim()
     return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today
@@ -73,19 +63,18 @@ for (const key of routeKeys) {
   console.log(`prerendered ${route.padEnd(10)} → ${path.relative(root, path.join(outDir, "index.html"))}`)
 }
 
-// Unknown routes get the bare template with a noindex, canonical-less
-// head: a 404 must never be indexed or name the home page as canonical.
-const notFoundHead = [
-  "<title>Page not found | FRC Team 2554 The Warhawks</title>",
-  '<meta name="description" content="This page does not exist. Head back to the Warhawks home page." />',
-].join("\n    ")
-const fallback = template
-  .replace("<!--seo-head-->", notFoundHead)
+// The 404 page: noindex, and a head with no canonical, Open Graph or
+// JSON-LD, so it can never be indexed or name another URL as its own.
+const notFound = renderNotFound()
+const notFoundPage = template
+  .replace("<!--seo-head-->", notFound.head)
+  .replace('<div id="root"></div>', `<div id="root">${notFound.html}</div>`)
   .replace(
     /<meta name="robots" content="[^"]*" \/>/,
     '<meta name="robots" content="noindex, follow" />'
   )
-await writeFile(path.join(dist, "404.html"), fallback)
+await writeFile(path.join(dist, "404.html"), notFoundPage)
+console.log("prerendered 404       → dist/404.html")
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -93,17 +82,17 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${routeKeys
   .map((key) => {
     const r = routes[key]
-    const loc = r.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
+    const loc = `${site.url}${r.path}`
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod(r.path)}</lastmod>
+    <lastmod>${lastmod(key)}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority.toFixed(1)}</priority>
 ${
   // The same preview photo on every URL says nothing; list it once.
   r.path === "/"
     ? `    <image:image>
-      <image:loc>${SITE_URL}/og-image.jpg</image:loc>
+      <image:loc>${site.url}${site.ogImagePath}</image:loc>
     </image:image>
 `
     : ""

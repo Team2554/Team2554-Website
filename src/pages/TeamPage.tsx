@@ -2,9 +2,9 @@ import * as React from "react"
 import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
-import { Button } from "@/components/ui/button"
+import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
-import { board, legacyPresidents, sectionColor } from "@/data/site"
+import { board, legacyPresidents, sectionColor, team, type Member } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 function initials(name: string) {
@@ -17,12 +17,11 @@ function initials(name: string) {
 }
 
 /**
- * A member tile, 1:1 with linear.app/about's team grid: a bare
- * grayscale portrait (no card, no border), name in white beneath it,
- * role in the accent under the name. Members without a photo hold
- * the same box with their initials so the grid never gaps.
+ * A member tile: a bare portrait (no card, no border), the name
+ * beneath it, the role under that. Members without a photo hold the
+ * same box with their initials so the grid never gaps.
  */
-function MemberTile({ member }: { member: { name: string; role: string; image?: string } }) {
+function MemberTile({ member }: { member: Member }) {
   return (
     <figure>
       <div className="bg-card img-outline relative aspect-square overflow-hidden rounded-lg">
@@ -31,11 +30,12 @@ function MemberTile({ member }: { member: { name: string; role: string; image?: 
              square crop takes the top of the head off. Anchoring to the
              top keeps the face whole and crops the torso instead. */
           <img
-            src={member.image}
+            src={member.image.src}
             alt={member.name}
+            width={member.image.width}
+            height={member.image.height}
             loading="lazy"
-            width={480}
-            height={480}
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
         ) : (
@@ -52,9 +52,9 @@ function MemberTile({ member }: { member: { name: string; role: string; image?: 
   )
 }
 
-/** /team — the executive board, laid out like linear.app/about:
- *  a split masthead (claim left, voice right), then a bare portrait
- *  grid per subteam. No cards, no borders — the faces are the page. */
+/** /team — the executive board: a split masthead (claim left, voice
+ *  right), then a bare portrait grid per group. No cards, no borders;
+ *  the faces are the page. */
 export function TeamPage() {
   return (
     <>
@@ -123,38 +123,11 @@ export function TeamPage() {
             </dl>
           </Reveal>
 
-          {/* Closing CTA — same pattern as /sponsors: two-line
-              .cta-display ask, backglow, two rounded-full pills. */}
-          <Reveal className="relative py-24 text-center sm:py-40">
-            <div
-              aria-hidden
-              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-            />
-            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Be part of what we build.
-              <br />
-              Join the Warhawks today.
-            </h2>
-            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={<Link to="/join" />}
-              >
-                Join the Team
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                render={<Link to="/#contact" />}
-              >
-                Contact Us
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            </div>
-          </Reveal>
+          <ClosingCta
+            lines={["Be part of what we build.", "Join the Warhawks today."]}
+            primary={{ label: "Join the Team", href: "/join" }}
+            secondary={{ label: "Contact Us", href: `mailto:${team.email}` }}
+          />
         </div>
       </section>
     </>

@@ -1,48 +1,66 @@
-import { Link } from "react-router-dom"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { AppLink } from "@/components/site/AppLink"
 import { Reveal } from "@/components/site/Reveal"
+import { Button } from "@/components/ui/button"
+import { cn, isRoute } from "@/lib/utils"
+
+type CtaAction = { label: string; href: string }
+
+function CtaButton({
+  action,
+  variant,
+}: {
+  action: CtaAction
+  variant?: "secondary"
+}) {
+  // DESIGN.md, Buttons: internal destinations take ArrowRight, anything
+  // that leaves the page (web link, mailto, file) takes ArrowUpRight.
+  const Icon = isRoute(action.href) ? ArrowRight : ArrowUpRight
+  return (
+    <Button
+      size="lg"
+      variant={variant}
+      nativeButton={false}
+      render={<AppLink href={action.href} />}
+    >
+      {action.label}
+      <Icon data-icon="inline-end" />
+    </Button>
+  )
+}
 
 /**
- * The front page's closing ask — the same two-line .cta-display,
- * backglow, and matched pill pair the /team and /sponsors pages end on.
+ * The closing ask every page ends on: a two-line .cta-display over the
+ * team-green backglow and a matched pair of pills. Sits inside the
+ * caller's container.
  */
-export function ClosingCta() {
+export function ClosingCta({
+  lines,
+  primary,
+  secondary,
+  className,
+}: {
+  lines: [string, string]
+  primary: CtaAction
+  secondary: CtaAction
+  className?: string
+}) {
   return (
-    <section className="border-b">
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <Reveal className="relative py-24 text-center sm:py-40">
-          <div
-            aria-hidden
-            className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-          />
-          <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
-            Be part of what we build.
-            <br />
-            Join the Warhawks today.
-          </h2>
-          <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Button
-              size="lg"
-              nativeButton={false}
-              render={<Link to="/join" />}
-            >
-              Join the Team
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-            <Button
-              size="lg"
-              variant="secondary"
-              nativeButton={false}
-              render={<Link to="/sponsors" />}
-            >
-              Sponsor Us
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </div>
-        </Reveal>
+    <Reveal className={cn("relative py-24 text-center sm:py-40", className)}>
+      <div
+        aria-hidden
+        className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
+      />
+      <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
+        {lines[0]}
+        <br />
+        {lines[1]}
+      </h2>
+      <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
+        <CtaButton action={primary} />
+        <CtaButton action={secondary} variant="secondary" />
       </div>
-    </section>
+    </Reveal>
   )
 }

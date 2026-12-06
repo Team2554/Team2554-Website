@@ -23,7 +23,15 @@ export function HomePage() {
       <Hero />
       <About />
       <Awards />
-      <ClosingCta />
+      <section className="border-b">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <ClosingCta
+            lines={["Be part of what we build.", "Join the Warhawks today."]}
+            primary={{ label: "Join the Team", href: "/join" }}
+            secondary={{ label: "Sponsor Us", href: "/sponsors" }}
+          />
+        </div>
+      </section>
     </>
   )
 }

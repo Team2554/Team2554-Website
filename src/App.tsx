@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
 
 import { Nav } from "@/components/site/Nav"
 import { Footer } from "@/components/site/Footer"
@@ -9,14 +9,15 @@ import { GalleryPage } from "@/pages/GalleryPage"
 import { InfoPage } from "@/pages/InfoPage"
 import { HomePage } from "@/pages/HomePage"
 import { JoinPage } from "@/pages/JoinPage"
+import { NotFoundPage } from "@/pages/NotFoundPage"
 import { PressPage } from "@/pages/PressPage"
 import { SponsorsPage } from "@/pages/SponsorsPage"
 import { TeamPage } from "@/pages/TeamPage"
 
 /**
- * Route changes reset the scroll position; a route WITH a hash
- * (`/#sponsors`) scrolls to that element instead. Without this the
- * browser keeps the previous page's offset and a subpage opens
+ * Route changes reset the scroll position; a route with a hash
+ * (`/about#operations`) scrolls to that element instead. Without this
+ * the browser keeps the previous page's offset and a subpage opens
  * halfway down.
  */
 function ScrollBehaviour() {
@@ -24,8 +25,8 @@ function ScrollBehaviour() {
 
   React.useEffect(() => {
     if (hash) {
-      // The target may not be mounted on the first frame after a
-      // cross-page navigation, so try again once the paint lands.
+      // After a cross-page navigation the target may not be mounted
+      // yet, so try again once the paint lands.
       const scroll = () => document.querySelector(hash)?.scrollIntoView({ block: "start" })
       scroll()
       const id = window.requestAnimationFrame(scroll)
@@ -59,10 +60,7 @@ export function AppShell() {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/info" element={<InfoPage />} />
-            {/* Anything unknown lands on the front page rather than a
-                blank screen — this site is small enough not to need a
-                dedicated 404. */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />

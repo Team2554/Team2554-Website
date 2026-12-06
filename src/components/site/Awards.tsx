@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
+import { AwardRow } from "@/components/site/AwardRow"
 import { Reveal } from "@/components/site/Reveal"
 import { awards, sectionColor } from "@/data/site"
 
@@ -35,21 +36,7 @@ export function Awards() {
         <Reveal delay={80}>
           <ol className="mt-12 border-t">
             {recent.map((a) => (
-              <li
-                key={`${a.year}-${a.name}-${a.event}`}
-                className="row-hover grid gap-x-6 gap-y-2 border-b py-6 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(12rem,0.65fr)] sm:items-baseline"
-              >
-                <span className="mono accent-text text-sm font-semibold tabular-nums">
-                  {a.year}
-                </span>
-                <p className="font-medium tracking-tight text-pretty">
-                  {a.name}
-                  {a.person ? (
-                    <span className="font-normal text-muted-foreground"> — {a.person}</span>
-                  ) : null}
-                </p>
-                <p className="text-sm text-muted-foreground sm:text-right">{a.event}</p>
-              </li>
+              <AwardRow key={`${a.year}-${a.name}-${a.event}`} award={a} />
             ))}
           </ol>
         </Reveal>

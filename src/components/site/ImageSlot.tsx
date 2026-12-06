@@ -1,64 +1,46 @@
-import * as React from "react"
-
 import { cn } from "@/lib/utils"
 
 type ImageSlotProps = {
-  /** Provide a URL to show a real image; omit for the hairline placeholder. */
-  src?: string
-  alt?: string
+  src: string
+  alt: string
+  /** The file's own pixel size: reserves space and stops layout shift. */
+  width: number
+  height: number
   /** e.g. "aspect-square", "aspect-video", "aspect-[3/4]". */
   aspect?: string
-  /** Fixed-width mono monogram shown when there is no image. */
-  label?: React.ReactNode
   className?: string
-  /**
-   * "cover" fills the slot and crops — right for photos. "contain"
-   * fits the whole mark inside with a little breathing room, which is
-   * what a logo needs: a cropped wordmark is an unreadable logo.
-   */
-  fit?: "cover" | "contain"
 }
 
 /**
- * A framed image slot. Hairline border, no tint, no gradient.
- *
- * width/height are set explicitly so a lazy-loaded image cannot shift
- * layout as it arrives — the aspect class reserves the box, and the
- * intrinsic attributes stop the browser guessing before load.
+ * A framed photo: hairline outline, no tint, no gradient. The aspect
+ * class sets the box; the image fills it and crops. Lazy by default:
+ * every use sits below the fold.
  */
 export function ImageSlot({
   src,
-  alt = "",
+  alt,
+  width,
+  height,
   aspect = "aspect-video",
-  label,
   className,
-  fit = "cover",
 }: ImageSlotProps) {
   return (
     <div
       className={cn(
-        "bg-card relative flex items-center justify-center overflow-hidden rounded-xl",
-        // Photos get the 10% white outline; an empty slot keeps a hairline.
-        src ? "img-outline" : "border",
+        "bg-card img-outline relative overflow-hidden rounded-xl",
         aspect,
         className
       )}
     >
-      {src ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          width={640}
-          height={640}
-          className={cn(
-            "absolute inset-0 h-full w-full",
-            fit === "contain" ? "object-contain p-1.5" : "object-cover"
-          )}
-        />
-      ) : label ? (
-        <span className="mono accent-text text-2xl font-semibold opacity-80">{label}</span>
-      ) : null}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
   )
 }

@@ -16,24 +16,23 @@ export const team = {
   number: "2554",
   name: "The Warhawks",
   school: "John P. Stevens High School",
-  program: "FIRST Robotics Competition",
   district: "FIRST Mid-Atlantic",
   rookieYear: 2008,
   tagline: "Building tomorrow's engineers today.",
-  intro:
-    "The Warhawks — John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
   location: "Edison, NJ",
   email: "jpsrobotics@gmail.com",
-  hackathonUrl: "https://hackjps.org",
-  /** Team photo shown beside the "Who we are" copy in the About section. */
-  photo: aboutUsImage as string | null,
+  /** Team photo under the About statement on the front page (1440×1080). */
+  photo: { src: aboutUsImage, width: 1440, height: 1080 },
 }
 
+/** The season the content was last updated for. Bump it each January. */
+export const currentSeason = 2026
+
 /** Seasons competed, inclusive of the rookie year. */
-export const seasonsCompeted = 2026 - team.rookieYear + 1
+export const seasonsCompeted = currentSeason - team.rookieYear + 1
 
 // ─────────────────────────────────────────────────────────────
-// Routes. `nav` drives the header and the footer.
+// Routes. `nav` drives the header's links.
 // ─────────────────────────────────────────────────────────────
 
 export const nav = [
@@ -46,19 +45,24 @@ export const nav = [
 ]
 
 // ─────────────────────────────────────────────────────────────
-// Off-site presence. Note there is deliberately NO "main site"
-// link — this site is it.
+// Off-site destinations, each defined once. There is deliberately NO
+// link to jpsrobotics2554.org: this site is it.
 // ─────────────────────────────────────────────────────────────
 
-export const elsewhere: { label: string; href: string }[] = [
-  { label: "Hack JPS", href: "https://hackjps.org" },
-  { label: "YouTube", href: "https://www.youtube.com/@warhawksteam2554" },
+export const links = {
+  hackJps: "https://hackjps.org",
+  blueAlliance: "https://www.thebluealliance.com/team/2554",
+  docs: "https://docs.jpsrobotics2554.org",
+  frc: "https://www.firstinspires.org/robotics/frc",
+}
+
+/** Footer icons are keyed by `label`; add an icon there for a new network. */
+export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/jpsrobotics2554/" },
+  { label: "YouTube", href: "https://www.youtube.com/@warhawksteam2554" },
   { label: "Facebook", href: "https://www.facebook.com/jpsrobotics/" },
-  {
-    label: "The Blue Alliance",
-    href: "https://www.thebluealliance.com/team/2554",
-  },
+  { label: "TikTok", href: "https://www.tiktok.com/@warhawks2554" },
+  { label: "GitHub", href: "https://github.com/Team2554" },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -136,28 +140,39 @@ export const awards: {
   },
 ]
 
+/** Exec portraits are 480px wide JPEGs in public/exec_images/; `height` is the file's own. */
+const portrait = (file: string, height: number) => ({
+  src: `/exec_images/${file}.jpg`,
+  width: 480,
+  height,
+})
+const olivia = portrait("olivia", 637)
+
+export type Member = {
+  name: string
+  role: string
+  image?: ReturnType<typeof portrait>
+}
+
 // Executive Board 2026–2027, grouped by area.
-// Add a photo per person: give any member an `image: "/path.jpg"`.
-export const board: {
-  group: string
-  members: { name: string; role: string; image?: string }[]
-}[] = [
+// A member without an `image` shows their initials.
+export const board: { group: string; members: Member[] }[] = [
   {
     group: "Leadership",
     members: [
       {
         name: "Ishaan",
-        image: "/exec_images/ishaan.jpg",
+        image: portrait("ishaan", 577),
         role: "Build President",
       },
       {
         name: "Harshil K",
-        image: "/exec_images/harshil.jpg",
+        image: portrait("harshil", 624),
         role: "Build President",
       },
       {
         name: "Meer Patel",
-        image: "/exec_images/meer.jpg",
+        image: portrait("meer", 686),
         role: "Admin President",
       },
     ],
@@ -167,12 +182,12 @@ export const board: {
     members: [
       {
         name: "Shastha",
-        image: "/exec_images/shastha.jpg",
+        image: portrait("shastha", 572),
         role: "Mechanical Captain",
       },
       {
         name: "Dhairya P",
-        image: "/exec_images/dhairya.jpg",
+        image: portrait("dhairya", 582),
         role: "Mechanical Captain",
       },
       {
@@ -190,7 +205,7 @@ export const board: {
     members: [
       {
         name: "Mandar Padole",
-        image: "/exec_images/mandar.jpg",
+        image: portrait("mandar", 535),
         role: "Field Design Captain",
       },
       {
@@ -208,7 +223,7 @@ export const board: {
     members: [
       {
         name: "Olivia",
-        image: "/exec_images/olivia.jpg",
+        image: olivia,
         role: "Electrical Captain",
       },
       {
@@ -230,7 +245,7 @@ export const board: {
     members: [
       {
         name: "Sarthak",
-        image: "/exec_images/sarthak.jpg",
+        image: portrait("sarthak", 640),
         role: "Programming Captain",
       },
       {
@@ -248,12 +263,12 @@ export const board: {
       },
       {
         name: "Prathmesh",
-        image: "/exec_images/prathmesh.jpg",
+        image: portrait("prathmesh", 640),
         role: "Director of Visuals Production",
       },
       {
         name: "Olivia",
-        image: "/exec_images/olivia.jpg",
+        image: olivia,
         role: "Funding Manager",
       },
       {
@@ -289,6 +304,9 @@ export const legacyPresidents: { season: string; names: string }[] = [
   { season: "2013–2014", names: "Sam Mao, Nikki Huang" },
 ]
 
+/** The FIRST program mark closes the sponsor strip. It is recognition, not sponsorship, so it is not in `sponsors`. */
+export const firstLogo = { name: "FIRST Robotics Competition", src: "/sponsor-logos/first.png", width: 1027, height: 740 }
+
 /**
  * `logoInvert` handles mixed-polarity source art. These logos ship with
  * baked-in backgrounds: most are dark marks on white, one is a dark mark
@@ -300,14 +318,14 @@ export const legacyPresidents: { season: string; names: string }[] = [
 export const sponsors: {
   name: string
   blurb: string
-  logo?: string
+  logo?: { src: string; width: number; height: number }
   logoInvert?: boolean
 }[] = [
   {
     name: "Optimum",
     blurb:
       "Cost-effective, reliable internet and television services across the U.S.",
-    logo: "/sponsor-logos/optimum.png",
+    logo: { src: "/sponsor-logos/optimum.png", width: 1729, height: 358 },
     logoInvert: true,
   },
   {
@@ -315,28 +333,26 @@ export const sponsors: {
     blurb:
       "A global community of students who build projects and learn to code together.",
     // Color flag on transparency — red reads on the dark page as-is.
-    // Renamed from hack-club.png when the color art replaced the black
-    // flag, so browsers can't serve the stale cached mark.
-    logo: "/sponsor-logos/hack-club-flag.png",
+    logo: { src: "/sponsor-logos/hack-club-flag.png", width: 560, height: 315 },
   },
   {
     name: "GradeScout",
     blurb:
       "A startup app that helps students stay on top of grades and assignments.",
-    logo: "/sponsor-logos/gradescout.png",
+    logo: { src: "/sponsor-logos/gradescout.png", width: 1246, height: 211 },
   },
   {
-    name: "Kasa Baella Realty",
+    name: "Kasa Bella Realty",
     blurb:
       "A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.",
-    logo: "/sponsor-logos/kasa-bella-realty.png",
+    logo: { src: "/sponsor-logos/kasa-bella-realty.png", width: 321, height: 96 },
     logoInvert: true,
   },
   {
     name: "Electronic Technology Society of NJ",
     blurb:
       "Members share an interest in electronics through workshops, seminars, and community projects.",
-    logo: "/sponsor-logos/etsnj.png",
+    logo: { src: "/sponsor-logos/etsnj.png", width: 144, height: 135 },
   },
   {
     name: "True Edu",
@@ -344,7 +360,7 @@ export const sponsors: {
       "An education company backing the Warhawks' build season.",
     // Colour shield emblem on transparency — reads on the dark page
     // as-is, so no invert.
-    logo: "/sponsor-logos/true-edu.avif",
+    logo: { src: "/sponsor-logos/true-edu.avif", width: 318, height: 234 },
   },
   {
     name: "Picatinny STEM",
@@ -361,9 +377,8 @@ export const sponsors: {
     name: "EMS Marcon",
     blurb:
       "A Rahway, NJ marine automation company that has built cargo-control and engine-room systems for ships since 1978.",
-    // Source art is a photo collage, not a logo — it cannot read at 28px
-    // in monochrome. Falls back to the set name until a real mark exists.
-    // logo: "/sponsor-logos/ems-marcon.png",
+    // The source art is a photo collage, not a logo, so it is listed by
+    // name only until a real mark exists.
   },
   {
     name: "ValueMate",
@@ -386,7 +401,6 @@ export const sponsors: {
 export const sponsorship = {
   packetUrl: "/sponsorship-packet.pdf",
   packetSeason: "2025-2026",
-  packetPages: 4,
   contactEmail: "jpsroboticsmarketing@gmail.com",
   /**
    * Each tier is additive: it carries everything the tier above it in
@@ -507,7 +521,7 @@ export const press: {
 
 // ─────────────────────────────────────────────────────────────
 // Section accents. One green family, separated by lightness.
-// Used ONLY on the index numeral, its rule, and small marks.
+// Set as --accent on a section; used ONLY on small marks and text.
 // ─────────────────────────────────────────────────────────────
 
 export const sectionColor = {
