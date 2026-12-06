@@ -68,8 +68,8 @@ const place = team.location
 export const routes: Record<RouteKey, RouteMeta> = {
   home: {
     path: "/",
-    title: `${team.name} | FRC Team ${team.number} | ${school} Robotics, ${place}`,
-    description: `Team ${team.number} The Warhawks is the FIRST Robotics Competition team at ${school} in ${place}. Since ${team.rookieYear} we have designed, built, and competed with a new robot every season in ${team.district}, run Hack JPS, and reached thousands of students through outreach.`,
+    title: `${team.name} | FRC Team ${team.number} | JPS Robotics, ${place}`,
+    description: `FRC Team ${team.number}, the Warhawks, is the FIRST Robotics team at ${school} in ${place}. Since ${team.rookieYear} we build a new robot every season and run Hack JPS.`,
     pageType: "WebPage",
     label: "Home",
     changefreq: "weekly",
@@ -77,8 +77,8 @@ export const routes: Record<RouteKey, RouteMeta> = {
   },
   about: {
     path: "/about",
-    title: `About the Warhawks | FRC Team ${team.number} at ${school}`,
-    description: `Who the Warhawks are: ${school}'s FIRST Robotics team in ${place}, competing since ${team.rookieYear} across ${seasonsCompeted} seasons with four subteams — Mechanical, Electrical, Programming, and Operations.`,
+    title: `About | FRC Team ${team.number} Warhawks at John P. Stevens HS`,
+    description: `The Warhawks, ${school}'s FIRST Robotics team in ${place}: ${seasonsCompeted} seasons since ${team.rookieYear}, with Mechanical, Electrical, Programming, and Operations subteams.`,
     pageType: "AboutPage",
     label: "About",
     changefreq: "monthly",
@@ -87,7 +87,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   team: {
     path: "/team",
     title: `Executive Board | FRC Team ${team.number} The Warhawks`,
-    description: `Meet the student leadership of FRC Team ${team.number}: the presidents and captains running the Mechanical, Electrical, Programming, Field Design, and Operations subteams at ${school}.`,
+    description: `Meet the student leaders of FRC Team ${team.number}: the presidents and captains of the Mechanical, Electrical, Programming, Field Design, and Operations subteams.`,
     pageType: "ProfilePage",
     label: "Team",
     changefreq: "monthly",
@@ -96,7 +96,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   press: {
     path: "/press",
     title: `Press Coverage | FRC Team ${team.number} The Warhawks`,
-    description: `News coverage of the Warhawks, including Cheddar News on VisualEyes, recognition from the New Jersey State Senate, Optimum's Innovator Awards, and Code4Hope at Hack JPS.`,
+    description: `News coverage of the Warhawks: Cheddar News on VisualEyes, a New Jersey State Senator's office, Optimum's Innovator Awards, and Code4Hope at Hack JPS.`,
     pageType: "CollectionPage",
     label: "Press",
     changefreq: "monthly",
@@ -105,7 +105,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   sponsors: {
     path: "/sponsors",
     title: `Sponsors & Sponsorship | FRC Team ${team.number} The Warhawks`,
-    description: `The companies and neighbors backing FRC Team ${team.number} in ${place}, and how to sponsor a high school robotics team: tiers from $50 to $3,000+, the ${sponsorship.packetSeason} sponsorship packet, and in-kind support.`,
+    description: `The companies backing FRC Team ${team.number} in ${place}, and how to sponsor a high school robotics team: tiers from $50 to $3,000+ and in-kind support.`,
     pageType: "CollectionPage",
     label: "Sponsors",
     changefreq: "monthly",
@@ -114,7 +114,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   gallery: {
     path: "/gallery",
     title: `Photo Gallery | FRC Team ${team.number} The Warhawks`,
-    description: `Photos of the Warhawks in the lab, at FIRST Mid-Atlantic competitions, at Hack JPS, and at STEM outreach events around ${place}.`,
+    description: `Photos of FRC Team ${team.number} in the lab during build season, at competitions, at Hack JPS, and at STEM outreach events around ${place}.`,
     pageType: "CollectionPage",
     label: "Gallery",
     changefreq: "monthly",
@@ -123,7 +123,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   awards: {
     path: "/awards",
     title: `Awards & Recognition | FRC Team ${team.number} The Warhawks`,
-    description: `Every award FRC Team ${team.number} has earned since ${team.rookieYear}: District Event Finalist, Quality Award, Gracious Professionalism Award, Altice USA Excellence in Innovation, and FIRST Dean's List honors.`,
+    description: `Every award FRC Team ${team.number} has earned since ${team.rookieYear}, including Gracious Professionalism, Quality Award, Altice USA Excellence in Innovation, and Dean's List.`,
     pageType: "CollectionPage",
     label: "Awards",
     changefreq: "yearly",
@@ -131,17 +131,17 @@ export const routes: Record<RouteKey, RouteMeta> = {
   },
   join: {
     path: "/join",
-    title: `Join the Team | FRC Team ${team.number} The Warhawks at ${school}`,
-    description: `Applications to join the Warhawks robotics team at ${school} are closed for this season. Check back next season.`,
+    title: `Join the Warhawks | FRC Team ${team.number} | JPS Robotics`,
+    description: `Applications to join the Warhawks robotics team at ${school} are closed for this season. Read how the subteams work and check back next season.`,
     pageType: "WebPage",
     label: "Join",
     changefreq: "monthly",
-    priority: 0.9,
+    priority: 0.5,
   },
   info: {
     path: "/info",
     title: `Info & Links | FRC Team ${team.number} The Warhawks`,
-    description: `Every link for FRC Team ${team.number} in one place: FIRST Robotics Competition, The Blue Alliance record, Hack JPS, the sponsorship packet, and the team's social channels.`,
+    description: `Every link for FRC Team ${team.number}: FIRST Robotics Competition, The Blue Alliance record, Hack JPS, the sponsorship packet, and the team's social channels.`,
     pageType: "WebPage",
     label: "Info",
     changefreq: "monthly",
@@ -226,6 +226,7 @@ function organization() {
       url: team.hackathonUrl,
       description: "The Warhawks' annual student hackathon.",
     },
+    award: awards.map((a) => `${a.name}, ${a.event} (${a.year})`),
     sponsor: sponsors.map((s) => ({ "@type": "Organization", name: s.name })),
     sameAs: [
       ...elsewhere.filter((e) => e.href !== team.hackathonUrl).map((e) => e.href),
@@ -306,15 +307,13 @@ function routeNodes(key: RouteKey): unknown[] {
           itemListElement: awards.map((a, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: {
-              "@type": "Event",
-              name: `${a.name} (${a.year})`,
-              description: a.person
-                ? `${a.name}, ${a.event} — ${a.person}`
-                : `${a.name}, ${a.event}`,
-              startDate: String(a.year),
-              organizer: { "@id": ORG_ID },
-            },
+            // Plain name + description: the awards were presented at events
+            // but we have no venue or exact date, so an Event node would
+            // be invalid. The year is in the name.
+            name: `${a.name} (${a.year})`,
+            description: a.person
+              ? `${a.name}, ${a.event} — ${a.person}`
+              : `${a.name}, ${a.event}`,
           })),
         },
       ]
@@ -392,38 +391,6 @@ function routeNodes(key: RouteKey): unknown[] {
             description: `${t.range}: ${t.adds.join("; ")}`,
             priceCurrency: "USD",
           })),
-        },
-      ]
-    case "about":
-      return [
-        {
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: `What is FRC Team ${team.number}?`,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: `The Warhawks are the FIRST Robotics Competition team at ${team.school} in ${team.location}, competing in ${team.district} since ${team.rookieYear}.`,
-              },
-            },
-            {
-              "@type": "Question",
-              name: "What do the subteams do?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Mechanical builds the robot and practice field; Electrical wires the control board; Programming writes the Java robot code and autonomous routines; Operations runs outreach such as Hack JPS and STEM Day, sponsorships, and media.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "Do I need experience to join?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: `No. Tryouts are open to all ${team.school} students and most members join with no robotics experience.`,
-              },
-            },
-          ],
         },
       ]
     default:

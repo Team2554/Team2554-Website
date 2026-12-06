@@ -12,6 +12,7 @@
 // through to the bare template (copied to 404.html by the build).
 
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
+import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
@@ -26,6 +27,34 @@ const { render, routeKeys, routes } = await import(
 
 const SITE_URL = "https://jpsrobotics2554.org"
 const today = new Date().toISOString().slice(0, 10)
+
+// lastmod should be when the content last changed, not the build date:
+// crawlers learn to ignore a lastmod that moves on every deploy. Use the
+// newest commit touching the route's page or the shared content files;
+// fall back to today where history is unavailable (shallow CI clone).
+const pageFile = {
+  "/": "HomePage",
+  "/about": "AboutPage",
+  "/team": "TeamPage",
+  "/press": "PressPage",
+  "/sponsors": "SponsorsPage",
+  "/gallery": "GalleryPage",
+  "/awards": "AwardsPage",
+  "/join": "JoinPage",
+  "/info": "InfoPage",
+}
+function lastmod(route) {
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", `src/pages/${pageFile[route]}.tsx`, "src/data"],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today
+  } catch {
+    return today
+  }
+}
 
 for (const key of routeKeys) {
   const { html, head } = render(key)
@@ -44,9 +73,18 @@ for (const key of routeKeys) {
   console.log(`prerendered ${route.padEnd(10)} → ${path.relative(root, path.join(outDir, "index.html"))}`)
 }
 
-// Unknown routes get the bare template with the home metadata so a
-// 404 still unfurls with a title instead of an empty card.
-const fallback = template.replace("<!--seo-head-->", render("home").head)
+// Unknown routes get the bare template with a noindex, canonical-less
+// head: a 404 must never be indexed or name the home page as canonical.
+const notFoundHead = [
+  "<title>Page not found | FRC Team 2554 The Warhawks</title>",
+  '<meta name="description" content="This page does not exist. Head back to the Warhawks home page." />',
+].join("\n    ")
+const fallback = template
+  .replace("<!--seo-head-->", notFoundHead)
+  .replace(
+    /<meta name="robots" content="[^"]*" \/>/,
+    '<meta name="robots" content="noindex, follow" />'
+  )
 await writeFile(path.join(dist, "404.html"), fallback)
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -58,13 +96,18 @@ ${routeKeys
     const loc = r.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod(r.path)}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority.toFixed(1)}</priority>
-    <image:image>
+${
+  // The same preview photo on every URL says nothing; list it once.
+  r.path === "/"
+    ? `    <image:image>
       <image:loc>${SITE_URL}/og-image.jpg</image:loc>
     </image:image>
-  </url>`
+`
+    : ""
+}  </url>`
   })
   .join("\n")}
 </urlset>

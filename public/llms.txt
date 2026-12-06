@@ -12,7 +12,6 @@
 - Subteams: Mechanical, Electrical, Programming, Operations
 - Mission: Empowering students to innovate and make impact through FIRST Robotics competition.
 - Contact: jpsrobotics@gmail.com (general; students answer everything sent here), jpsroboticsmarketing@gmail.com (sponsorship)
-- Contact form: https://jpsrobotics2554.org/#contact
 - Competition record: https://www.thebluealliance.com/team/2554
 - Hackathon: https://hackjps.org
 - Documentation: https://docs.jpsrobotics2554.org
@@ -27,6 +26,7 @@
 - [Sponsors](https://jpsrobotics2554.org/sponsors): Current sponsors and sponsorship tiers ($50 to $3,000+).
 - [Sponsorship packet (PDF)](https://jpsrobotics2554.org/sponsorship-packet.pdf): The 2025-2026 sponsorship tiers and benefits.
 - [Gallery](https://jpsrobotics2554.org/gallery): Photos from build season, competitions, and outreach.
+- [Join](https://jpsrobotics2554.org/join): Joining the team. Applications are closed for this season.
 - [Info & links](https://jpsrobotics2554.org/info): Every external link for the team in one place.
 
 ## About the team
