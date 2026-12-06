@@ -192,10 +192,12 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Asad",
+        image: portrait("asad", 669),
         role: "Mechanical Captain",
       },
       {
-        name: "Vivek",
+        name: "Abheek",
+        image: portrait("abheek", 597),
         role: "Mechanical Captain",
       },
     ],
@@ -210,10 +212,12 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Kaushik C",
+        image: portrait("kaushik", 602),
         role: "Field Design Captain",
       },
       {
         name: "Arjun",
+        image: portrait("arjun", 550),
         role: "Safety & Organization Captain",
       },
     ],
@@ -228,14 +232,17 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Advik",
+        image: portrait("advik", 663),
         role: "Electrical Captain",
       },
       {
-        name: "Advait",
+        name: "Advaith",
+        image: portrait("advaith", 661),
         role: "Electrical Captain",
       },
       {
         name: "Ahaan",
+        image: portrait("ahaan", 663),
         role: "Electrical Captain",
       },
     ],
@@ -250,6 +257,7 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Kriday",
+        image: portrait("kriday", 600),
         role: "Programming Captain",
       },
     ],
@@ -259,6 +267,7 @@ export const board: { group: string; members: Member[] }[] = [
     members: [
       {
         name: "Aryan Mittal",
+        image: portrait("aryan", 662),
         role: "Operations Programming Manager",
       },
       {
@@ -273,14 +282,17 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Ibrahim Ahmad",
+        image: portrait("ibrahim", 568),
         role: "Operations Manager",
       },
       {
         name: "Arya Vora",
+        image: portrait("arya", 598),
         role: "PR Manager",
       },
       {
         name: "Aadi",
+        image: portrait("aadi", 597),
         role: "Mentoring Liaison",
       },
     ],
