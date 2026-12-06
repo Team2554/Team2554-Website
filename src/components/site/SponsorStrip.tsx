@@ -6,21 +6,13 @@ import { sponsors } from "@/data/site"
  * below it. Shared by /sponsors and the front-page About section so the two
  * never drift.
  *
- * Default: grayscale at rest, brightening on hover (the /sponsors
- * treatment). `color` shows every mark in its own colour at rest —
- * the front page uses this.
+ * Every mark shows in its own colour.
  *
  * The strip carries one extra mark: the FIRST program logo. It is
  * recognition, not sponsorship — deliberately NOT in `sponsors`, so
  * any headline count never includes it.
  */
-export function SponsorStrip({
-  className,
-  color = false,
-}: {
-  className?: string
-  color?: boolean
-}) {
+export function SponsorStrip({ className }: { className?: string }) {
   const stripLogos = [
     ...sponsors
       .filter((s) => s.logo)
@@ -32,11 +24,9 @@ export function SponsorStrip({
   return (
     /* flex-nowrap with responsive heights so all marks share the line
        at every width. Marks whose source art is black (Optimum, Kasa
-       Bella) are inverted so they read on the dark ground. In the
-       grayscale mode hover lifts ONLY the grayscale: inverted marks stay
-       inverted, so the hover colour is the inverted palette. In colour
-       mode a paired hue-rotate undoes the colour flip so any accent in
-       the mark — Optimum's orange dot — keeps its real hue. */
+       Bella) are inverted so they read on the dark ground. A paired
+       hue-rotate undoes the colour flip so any accent in the mark —
+       Optimum's orange dot — keeps its real hue. */
     <ul
       className={cn(
         // Below sm the marks sit in a fixed three-column grid — seven
@@ -53,7 +43,7 @@ export function SponsorStrip({
         <li
           key={s.name}
           className={cn(
-            "group flex w-full justify-center sm:w-auto",
+            "flex w-full justify-center sm:w-auto",
             // The mark count no longer divides by three, so the last
             // row is short. Centre its orphan rather than let it hang
             // against the left edge. No-op once the count is a
@@ -80,12 +70,7 @@ export function SponsorStrip({
                   s.name === "True Edu" ? "h-12 sm:h-11 lg:h-14"
                 : "h-10 sm:h-8 lg:h-11",
               "w-full object-contain sm:w-auto",
-              color
-                ? s.invert && "invert hue-rotate-180"
-                : [
-                    "grayscale transition-[filter] duration-150 group-hover:grayscale-0",
-                    s.invert && "invert",
-                  ]
+              s.invert && "invert hue-rotate-180"
             )}
           />
         </li>

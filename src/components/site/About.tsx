@@ -23,7 +23,7 @@ export function About() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
         <Reveal>
-          <SponsorStrip color />
+          <SponsorStrip />
           <div className="mt-8 flex flex-wrap items-center gap-x-1 gap-y-2">
             <p className="eyebrow">Backed by the companies and programs behind us</p>
             <Link
