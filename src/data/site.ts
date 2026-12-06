@@ -89,6 +89,11 @@ export const awards: {
   },
   {
     year: 2025,
+    name: "Playoff Quarterfinalist",
+    event: "Brunswick Eruption Off-Season Event",
+  },
+  {
+    year: 2025,
     name: "Team Sustainability Award sponsored by Dow",
     event: "FMA District Centennial Event",
   },

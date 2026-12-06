@@ -176,10 +176,11 @@ Sitemap: https://jpsrobotics2554.org/sitemap.xml
 # - 2014–2015: Mandev, Susan
 # - 2013–2014: Sam Mao, Nikki Huang
 #
-# ## Awards (2008–2026, 14 entries)
+# ## Awards (2008–2026, 15 entries)
 #
 # - 2026: Gracious Professionalism Award — FMA District Seneca Event
 # - 2026: FIRST Leadership Award Semi-Finalist (Vedanth R.) — FMA District Championship
+# - 2025: Playoff Quarterfinalist — Brunswick Eruption Off-Season Event
 # - 2025: Team Sustainability Award sponsored by Dow — FMA District Centennial Event
 # - 2025: 2nd Place, District Event Finalist — FMA District Seneca Event
 # - 2025: Quality Award — FMA District Seneca Event
