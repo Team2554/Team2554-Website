@@ -37,7 +37,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="cta-display mt-16 text-[clamp(1.75rem,3.6vw,2.75rem)] sm:mt-24">
+          <h2 className="cta-display mt-16 text-pretty text-[clamp(1.75rem,3.6vw,2.75rem)] sm:mt-24">
             We are the Warhawks.{" "}
             <span className="text-muted-foreground">
               {team.school}&apos;s FIRST robotics team. Every year
@@ -54,8 +54,7 @@ export function About() {
               src={team.photo}
               alt={`Students from FIRST Robotics Team ${team.number}, the Warhawks`}
               aspect="aspect-[4/3] sm:aspect-[16/9]"
-              rounded="rounded-2xl"
-              label={team.number}
+                            label={team.number}
               className="mt-20 sm:mt-28"
             />
           </Reveal>

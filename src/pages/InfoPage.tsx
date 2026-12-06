@@ -125,7 +125,7 @@ function InfoCard({ link }: { link: InfoLink }) {
   )
 
   const className =
-    "row-hover group border-border/60 hover:border-border flex h-full flex-col rounded-2xl border p-6"
+    "row-hover group border-border/60 hover:border-border flex h-full flex-col rounded-xl border p-6"
 
   if (link.external) {
     return (

@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
@@ -45,7 +47,7 @@ export function SponsorsPage() {
           <Reveal>
             {/* Same voice as the closing CTA — .cta-display, full
                 container width, no max-w cap. */}
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+            <h1 className="cta-display text-pretty text-[clamp(1.75rem,3.6vw,2.75rem)]">
               Powered by our community of supporters.{" "}
               <span className="text-muted-foreground">
                 {spellCount(sponsors.length)} companies and neighbors funding the
@@ -100,7 +102,6 @@ export function SponsorsPage() {
               <Button
                 size="lg"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={
                   <a
                     href={`mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
@@ -110,12 +111,12 @@ export function SponsorsPage() {
                 }
               >
                 Contact Us
+                <ArrowRight data-icon="inline-end" />
               </Button>
               <Button
                 size="lg"
                 variant="secondary"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={
                   <a
                     href={sponsorship.packetUrl}
@@ -125,6 +126,7 @@ export function SponsorsPage() {
                 }
               >
                 Sponsorship Packet
+                <ArrowUpRight data-icon="inline-end" />
               </Button>
             </div>
           </Reveal>

@@ -10,7 +10,6 @@ type ImageSlotProps = {
   aspect?: string
   /** Fixed-width mono monogram shown when there is no image. */
   label?: React.ReactNode
-  rounded?: string
   className?: string
   /**
    * "cover" fills the slot and crops — right for photos. "contain"
@@ -32,16 +31,16 @@ export function ImageSlot({
   alt = "",
   aspect = "aspect-video",
   label,
-  rounded = "rounded-xl",
   className,
   fit = "cover",
 }: ImageSlotProps) {
   return (
     <div
       className={cn(
-        "bg-card relative flex items-center justify-center overflow-hidden border",
+        "bg-card relative flex items-center justify-center overflow-hidden rounded-xl",
+        // Photos get the 10% white outline; an empty slot keeps a hairline.
+        src ? "img-outline" : "border",
         aspect,
-        rounded,
         className
       )}
     >

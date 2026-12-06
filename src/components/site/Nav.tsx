@@ -60,7 +60,7 @@ export function Nav() {
           ))}
           <Button
             size="sm"
-            className="btn-green"
+            variant="team"
             nativeButton={false}
             render={<Link to="/join" />}
           >
@@ -92,7 +92,9 @@ export function Nav() {
                 <SheetClose
                   render={
                     <Button
-                      className="btn-green mt-4"
+                      variant="team"
+                      size="lg"
+                      className="mt-4"
                       nativeButton={false}
                       render={<Link to="/join" />}
                     />

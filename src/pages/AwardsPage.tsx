@@ -35,7 +35,7 @@ export function AwardsPage() {
                 students recognized today.
               </p>
               <p className="mt-4 text-sm text-muted-foreground/70">
-                <span className="mono">{firstYear}—{latestYear}</span> · {awards.length} entries
+                <span className="mono">{firstYear}—{latestYear}</span> · <span className="tabular">{awards.length}</span> entries
               </p>
             </div>
           </Reveal>

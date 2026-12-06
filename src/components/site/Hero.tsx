@@ -30,21 +30,21 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-12">
           <Button
             size="lg"
-            className="btn-green"
+            variant="team"
             nativeButton={false}
             render={<Link to="/#about" />}
           >
             Learn More
-            <ArrowRight className="opacity-50" />
+            <ArrowRight data-icon="inline-end" />
           </Button>
           <Button
             size="lg"
-            variant="outline"
+            variant="secondary"
             nativeButton={false}
             render={<Link to="/#events" />}
           >
             Outreach
-            <ArrowUpRight className="opacity-50" />
+            <ArrowUpRight data-icon="inline-end" />
           </Button>
         </div>
       </div>

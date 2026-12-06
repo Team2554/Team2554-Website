@@ -34,8 +34,9 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
    70%). It marks the ask; it appears nowhere else.
 5. **Every panel leads with a number**, set large, heavy, and `tabular-nums`.
 6. **Pills carry metadata** — rounded-full, hairline, 12px.
-7. **Buttons come in a matched pair** — light primary, dark hairline secondary,
-   both with a trailing glyph. Never a bare label.
+7. **Buttons come in a matched pair** — a primary (light, or `team` green for
+   identity actions) and a dark hairline `secondary`, both with a trailing
+   glyph. Never a bare label. See "Buttons" below.
 8. **Two text tiers only.** No third gray.
 9. **Decoration must be content-bearing.** If it doesn't carry information, it
    is not allowed. This is the line between this design and the reverted one.
@@ -103,7 +104,7 @@ wider than +0.02em, nothing under 12px.
 | Role | Size | Weight | Tracking |
 |---|---|---|---|
 | Display | `clamp(2.5rem, 5.5vw, 4rem)` | 700 | −0.03em, lh 1.06 |
-| CTA display (`.cta-display`) | `clamp(1.75rem, 3.6vw, 2.75rem)` | 600 | −0.032em, lh 1.12, **sentence case** — never uppercase; closing asks read as sentences, not posters. Exactly two lines, one sentence per line. Paired with two `size="lg"` rounded-full pills (light primary + `secondary` dark, `px-7`). |
+| CTA display (`.cta-display`) | `clamp(1.75rem, 3.6vw, 2.75rem)` | 600 | −0.032em, lh 1.12, **sentence case** — never uppercase; closing asks read as sentences, not posters. Exactly two lines, one sentence per line. Paired with two `size="lg"` buttons (light primary + `secondary`). |
 | H2 | `clamp(1.75rem, 2.8vw, 2.25rem)` | 700 | −0.02em, lh 1.15 |
 | Panel title | 17px | 600 | −0.01em |
 | Stat numeral | `clamp(1.75rem, 2.5vw, 2.5rem)` | 700 | −0.02em, `tabular-nums` |
@@ -189,11 +190,63 @@ Impact's seasons-competed figure and the award ledger, both derived from data.
 (The hero's tick strip carried that signal until the hero went to photographs;
 the derived figures survived the change, the chart did not.)
 
+## Radius
+
+One scale. Nothing else is allowed (no `rounded-md`, `rounded-2xl`, arbitrary
+`rounded-[…]`); `--radius-xl` is pinned to 16px and `2xl` is an alias of it.
+
+| Token | Value | Used for |
+|---|---|---|
+| `rounded-full` | pill | **Buttons** (every size), pills/chips, dots |
+| `rounded-xl` | 16px | Surfaces: cards, photos, image slots |
+| `rounded-lg` | 12px | Controls and small tiles: inputs, selects, member portraits, row-hover wells |
+
+Nesting: inner radius = outer radius − the gap between them. A photo clipped
+inside a bordered card (`overflow-hidden`) inherits the card's curve, so it needs
+no radius of its own. Never give a nested child the same radius as its parent
+when there is padding between them.
+
+## Buttons
+
+Every button-like element goes through `src/components/ui/button.tsx`. Links
+render through it with `render={<Link />}` / `render={<a />}` and
+`nativeButton={false}`. No hand-rolled pill classes, no `rounded-full px-7`
+overrides, no per-page colour classes.
+
+| Variant | Look | Use |
+|---|---|---|
+| `default` | light fill | Primary action |
+| `team` | `--team` fill, white label | Identity actions (Join, hero primary) |
+| `secondary` | dark fill + hairline | Second half of a pair |
+| `ghost` | text, muted fill on hover | Icon buttons (menu, close) |
+| `link` | underline on hover | Inline text actions |
+
+| Size | Height | Use |
+|---|---|---|
+| `sm` | 32px | Nav |
+| `default` | 40px | In-flow |
+| `lg` | 44px | Page-level CTAs and pairs (touch-target floor) |
+| `icon` / `icon-sm` | 40 / 32px | Icon-only (always `aria-label`) |
+
+All variants are pills. Trailing glyphs are `<Icon data-icon="inline-end" />`
+(dimmed to 60%, optical right padding is handled by the size). Internal
+destination: `ArrowRight`; external or `mailto`/file: `ArrowUpRight`. Press is
+`scale(0.96)`. Plain text links with an arrow (e.g. "See the coverage") are
+not buttons and keep their own muted-text style.
+
 ## Motion
 
-150ms hover, 200ms hero entrance, `cubic-bezier(0.16, 1, 0.3, 1)`. Exactly one
-entrance animation, once. Everything else is hover/focus.
-`prefers-reduced-motion` disables all of it.
+One easing, `--ease-site` (`cubic-bezier(0.16, 1, 0.3, 1)`, `ease-site` in
+Tailwind). 150ms for hover/press colour changes, 200ms for the sheet slide and
+nav border, 500ms hero entrance, 600ms scroll reveal. Hover transitions name
+their properties; never `transition: all`. `prefers-reduced-motion` drops the
+entrances and, via a catch-all in `index.css`, collapses every transition so
+hover lifts and image zooms stop moving.
+
+## Images
+
+Photos carry `.img-outline` (1px white at 10%, inset). An empty `ImageSlot`
+placeholder keeps a plain hairline border instead.
 
 ## Accessibility
 

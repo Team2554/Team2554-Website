@@ -9,6 +9,8 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', sans-serif;
+    --color-team: var(--team);
+    --color-team-hover: var(--team-hover);
     --color-up: var(--up);
     --color-down: var(--down);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -45,8 +47,9 @@
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-xl: 1rem; /* surfaces: cards, photos. See DESIGN.md, Radius */
+    --radius-2xl: 1rem; /* retired alias: never use, same as xl */
+    --ease-site: cubic-bezier(0.16, 1, 0.3, 1);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
 }
@@ -130,6 +133,10 @@
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
     }
+  /* Headings balance their lines; body copy avoids orphans. Long
+     paragraph-like headings opt out with text-pretty. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
   html {
     @apply font-sans;
     }
@@ -219,7 +226,9 @@
 }
 
 .row-hover {
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 150ms var(--ease-site),
+    border-color 150ms var(--ease-site);
 }
 .row-hover:hover {
   background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
@@ -243,6 +252,14 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-rise > * { animation: none; }
   .reveal-hidden { opacity: 1; transform: none; transition: none; }
+  /* Catch-all for hover lifts, image zooms and the sheet slide: keep
+     the colour change, drop the movement. */
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ── Section accents ─────────────────────────────────────────────
@@ -297,15 +314,4 @@
   color: transparent;
   -webkit-text-stroke: 1.5px color-mix(in oklch, var(--c-season) 60%, transparent);
   user-select: none;
-}
-
-/* Solid team-green action — the accent as a fill. White label
-   measures 5.01:1 on #15803D, clearing AA; hover steps DOWN the
-   same hue ladder rather than glowing brighter. */
-.btn-green {
-  background-color: var(--team);
-  color: oklch(0.99 0 0);
-}
-.btn-green:hover:not(:disabled) {
-  background-color: var(--team-hover);
 }

@@ -30,7 +30,7 @@ const years = [
 
 // Matches the Input beside it.
 const selectClass =
-  "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
+  "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
 
 function GalleryImage({
   src,
@@ -44,7 +44,7 @@ function GalleryImage({
   date: string
 }) {
   return (
-    <div className="group bg-card border-border/60 hover:border-border relative overflow-hidden rounded-2xl border transition-colors">
+    <div className="group bg-card border-border/60 hover:border-border relative overflow-hidden rounded-xl border transition-colors duration-150 ease-site">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={src}

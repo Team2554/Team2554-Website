@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/site/Reveal"
@@ -25,19 +26,19 @@ export function ClosingCta() {
             <Button
               size="lg"
               nativeButton={false}
-              className="rounded-full px-7"
               render={<Link to="/join" />}
             >
               Join the Team
+              <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
               size="lg"
               variant="secondary"
               nativeButton={false}
-              className="rounded-full px-7"
               render={<Link to="/sponsors" />}
             >
               Sponsor Us
+              <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
         </Reveal>

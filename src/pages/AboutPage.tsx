@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/site/Reveal"
@@ -114,7 +115,7 @@ export function AboutPage() {
             <img
               src="/og-image.jpg"
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
-              className="aspect-[4/3] w-full rounded-lg border object-cover object-[center_65%] sm:aspect-[1.9/1]"
+              className="aspect-[4/3] w-full rounded-xl img-outline object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>
 
@@ -187,7 +188,7 @@ export function AboutPage() {
                     src={s.image}
                     alt={`The ${s.name} subteam at work`}
                     loading="lazy"
-                    className="aspect-[3/2] w-full max-w-md rounded-lg border object-cover"
+                    className="aspect-[3/2] w-full max-w-md rounded-xl img-outline object-cover"
                   />
                 }
                 lead={s.lead}
@@ -222,19 +223,19 @@ export function AboutPage() {
               <Button
                 size="lg"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={<Link to="/join" />}
               >
                 Join the Team
+                <ArrowRight data-icon="inline-end" />
               </Button>
               <Button
                 size="lg"
                 variant="secondary"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={<Link to="/team" />}
               >
                 Meet the Team
+                <ArrowRight data-icon="inline-end" />
               </Button>
             </div>
           </Reveal>

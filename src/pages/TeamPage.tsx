@@ -25,7 +25,7 @@ function initials(name: string) {
 function MemberTile({ member }: { member: { name: string; role: string; image?: string } }) {
   return (
     <figure>
-      <div className="bg-card img-outline relative aspect-square overflow-hidden rounded-md">
+      <div className="bg-card img-outline relative aspect-square overflow-hidden rounded-lg">
         {member.image ? (
           /* object-top: the source headshots are portrait; a centred
              square crop takes the top of the head off. Anchoring to the
@@ -139,19 +139,19 @@ export function TeamPage() {
               <Button
                 size="lg"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={<Link to="/join" />}
               >
                 Join the Team
+                <ArrowRight data-icon="inline-end" />
               </Button>
               <Button
                 size="lg"
                 variant="secondary"
                 nativeButton={false}
-                className="rounded-full px-7"
                 render={<Link to="/#contact" />}
               >
                 Contact Us
+                <ArrowRight data-icon="inline-end" />
               </Button>
             </div>
           </Reveal>
