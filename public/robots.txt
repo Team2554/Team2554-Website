@@ -113,10 +113,11 @@ Sitemap: https://jpsrobotics2554.org/sitemap.xml
 # - 2008: Started as rookies at the New York City Regional (Rookie Participation Award).
 # - 2009: Won a Website Award at the New York City Regional.
 # - Since then the team has grown from a handful of students into four subteams and a long list of alumni.
+# - 2021: FIRST Innovation Challenge Semi-Finalist (presented by Qualcomm), and a FIRST Dean's List Finalist at the FMA District Awards Event.
 # - 2022: VisualEyes, an AI-powered hat that gives blind and low-vision users spatial awareness, won Altice USA's Excellence in Innovation Award; Optimum gave the team its Inspiration Award; Cheddar News ran a segment on the team. The team's free programming courses reached nearly 3,500 students worldwide.
-# - 2025: District Event finalists and a Quality Award at the FMA District Seneca Event.
-# - 2025: Playoff quarterfinalists at the Brunswick Eruption off-season event in October.
-# - 2026: Gracious Professionalism Award at the FMA District Seneca Event.
+# - 2023: A FIRST Dean's List Semi-Finalist at the FMA District Championship.
+# - 2025: District Event finalists and a Quality Award at the FMA District Seneca Event; the Team Sustainability Award sponsored by Dow at the FMA District Centennial Event; a FIRST Dean's List Semi-Finalist at the FMA District Championship; and playoff quarterfinalists at the Brunswick Eruption off-season event in October.
+# - 2026: Gracious Professionalism Award at the FMA District Seneca Event, and a FIRST Leadership Award Semi-Finalist at the FMA District Championship.
 #
 # ## Subteams
 #

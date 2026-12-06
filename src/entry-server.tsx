@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server"
 import { StaticRouter } from "react-router-dom"
 
 import { AppShell } from "./App"
+import { awards } from "./data/site"
 import { SITE_URL, OG_IMAGE, headTags, notFoundHead, routes, type RouteKey } from "./lib/seo"
 
 /**
@@ -31,5 +32,5 @@ export function renderNotFound() {
 }
 
 export const routeKeys = Object.keys(routes) as RouteKey[]
-export { routes }
+export { routes, awards }
 export const site = { url: SITE_URL, ogImagePath: OG_IMAGE.path }

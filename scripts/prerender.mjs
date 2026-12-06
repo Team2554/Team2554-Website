@@ -7,6 +7,8 @@
 //      route's title/description/canonical/OG/JSON-LD in <head>
 //   4. writes 404.html from the not-found page
 //   5. writes sitemap.xml from the same route table
+//   6. rewrites the Awards list in llms.txt (and its robots.txt mirror)
+//      from the award data, so the AI-facing copy can't drift from /awards
 //
 // Hosts serve the matching file for each route (/about returns
 // dist/about/index.html) and 404.html, with a 404 status, for anything else.
@@ -21,7 +23,7 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 const template = await readFile(path.join(dist, "index.html"), "utf8")
-const { render, renderNotFound, routeKeys, routes, site } = await import(
+const { render, renderNotFound, routeKeys, routes, site, awards } = await import(
   pathToFileURL(path.join(serverDir, "entry-server.js")).href
 )
 
@@ -106,3 +108,32 @@ console.log("wrote sitemap.xml")
 
 // The SSR bundle is a build tool, not a deliverable.
 await rm(serverDir, { recursive: true, force: true })
+
+// The Awards section of llms.txt is generated, not hand-kept: every award
+// in src/data/site.ts, newest first. robots.txt carries the same text with
+// each line commented out, so the block is spliced into both.
+const awardLines = [
+  `## Awards (${awards.at(-1).year}–${awards[0].year}, ${awards.length} entries)`,
+  "",
+  ...awards.map(
+    (a) =>
+      // Some award names carry their own em dash; a comma keeps the
+      // "award — event" split unambiguous
+      `- ${a.year}: ${a.name.replaceAll(" — ", ", ")}${a.person ? ` (${a.person})` : ""} — ${a.event}`
+  ),
+  "",
+]
+
+async function spliceAwards(file, prefix) {
+  const full = path.join(dist, file)
+  const lines = (await readFile(full, "utf8")).split("\n")
+  const start = lines.findIndex((l) => l.startsWith(`${prefix}## Awards`))
+  const end = lines.findIndex((l, i) => i > start && l.startsWith(`${prefix}## `))
+  if (start === -1 || end === -1) throw new Error(`no Awards section in ${file}`)
+  const block = awardLines.map((l) => (prefix && l ? prefix + l : prefix.trimEnd() || l))
+  lines.splice(start, end - start, ...block)
+  await writeFile(full, lines.join("\n"))
+}
+await spliceAwards("llms.txt", "")
+await spliceAwards("robots.txt", "# ")
+console.log(`wrote ${awards.length} awards into llms.txt and robots.txt`)

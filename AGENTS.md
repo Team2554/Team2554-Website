@@ -48,6 +48,7 @@ There are no tests. Run `npm run build` before you commit. It fails on type erro
 - Follow `DESIGN.md`: near-black background, 1px hairlines, the team green (`--team`) only for meaning, no gradients or shadows on cards.
 - Add a page by adding it to `routes` in `src/lib/seo.ts` and to the router in `src/App.tsx`; name the file `<Key>Page.tsx`. Prerendering and the sitemap pick it up automatically. Unknown URLs render `NotFoundPage`, which the prerender writes to `404.html`.
 - `sitemap.xml` is generated at build time. Don't commit one to `public/`.
+- The Awards list in `llms.txt` (and its mirror in `robots.txt`) is rewritten from `awards` at build time. Add awards in `src/data/site.ts`; the History bullets in both files are hand-written, so mention notable new awards there too.
 - Exec photos go in `public/exec_images/<firstname>.jpg` (480px wide), referenced from `board` in `src/data/site.ts` with `portrait("<firstname>", <height>)`. A member with no `image` shows their initials.
 - Every `<img>` carries its intrinsic `width` and `height`, and `loading="lazy"` unless it is above the fold. Each page has exactly one `h1`.
 - Link through `<AppLink>`; never point at a `/#id` that does not exist.
