@@ -166,8 +166,9 @@ export function AboutPage() {
                 <>
                   Lately the results on the field have caught up too. We were
                   District Event finalists in 2025, picked up a Quality Award
-                  the same season, and took home the Gracious Professionalism
-                  Award in 2026.
+                  the same season, reached the playoff quarterfinals at the
+                  Brunswick Eruption off-season event that fall, and took
+                  home the Gracious Professionalism Award in 2026.
                 </>,
                 <>
                   The next chapter is already underway. A new game reveals in
