@@ -41,7 +41,6 @@ export const OG_IMAGE = {
 /** The hero wordmark; also the Organization logo in JSON-LD. */
 export const LOGO = {
   path: "/wordmark-1509.png",
-  srcSet: srcset(["/wordmark-800.png", 800], ["/wordmark-1509.png", 1509]),
   avif: srcset(["/wordmark-800.avif", 800], ["/wordmark-1509.avif", 1509]),
   /** The hero slot: max-w-3xl inside 24px gutters. */
   sizes: "(min-width: 816px) 768px, calc(100vw - 48px)",

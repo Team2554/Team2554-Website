@@ -26,7 +26,6 @@ export function Hero() {
         <h1 className="w-full max-w-3xl">
           <Picture
             src={LOGO.path}
-            srcSet={LOGO.srcSet}
             avif={LOGO.avif}
             sizes={LOGO.sizes}
             width={LOGO.width}
