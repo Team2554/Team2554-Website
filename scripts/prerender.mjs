@@ -22,7 +22,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
-const template = await readFile(path.join(dist, "index.html"), "utf8")
+// The stylesheet is small enough to inline, which saves a render-blocking
+// round trip; the body font is preloaded so text paints in Inter at once.
+const shell = await readFile(path.join(dist, "index.html"), "utf8")
+const cssHref = shell.match(
+  /<link rel="stylesheet" crossorigin href="([^"]+)">/
+)?.[1]
+if (!cssHref) throw new Error("dist/index.html: no stylesheet link to inline")
+const css = await readFile(path.join(dist, cssHref), "utf8")
+const font = css.match(
+  /url\((\/assets\/inter-latin-wght-normal-[^)]+\.woff2)\)/
+)?.[1]
+if (!font) throw new Error(`${cssHref}: no Inter latin font to preload`)
+const template = shell.replace(
+  `<link rel="stylesheet" crossorigin href="${cssHref}">`,
+  `<link rel="preload" as="font" type="font/woff2" crossorigin href="${font}">\n    <style>${css}</style>`
+)
 const {
   render,
   renderNotFound,
