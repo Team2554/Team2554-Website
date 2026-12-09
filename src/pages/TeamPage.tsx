@@ -24,11 +24,11 @@ function initials(name: string) {
 function MemberTile({ member }: { member: Member }) {
   return (
     <figure>
-      <div className="bg-card img-outline relative aspect-square overflow-hidden rounded-lg">
+      <div className="bg-card img-outline relative aspect-[4/5] overflow-hidden rounded-lg">
         {member.image ? (
-          /* object-top: the source headshots are portrait; a centred
-             square crop takes the top of the head off. Anchoring to the
-             top keeps the face whole and crops the torso instead. */
+          /* 4:5 matches the 480x600 portraits, so the whole photo shows
+             down to the waist. object-top keeps the face whole on the
+             few older, taller files. */
           <img
             src={member.image.src}
             alt={member.name}
