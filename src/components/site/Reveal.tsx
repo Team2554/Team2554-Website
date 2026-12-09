@@ -17,7 +17,13 @@ const FAILSAFE_MS = 1200
  *
  * Classes are toggled on the DOM directly: no re-render per section.
  */
-export function Reveal({ delay = 0, className, style, children, ...props }: RevealProps) {
+export function Reveal({
+  delay = 0,
+  className,
+  style,
+  children,
+  ...props
+}: RevealProps) {
   const ref = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {

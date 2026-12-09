@@ -35,7 +35,11 @@ test("year plus month narrows further", () => {
   assert.ok(result.length > 0)
   assert.ok(result.every((i) => i.year === 2025 && i.month === 2))
   // Month alone must not leak other years.
-  const marchOnly = filterGallery(galleryImages, { ...all, year: 2025, month: 3 })
+  const marchOnly = filterGallery(galleryImages, {
+    ...all,
+    year: 2025,
+    month: 3,
+  })
   assert.deepEqual(marchOnly, [])
 })
 
@@ -51,6 +55,9 @@ test("query is case-insensitive over alt, caption and category", () => {
 })
 
 test("no match returns an empty array", () => {
-  assert.deepEqual(filterGallery(galleryImages, { ...all, query: "zzzz-nope" }), [])
+  assert.deepEqual(
+    filterGallery(galleryImages, { ...all, query: "zzzz-nope" }),
+    []
+  )
   assert.deepEqual(filterGallery(galleryImages, { ...all, year: 1999 }), [])
 })

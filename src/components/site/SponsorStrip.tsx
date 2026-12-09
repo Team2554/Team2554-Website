@@ -18,7 +18,13 @@ const stripLogos = [
  * `eager` is for a strip near the top of the page (/sponsors); on the
  * front page it sits below the fold and loads lazily.
  */
-export function SponsorStrip({ className, eager }: { className?: string; eager?: boolean }) {
+export function SponsorStrip({
+  className,
+  eager,
+}: {
+  className?: string
+  eager?: boolean
+}) {
   return (
     /* flex-nowrap with responsive heights so all marks share the line
        at every width. Marks whose source art is black (Optimum, Kasa
@@ -42,7 +48,8 @@ export function SponsorStrip({ className, eager }: { className?: string; eager?:
             "flex w-full justify-center sm:w-auto",
             // A last row with one orphan is centred rather than left
             // against the edge; from sm up the strip is one flex row.
-            stripLogos.length % 3 === 1 && "last:col-start-2 sm:last:col-start-auto"
+            stripLogos.length % 3 === 1 &&
+              "last:col-start-2 sm:last:col-start-auto"
           )}
         >
           <img
@@ -57,12 +64,13 @@ export function SponsorStrip({ className, eager }: { className?: string; eager?:
               // same optical size as the flat wordmarks: the Hack Club
               // flag is mostly transparent canvas, and the FIRST art is
               // a vertical emblem+word lockup.
-              s.name === "Hack Club" ? "h-14 sm:h-12 lg:h-16"
-                : s.name === firstLogo.name ||
-                  s.name === "True Edu" ? "h-12 sm:h-11 lg:h-14"
-                : "h-10 sm:h-8 lg:h-11",
+              s.name === "Hack Club"
+                ? "h-14 sm:h-12 lg:h-16"
+                : s.name === firstLogo.name || s.name === "True Edu"
+                  ? "h-12 sm:h-11 lg:h-14"
+                  : "h-10 sm:h-8 lg:h-11",
               "w-full object-contain sm:w-auto",
-              s.invert && "invert hue-rotate-180"
+              s.invert && "hue-rotate-180 invert"
             )}
           />
         </li>

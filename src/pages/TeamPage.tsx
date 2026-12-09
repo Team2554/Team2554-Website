@@ -4,7 +4,13 @@ import { Link } from "react-router-dom"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
-import { board, legacyPresidents, sectionColor, team, type Member } from "@/data/site"
+import {
+  board,
+  legacyPresidents,
+  sectionColor,
+  team,
+  type Member,
+} from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 function initials(name: string) {
@@ -24,7 +30,7 @@ function initials(name: string) {
 function MemberTile({ member }: { member: Member }) {
   return (
     <figure>
-      <div className="bg-card img-outline relative aspect-[4/5] overflow-hidden rounded-lg">
+      <div className="img-outline relative aspect-[4/5] overflow-hidden rounded-lg bg-card">
         {member.image ? (
           /* 4:5 matches the 480x600 portraits, so the whole photo shows
              down to the waist. object-top keeps the face whole on the
@@ -39,14 +45,16 @@ function MemberTile({ member }: { member: Member }) {
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
         ) : (
-          <span className="text-muted-foreground/60 absolute inset-0 grid place-items-center text-2xl font-semibold tracking-tight">
+          <span className="absolute inset-0 grid place-items-center text-2xl font-semibold tracking-tight text-muted-foreground/60">
             {initials(member.name)}
           </span>
         )}
       </div>
       <figcaption className="mt-3.5">
         <p className="text-sm font-semibold tracking-tight">{member.name}</p>
-        <p className="text-muted-foreground mt-0.5 text-[13px]">{member.role}</p>
+        <p className="mt-0.5 text-[13px] text-muted-foreground">
+          {member.role}
+        </p>
       </figcaption>
     </figure>
   )
@@ -76,15 +84,18 @@ export function TeamPage() {
             <div className="hidden max-w-lg sm:block">
               <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">
                 We are builders and programmers. Problem solvers and
-                storytellers. We are a diverse team of students, all makers
-                at heart.
+                storytellers. We are a diverse team of students, all makers at
+                heart.
               </p>
               <Link
                 to="/join"
-                className="text-muted-foreground hover:text-foreground group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
+                className="group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 Learn more
-                <ArrowUpRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight
+                  strokeWidth={1.5}
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </Link>
             </div>
           </Reveal>
@@ -97,7 +108,10 @@ export function TeamPage() {
                 </Reveal>
                 <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
                   {group.members.map((m, i) => (
-                    <Reveal key={`${m.name}-${m.role}`} delay={Math.min(i * 50, 200)}>
+                    <Reveal
+                      key={`${m.name}-${m.role}`}
+                      delay={Math.min(i * 50, 200)}
+                    >
                       <MemberTile member={m} />
                     </Reveal>
                   ))}
@@ -109,14 +123,18 @@ export function TeamPage() {
           {/* Legacy — every past president, names only, in columns
               ruled like the rest of the page. */}
           <Reveal className="mt-28 sm:mt-32">
-            <h2 className="cta-display text-[1.75rem] sm:text-[2rem]">Legacy</h2>
-            <p className="text-muted-foreground mt-3 text-sm">
+            <h2 className="cta-display text-[1.75rem] sm:text-[2rem]">
+              Legacy
+            </h2>
+            <p className="mt-3 text-sm text-muted-foreground">
               Every past president of Team 2554
             </p>
             <dl className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {legacyPresidents.map((p) => (
                 <div key={p.season} className="border-t py-4">
-                  <dt className="accent-text text-xs font-medium tabular-nums">{p.season}</dt>
+                  <dt className="accent-text text-xs font-medium tabular-nums">
+                    {p.season}
+                  </dt>
                   <dd className="mt-1 text-sm">{p.names}</dd>
                 </div>
               ))}

@@ -27,7 +27,8 @@ function ScrollBehaviour() {
     if (hash) {
       // After a cross-page navigation the target may not be mounted
       // yet, so try again once the paint lands.
-      const scroll = () => document.querySelector(hash)?.scrollIntoView({ block: "start" })
+      const scroll = () =>
+        document.querySelector(hash)?.scrollIntoView({ block: "start" })
       scroll()
       const id = window.requestAnimationFrame(scroll)
       return () => window.cancelAnimationFrame(id)

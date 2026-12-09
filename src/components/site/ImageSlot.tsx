@@ -27,7 +27,7 @@ export function ImageSlot({
   return (
     <div
       className={cn(
-        "bg-card img-outline relative overflow-hidden rounded-xl",
+        "img-outline relative overflow-hidden rounded-xl bg-card",
         aspect,
         className
       )}

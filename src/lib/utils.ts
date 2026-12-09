@@ -8,8 +8,19 @@ export function cn(...inputs: ClassValue[]) {
 /** Spells small counts out ("Eight", not "8"); past twelve a numeral reads better. */
 export function spellCount(n: number) {
   const words = [
-    "Zero", "One", "Two", "Three", "Four", "Five", "Six",
-    "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+    "Zero",
+    "One",
+    "Two",
+    "Three",
+    "Four",
+    "Five",
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten",
+    "Eleven",
+    "Twelve",
   ]
   return words[n] ?? String(n)
 }

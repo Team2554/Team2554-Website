@@ -20,7 +20,7 @@ export function JoinPage() {
           <Reveal>
             <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
               Applications are closed.
-              <span className="text-muted-foreground block">
+              <span className="block text-muted-foreground">
                 Thanks to everyone who applied. Check back next season.
               </span>
             </h1>

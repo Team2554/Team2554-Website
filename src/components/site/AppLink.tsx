@@ -10,8 +10,16 @@ import { isRoute } from "@/lib/utils"
 export function AppLink({
   href,
   ...props
-}: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string }) {
+}: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
+  href: string
+}) {
   if (isRoute(href)) return <Link to={href} {...props} />
   const newTab = !href.startsWith("mailto:")
-  return <a href={href} {...(newTab ? { target: "_blank", rel: "noreferrer" } : {})} {...props} />
+  return (
+    <a
+      href={href}
+      {...(newTab ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...props}
+    />
+  )
 }

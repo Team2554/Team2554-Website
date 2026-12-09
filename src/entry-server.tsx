@@ -4,7 +4,14 @@ import { StaticRouter } from "react-router-dom"
 import { AppShell } from "./App"
 import { awards, board, currentSeason, press, sponsors } from "./data/site"
 import { spellCount } from "./lib/utils"
-import { SITE_URL, OG_IMAGE, headTags, notFoundHead, routes, type RouteKey } from "./lib/seo"
+import {
+  SITE_URL,
+  OG_IMAGE,
+  headTags,
+  notFoundHead,
+  routes,
+  type RouteKey,
+} from "./lib/seo"
 
 /**
  * Build-time prerender entry. `scripts/prerender.mjs` calls `render`

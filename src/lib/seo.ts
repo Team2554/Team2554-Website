@@ -38,7 +38,11 @@ export const OG_IMAGE = {
 }
 
 /** The hero wordmark; also the Organization logo in JSON-LD. */
-export const LOGO = { path: "/warhawks-logo-2-smol_orig.png", width: 1509, height: 234 }
+export const LOGO = {
+  path: "/warhawks-logo-2-smol_orig.png",
+  width: 1509,
+  height: 234,
+}
 
 export type RouteKey =
   | "home"
@@ -356,16 +360,18 @@ function routeNodes(key: RouteKey): unknown[] {
         {
           "@type": "ItemList",
           name: `Executive board of FRC Team ${team.number}`,
-          itemListElement: board.flatMap((g) => g.members).map((m, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "Person",
-              name: m.name,
-              jobTitle: m.role,
-              memberOf: { "@id": ORG_ID },
-            },
-          })),
+          itemListElement: board
+            .flatMap((g) => g.members)
+            .map((m, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Person",
+                name: m.name,
+                jobTitle: m.role,
+                memberOf: { "@id": ORG_ID },
+              },
+            })),
         },
       ]
     case "sponsors":
@@ -376,7 +382,11 @@ function routeNodes(key: RouteKey): unknown[] {
           itemListElement: sponsors.map((s, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: { "@type": "Organization", name: s.name, description: s.blurb },
+            item: {
+              "@type": "Organization",
+              name: s.name,
+              description: s.blurb,
+            },
           })),
         },
         {
@@ -417,7 +427,11 @@ export function jsonLdString(key: RouteKey) {
 
 type HeadTag = { tag: "meta" | "link"; attrs: Record<string, string> }
 
-const meta = (key: "name" | "property", id: string, content: string): HeadTag => ({
+const meta = (
+  key: "name" | "property",
+  id: string,
+  content: string
+): HeadTag => ({
   tag: "meta",
   attrs: { [key]: id, content },
 })
@@ -469,7 +483,9 @@ export function headTags(key: RouteKey) {
     // The hero wordmark is the home page's largest contentful paint;
     // preloading it anywhere else would cost bandwidth for nothing.
     ...(key === "home"
-      ? [`<link rel="preload" as="image" href="${LOGO.path}" fetchpriority="high" />`]
+      ? [
+          `<link rel="preload" as="image" href="${LOGO.path}" fetchpriority="high" />`,
+        ]
       : []),
   ].join("\n    ")
 }

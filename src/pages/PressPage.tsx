@@ -35,12 +35,14 @@ export function PressPage() {
   return (
     <>
       <Seo page="press" />
-      <header style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}>
+      <header
+        style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}
+      >
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
           <Reveal>
             <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
               Warhawks In the Press.
-              <span className="text-muted-foreground block">
+              <span className="block text-muted-foreground">
                 See what the media has to say about us.
               </span>
             </h1>
@@ -54,7 +56,10 @@ export function PressPage() {
       >
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 sm:pb-16">
           {groups.map(([year, items], groupIndex) => (
-            <Reveal key={year ?? "undated"} delay={Math.min(groupIndex * 60, 240)}>
+            <Reveal
+              key={year ?? "undated"}
+              delay={Math.min(groupIndex * 60, 240)}
+            >
               <div className="grid gap-x-10 gap-y-4 py-10 sm:grid-cols-[6rem_minmax(0,1fr)] sm:py-12">
                 <h2 className="mono accent-text text-sm font-semibold tabular-nums sm:pt-1">
                   {year ?? "Undated"}
@@ -67,10 +72,13 @@ export function PressPage() {
                         <p className="text-[17px] leading-snug font-semibold tracking-[-0.01em]">
                           {item.outlet}
                         </p>
-                        <p className="text-muted-foreground mt-3 text-pretty">
+                        <p className="mt-3 text-pretty text-muted-foreground">
                           {item.title}
                           {item.href ? (
-                            <ArrowUpRight strokeWidth={1.5} className="ml-1.5 inline size-4 align-[-2px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                            <ArrowUpRight
+                              strokeWidth={1.5}
+                              className="ml-1.5 inline size-4 align-[-2px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                            />
                           ) : null}
                         </p>
                       </>

@@ -96,16 +96,18 @@ function InfoCard({ link }: { link: InfoLink }) {
   return (
     <AppLink
       href={link.href}
-      className="row-hover group border-border/60 hover:border-border flex h-full flex-col rounded-xl border p-6"
+      className="row-hover group flex h-full flex-col rounded-xl border border-border/60 p-6 hover:border-border"
     >
       <h3 className="flex items-center gap-2 font-semibold tracking-tight">
         {link.title}
-        <ArrowUpRight className="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </h3>
-      <p className="text-muted-foreground mt-2 text-sm text-pretty">
+      <p className="mt-2 text-sm text-pretty text-muted-foreground">
         {link.description}
       </p>
-      <p className="accent-text mt-auto pt-5 text-sm font-medium">{link.linkLabel}</p>
+      <p className="accent-text mt-auto pt-5 text-sm font-medium">
+        {link.linkLabel}
+      </p>
     </AppLink>
   )
 }
@@ -120,9 +122,9 @@ export function InfoPage() {
             <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
               Info & links
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl text-lg text-pretty">
-              Everything worth bookmarking — the program, our events, and
-              where to find us.
+            <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
+              Everything worth bookmarking — the program, our events, and where
+              to find us.
             </p>
           </Reveal>
         </div>

@@ -9,7 +9,7 @@ export type GalleryFilters = {
 
 export function filterGallery(
   images: GalleryImage[],
-  { query, year, month }: GalleryFilters,
+  { query, year, month }: GalleryFilters
 ): GalleryImage[] {
   const q = query.toLowerCase()
   return images.filter(
@@ -18,6 +18,6 @@ export function filterGallery(
         image.caption.toLowerCase().includes(q) ||
         image.category.toLowerCase().includes(q)) &&
       (year === "all" || image.year === year) &&
-      (month === "all" || image.month === month),
+      (month === "all" || image.month === month)
   )
 }

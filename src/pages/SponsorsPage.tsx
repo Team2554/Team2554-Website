@@ -31,11 +31,11 @@ export function SponsorsPage() {
           <Reveal>
             {/* Same voice as the closing CTA — .cta-display, full
                 container width, no max-w cap. */}
-            <h1 className="cta-display text-pretty text-[clamp(1.75rem,3.6vw,2.75rem)]">
+            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)] text-pretty">
               Powered by our community of supporters.{" "}
               <span className="text-muted-foreground">
-                {spellCount(sponsors.length)} companies and neighbors funding the
-                engineers, the builders, and the marketers of the future.
+                {spellCount(sponsors.length)} companies and neighbors funding
+                the engineers, the builders, and the marketers of the future.
               </span>
             </h1>
           </Reveal>
@@ -54,8 +54,10 @@ export function SponsorsPage() {
                   key={s.name}
                   className="row-hover grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
                 >
-                  <p className="text-sm font-semibold tracking-tight">{s.name}</p>
-                  <p className="text-muted-foreground text-sm text-pretty sm:justify-self-end sm:text-right">
+                  <p className="text-sm font-semibold tracking-tight">
+                    {s.name}
+                  </p>
+                  <p className="text-sm text-pretty text-muted-foreground sm:justify-self-end sm:text-right">
                     {s.blurb}
                   </p>
                 </li>
@@ -73,7 +75,10 @@ export function SponsorsPage() {
                 `Sponsorship enquiry — FRC Team ${team.number}`
               )}`,
             }}
-            secondary={{ label: "Sponsorship Packet", href: sponsorship.packetUrl }}
+            secondary={{
+              label: "Sponsorship Packet",
+              href: sponsorship.packetUrl,
+            }}
           />
         </div>
       </section>

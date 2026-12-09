@@ -123,7 +123,7 @@ export function Footer() {
               decoding="async"
               className="h-7 w-auto object-contain"
             />
-            <p className="text-muted-foreground mt-5 max-w-xs text-sm text-pretty">
+            <p className="mt-5 max-w-xs text-sm text-pretty text-muted-foreground">
               Empowering students to innovate and make impact through FIRST
               Robotics competition.
             </p>
@@ -135,7 +135,7 @@ export function Footer() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="text-muted-foreground hover:text-foreground -m-3 p-3 transition-colors"
+                    className="-m-3 p-3 text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <Icon />
                   </AppLink>
@@ -154,7 +154,7 @@ export function Footer() {
                     href={link.href}
                     // py-2 below sm lifts each row to a ~36px touch target;
                     // sm+ keeps the tighter desktop rhythm.
-                    className="text-muted-foreground hover:text-foreground py-2 text-sm sm:py-0"
+                    className="py-2 text-sm text-muted-foreground hover:text-foreground sm:py-0"
                   >
                     {link.label}
                   </AppLink>

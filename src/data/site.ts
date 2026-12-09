@@ -309,12 +309,21 @@ export const board: { group: string; members: Member[] }[] = [
 
 /** Past presidents, newest first. `season` is the school year. */
 export const legacyPresidents: { season: string; names: string }[] = [
-  { season: "2025–2026", names: "Shridhar Garg, Medhansh Gada, Trisha Panchangmath" },
+  {
+    season: "2025–2026",
+    names: "Shridhar Garg, Medhansh Gada, Trisha Panchangmath",
+  },
   { season: "2024–2025", names: "Aditya Saini, Adi Chawathe, Anumeha Haldar" },
-  { season: "2023–2024", names: "Sai Voruganti, Krishan Trikha, Naishadh Patel" },
+  {
+    season: "2023–2024",
+    names: "Sai Voruganti, Krishan Trikha, Naishadh Patel",
+  },
   { season: "2022–2023", names: "Nazmin Abbasi & Vivek Isukapalli" },
   { season: "2021–2022", names: "Vian Miranda, Priya Abiram, Soham Chawathe" },
-  { season: "2020–2021", names: "Ahnaf Rahim, Shivan Mukherjee, Shicharan K.S." },
+  {
+    season: "2020–2021",
+    names: "Ahnaf Rahim, Shivan Mukherjee, Shicharan K.S.",
+  },
   { season: "2019–2020", names: "Himani Vaid & Jeevanatham Murugan" },
   { season: "2018–2019", names: "Vipul, Neeraj" },
   { season: "2017–2018", names: "Samarth, Kevin" },
@@ -325,7 +334,12 @@ export const legacyPresidents: { season: string; names: string }[] = [
 ]
 
 /** The FIRST program mark closes the sponsor strip. It is recognition, not sponsorship, so it is not in `sponsors`. */
-export const firstLogo = { name: "FIRST Robotics Competition", src: "/sponsor-logos/first.png", width: 1027, height: 740 }
+export const firstLogo = {
+  name: "FIRST Robotics Competition",
+  src: "/sponsor-logos/first.png",
+  width: 1027,
+  height: 740,
+}
 
 /**
  * `logoInvert` handles mixed-polarity source art. These logos ship with
@@ -365,7 +379,11 @@ export const sponsors: {
     name: "Kasa Bella Realty",
     blurb:
       "A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.",
-    logo: { src: "/sponsor-logos/kasa-bella-realty.png", width: 321, height: 96 },
+    logo: {
+      src: "/sponsor-logos/kasa-bella-realty.png",
+      width: 321,
+      height: 96,
+    },
     logoInvert: true,
   },
   {
@@ -376,8 +394,7 @@ export const sponsors: {
   },
   {
     name: "True Edu",
-    blurb:
-      "An education company backing the Warhawks' build season.",
+    blurb: "An education company backing the Warhawks' build season.",
     // Colour shield emblem on transparency — reads on the dark page
     // as-is, so no invert.
     logo: { src: "/sponsor-logos/true-edu.avif", width: 318, height: 234 },
@@ -499,12 +516,12 @@ export const press: {
   href?: string
 }[] = [
   {
-    title: "Code4Hope Hosts \"Hack to Business\" Workshop at HackJPS 2025",
+    title: 'Code4Hope Hosts "Hack to Business" Workshop at HackJPS 2025',
     outlet: "Code4Hope",
     year: 2025,
     date: "June 17, 2025",
     summary:
-      "Code4Hope sponsored, mentored, and ran a \"Hack to Business\" workshop at HackJPS 2025, the Warhawks' two-day hackathon for high school students, and credits Team 2554 for the chance to teach local youth what goes into a project beyond the code.",
+      'Code4Hope sponsored, mentored, and ran a "Hack to Business" workshop at HackJPS 2025, the Warhawks\' two-day hackathon for high school students, and credits Team 2554 for the chance to teach local youth what goes into a project beyond the code.',
     href: "https://blogs.code4hope.net/blog/code4hope-at-hackjps",
   },
   {

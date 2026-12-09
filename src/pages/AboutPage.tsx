@@ -51,7 +51,7 @@ function Split({
         {paragraphs.map((p, i) => (
           <p
             key={i}
-            className="text-muted-foreground mt-5 max-w-xl text-sm leading-relaxed text-pretty"
+            className="mt-5 max-w-xl text-sm leading-relaxed text-pretty text-muted-foreground"
           >
             {p}
           </p>
@@ -115,7 +115,7 @@ export function AboutPage() {
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
               width={OG_IMAGE.width}
               height={OG_IMAGE.height}
-              className="aspect-[4/3] w-full rounded-xl img-outline object-cover object-[center_65%] sm:aspect-[1.9/1]"
+              className="img-outline aspect-[4/3] w-full rounded-xl object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>
 
@@ -124,16 +124,16 @@ export function AboutPage() {
               heading="Our story"
               lead={
                 <>
-                  We're the Warhawks — Team {team.number}, the robotics team
-                  at {team.school} in {team.location}.
+                  We're the Warhawks — Team {team.number}, the robotics team at{" "}
+                  {team.school} in {team.location}.
                 </>
               }
               paragraphs={[
                 <>
                   Every January, FIRST announces a new game, and we get six
                   weeks to build a robot that can play it. Students do all of
-                  it: the design, the machining, the wiring, the code. Six
-                  weeks later, a competition-ready robot rolls out of the lab.
+                  it: the design, the machining, the wiring, the code. Six weeks
+                  later, a competition-ready robot rolls out of the lab.
                 </>,
                 <>
                   Most people join knowing nothing about robots. You pick a
@@ -147,35 +147,34 @@ export function AboutPage() {
               heading="Our history"
               lead={
                 <>
-                  We've been at this since {team.rookieYear} — {seasonsCompeted} straight
-                  seasons in the {team.district} district.
+                  We've been at this since {team.rookieYear} — {seasonsCompeted}{" "}
+                  straight seasons in the {team.district} district.
                 </>
               }
               paragraphs={[
                 <>
                   The team started as rookies at the New York City Regional in{" "}
-                  {team.rookieYear} and won a Website Award there the next year. Since then
-                  we've grown from a handful of students into four subteams
-                  and a long list of alumni.
+                  {team.rookieYear} and won a Website Award there the next year.
+                  Since then we've grown from a handful of students into four
+                  subteams and a long list of alumni.
                 </>,
                 <>
-                  2022 was a big year. VisualEyes won Altice USA's Excellence
-                  in Innovation Award, Optimum gave us their Inspiration
-                  Award, and Cheddar News ran a segment on the team.
+                  2022 was a big year. VisualEyes won Altice USA's Excellence in
+                  Innovation Award, Optimum gave us their Inspiration Award, and
+                  Cheddar News ran a segment on the team.
                 </>,
                 <>
                   Lately the results on the field have caught up too. We were
                   District Event finalists in 2025, picked up a Quality Award
-                  the same season, took home the Gracious Professionalism
-                  Award in 2026, and reached the playoff quarterfinals at the
+                  the same season, took home the Gracious Professionalism Award
+                  in 2026, and reached the playoff quarterfinals at the
                   Brunswick Eruption off-season event that October.
                 </>,
                 <>
                   The next chapter is already underway. A new game reveals in
                   January, a new class of students is learning the tools, and
-                  the goal is what it has always been: build a better robot
-                  than last year, and leave the team stronger than we found
-                  it.
+                  the goal is what it has always been: build a better robot than
+                  last year, and leave the team stronger than we found it.
                 </>,
               ]}
             />
@@ -193,7 +192,7 @@ export function AboutPage() {
                     height={s.image.height}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[3/2] w-full max-w-md rounded-xl img-outline object-cover"
+                    className="img-outline aspect-[3/2] w-full max-w-md rounded-xl object-cover"
                   />
                 }
                 lead={s.lead}

@@ -23,9 +23,19 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 const template = await readFile(path.join(dist, "index.html"), "utf8")
-const { render, renderNotFound, routeKeys, routes, site, awards, board, sponsors, press, currentSeason, spellCount } = await import(
-  pathToFileURL(path.join(serverDir, "entry-server.js")).href
-)
+const {
+  render,
+  renderNotFound,
+  routeKeys,
+  routes,
+  site,
+  awards,
+  board,
+  sponsors,
+  press,
+  currentSeason,
+  spellCount,
+} = await import(pathToFileURL(path.join(serverDir, "entry-server.js")).href)
 
 const today = new Date().toISOString().slice(0, 10)
 
@@ -39,7 +49,14 @@ function lastmod(key) {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%cs", "--", `src/pages/${pageFile(key)}.tsx`, "src/data"],
+      [
+        "log",
+        "-1",
+        "--format=%cs",
+        "--",
+        `src/pages/${pageFile(key)}.tsx`,
+        "src/data",
+      ],
       { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
     ).trim()
     return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today
@@ -61,8 +78,11 @@ for (const key of routeKeys) {
   // Also as a flat file: Vercel's cleanUrls serves /about from about.html
   // (and redirects /about.html to /about); the directory form covers
   // hosts that resolve /about to about/index.html instead.
-  if (route !== "/") await writeFile(path.join(dist, route.slice(1) + ".html"), page)
-  console.log(`prerendered ${route.padEnd(10)} → ${path.relative(root, path.join(outDir, "index.html"))}`)
+  if (route !== "/")
+    await writeFile(path.join(dist, route.slice(1) + ".html"), page)
+  console.log(
+    `prerendered ${route.padEnd(10)} → ${path.relative(root, path.join(outDir, "index.html"))}`
+  )
 }
 
 // The 404 page: noindex, and a head with no canonical, Open Graph or

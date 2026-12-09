@@ -18,7 +18,9 @@ export function Seo({ page }: { page: RouteKey }) {
     for (const { tag, attrs } of headMeta(page)) {
       // The first attribute (name, property or rel) identifies the tag.
       const [idKey, idValue] = Object.entries(attrs)[0]
-      let el = document.head.querySelector<HTMLElement>(`${tag}[${idKey}="${idValue}"]`)
+      let el = document.head.querySelector<HTMLElement>(
+        `${tag}[${idKey}="${idValue}"]`
+      )
       if (!el) {
         el = document.createElement(tag)
         document.head.appendChild(el)

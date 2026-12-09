@@ -4,7 +4,10 @@ import { Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
-import { galleryImages, type GalleryImage as GalleryImageData } from "@/data/gallery"
+import {
+  galleryImages,
+  type GalleryImage as GalleryImageData,
+} from "@/data/gallery"
 import { Seo } from "@/components/site/Seo"
 import { filterGallery } from "@/lib/gallery-filter"
 
@@ -16,8 +19,18 @@ import { filterGallery } from "@/lib/gallery-filter"
 
 const months = [
   "All Months",
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ]
 
 // From the data, newest first, so a new photo's year shows up on its own.
@@ -33,7 +46,7 @@ const selectClass =
 function GalleryImage({ image }: { image: GalleryImageData }) {
   const { src, alt, caption, date, width, height } = image
   return (
-    <div className="group bg-card border-border/60 hover:border-border relative overflow-hidden rounded-xl border transition-colors duration-150 ease-site">
+    <div className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-colors duration-150 ease-site hover:border-border">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={src}
@@ -50,10 +63,10 @@ function GalleryImage({ image }: { image: GalleryImageData }) {
           <h3 className="mb-1 font-semibold tracking-tight text-white transition-transform duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {alt}
           </h3>
-          <p className="mb-2 text-sm text-white/75 transition-transform duration-300 delay-75 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="mb-2 text-sm text-white/75 transition-transform delay-75 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {caption}
           </p>
-          <p className="text-xs text-white/55 transition-transform duration-300 delay-100 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="text-xs text-white/55 transition-transform delay-100 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {date}
           </p>
         </div>
@@ -89,7 +102,7 @@ export function GalleryPage() {
             <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
               Life as a Warhawk
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl text-lg text-pretty">
+            <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
               Some of our favorite photos from the lab, competitions, and
               everywhere in between.
             </p>
@@ -104,7 +117,7 @@ export function GalleryPage() {
               beside it. */}
           <div className="mb-8 flex items-center gap-2 md:gap-4">
             <div className="relative min-w-0 flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 size-5 -translate-y-1/2" />
+              <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder="Search gallery..."
@@ -149,10 +162,10 @@ export function GalleryPage() {
             </div>
           ) : (
             <div className="py-16 text-center">
-              <p className="text-muted-foreground text-lg">
+              <p className="text-lg text-muted-foreground">
                 No images found matching your filters.
               </p>
-              <p className="text-muted-foreground/70 mt-2 text-sm">
+              <p className="mt-2 text-sm text-muted-foreground/70">
                 Try adjusting your search or filters.
               </p>
             </div>

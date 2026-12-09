@@ -26,10 +26,13 @@ export function Awards() {
           </h2>
           <Link
             to="/awards"
-            className="text-muted-foreground hover:text-foreground group -my-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
+            className="group -my-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             See the coverage
-            <ArrowUpRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight
+              strokeWidth={1.5}
+              className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </Link>
         </Reveal>
 

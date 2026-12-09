@@ -19,22 +19,35 @@ const categoryOf = (headers) => {
 const toMap = (rules) => {
   const map = {}
   for (const rule of rules)
-    Object.assign((map[categoryOf(rule.headers)] ??= {}), Object.fromEntries(rule.headers.map((h) => [h.key, h.value])))
+    Object.assign(
+      (map[categoryOf(rule.headers)] ??= {}),
+      Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))
+    )
   return map
 }
 
-const firebase = toMap(JSON.parse(readFileSync("firebase.json", "utf8")).hosting.headers)
+const firebase = toMap(
+  JSON.parse(readFileSync("firebase.json", "utf8")).hosting.headers
+)
 const vercel = toMap(JSON.parse(readFileSync("vercel.json", "utf8")).headers)
 
 const failures = []
 for (const cat of new Set([...Object.keys(firebase), ...Object.keys(vercel)])) {
   const [f, v] = [firebase[cat], vercel[cat]]
-  if (!f) failures.push(`firebase.json: no "${cat}" rule but vercel.json has one — add the matching headers rule to firebase.json`)
-  else if (!v) failures.push(`vercel.json: no "${cat}" rule but firebase.json has one — add the matching headers rule to vercel.json`)
+  if (!f)
+    failures.push(
+      `firebase.json: no "${cat}" rule but vercel.json has one — add the matching headers rule to firebase.json`
+    )
+  else if (!v)
+    failures.push(
+      `vercel.json: no "${cat}" rule but firebase.json has one — add the matching headers rule to vercel.json`
+    )
   else
     for (const key of new Set([...Object.keys(f), ...Object.keys(v)]))
       if (f[key] !== v[key])
-        failures.push(`vercel.json: "${cat}" ${key} is ${JSON.stringify(v[key])} but firebase.json has ${JSON.stringify(f[key])} — make the two hosts send the same value`)
+        failures.push(
+          `vercel.json: "${cat}" ${key} is ${JSON.stringify(v[key])} but firebase.json has ${JSON.stringify(f[key])} — make the two hosts send the same value`
+        )
 }
 
 if (failures.length) {
@@ -42,4 +55,6 @@ if (failures.length) {
   console.error(`\ncheck-config: ${failures.length} failure(s)`)
   process.exit(1)
 }
-console.log(`check-config: ${Object.keys(firebase).length} header categories match across firebase.json and vercel.json`)
+console.log(
+  `check-config: ${Object.keys(firebase).length} header categories match across firebase.json and vercel.json`
+)

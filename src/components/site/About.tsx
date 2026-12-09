@@ -23,24 +23,29 @@ export function About() {
         <Reveal>
           <SponsorStrip />
           <div className="mt-8 flex flex-wrap items-center gap-x-1 gap-y-2">
-            <p className="eyebrow">Backed by the companies and programs behind us</p>
+            <p className="eyebrow">
+              Backed by the companies and programs behind us
+            </p>
             <Link
               to="/sponsors"
               aria-label="Our sponsors"
-              className="text-muted-foreground hover:text-foreground group inline-flex size-11 items-center justify-center transition-colors"
+              className="group inline-flex size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ArrowUpRight strokeWidth={1.5} className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight
+                strokeWidth={1.5}
+                className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </Link>
           </div>
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="cta-display mt-16 text-pretty text-[clamp(1.75rem,3.6vw,2.75rem)] sm:mt-24">
+          <h2 className="cta-display mt-16 text-[clamp(1.75rem,3.6vw,2.75rem)] text-pretty sm:mt-24">
             We are the Warhawks.{" "}
             <span className="text-muted-foreground">
-              {team.school}&apos;s FIRST robotics team. Every year
-              since {team.rookieYear}, our students have built a new
-              competition robot from scratch, connecting and learning along the way as we try to
+              {team.school}&apos;s FIRST robotics team. Every year since{" "}
+              {team.rookieYear}, our students have built a new competition robot
+              from scratch, connecting and learning along the way as we try to
               open the door to engineering for everyone around us.
             </span>
           </h2>

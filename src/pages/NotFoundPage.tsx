@@ -26,7 +26,7 @@ export function NotFoundPage() {
         <Reveal>
           <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
             This page does not exist.
-            <span className="text-muted-foreground block">
+            <span className="block text-muted-foreground">
               The link may be old or mistyped.
             </span>
           </h1>

@@ -33,7 +33,9 @@ export function Nav() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-colors duration-200",
-        scrolled ? "bg-background/80 border-b backdrop-blur-md" : "border-b border-transparent"
+        scrolled
+          ? "border-b bg-background/80 backdrop-blur-md"
+          : "border-b border-transparent"
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
@@ -73,7 +75,11 @@ export function Nav() {
 
         <div className="ml-auto lg:hidden">
           <Sheet>
-            <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" />}>
+            <SheetTrigger
+              render={
+                <Button variant="ghost" size="icon" aria-label="Open menu" />
+              }
+            >
               <Menu />
             </SheetTrigger>
             <SheetContent side="right">

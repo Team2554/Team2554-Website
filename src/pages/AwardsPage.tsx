@@ -11,7 +11,9 @@ export function AwardsPage() {
   return (
     <>
       <Seo page="awards" />
-      <header style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}>
+      <header
+        style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}
+      >
         <div className="mx-auto w-full max-w-6xl px-6 pt-14 sm:pt-20">
           <Reveal>
             <h1 className="text-3xl font-medium tracking-[-0.035em] text-balance sm:text-4xl">
