@@ -23,7 +23,7 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 const template = await readFile(path.join(dist, "index.html"), "utf8")
-const { render, renderNotFound, routeKeys, routes, site, awards, board, sponsors, press } = await import(
+const { render, renderNotFound, routeKeys, routes, site, awards, board, sponsors, press, currentSeason, spellCount } = await import(
   pathToFileURL(path.join(serverDir, "entry-server.js")).href
 )
 
@@ -124,7 +124,7 @@ const sections = {
     "",
   ],
   "Executive board": [
-    "## Executive board",
+    `## Executive board (${currentSeason}-${currentSeason + 1})`,
     "",
     ...board.flatMap((g) => [
       `${g.group}:`,
@@ -132,13 +132,20 @@ const sections = {
       "",
     ]),
   ],
-  Sponsors: ["## Sponsors", "", ...sponsors.map((s) => `- ${s.name} — ${s.blurb}`), ""],
+  Sponsors: [
+    "## Sponsors",
+    "",
+    `${spellCount(sponsors.length)} companies and neighbors funding the engineers, the builders, and the marketers of the future:`,
+    "",
+    ...sponsors.map((s) => `- ${s.name} — ${s.blurb}`),
+    "",
+  ],
   Press: [
     "## Press",
     "",
     ...press.map(
       (p) =>
-        `- ${p.year ? `${p.year} — ` : ""}${p.outlet}, "${p.title}"${p.date ? ` (${p.date})` : ""}: ${p.summary}${p.href ? ` ${p.href}` : ""}`
+        `- ${p.year ? `${p.year} — ` : ""}${p.outlet}, "${p.title.replaceAll('"', "'")}"${p.date ? ` (${p.date})` : ""}: ${p.summary}${p.href ? ` ${p.href}` : ""}`
     ),
     "",
   ],
