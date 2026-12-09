@@ -1,9 +1,7 @@
-import * as React from "react"
-
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
-import { sectionColor, sponsors, sponsorship, team } from "@/data/site"
+import { sponsors, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import { spellCount } from "@/lib/utils"
 
@@ -21,10 +19,7 @@ export function SponsorsPage() {
   return (
     <>
       <Seo page="sponsors" />
-      <section
-        className="border-b"
-        style={{ ["--accent"]: sectionColor.sponsors } as React.CSSProperties}
-      >
+      <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
           {/* Two-tone headline: the claim in white, the elaboration in
               gray — never inverted (DESIGN.md, composition rule 4). */}

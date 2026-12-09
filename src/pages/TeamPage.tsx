@@ -1,17 +1,10 @@
-import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
-import {
-  board,
-  legacyPresidents,
-  sectionColor,
-  team,
-  type Member,
-} from "@/data/site"
+import { board, legacyPresidents, team, type Member } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 function initials(name: string) {
@@ -44,7 +37,7 @@ function MemberTile({ member }: { member: Member }) {
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
         ) : (
-          <span className="absolute inset-0 grid place-items-center text-2xl font-semibold tracking-tight text-muted-foreground/60">
+          <span className="absolute inset-0 grid place-items-center text-2xl font-semibold tracking-tight text-muted-foreground">
             {initials(member.name)}
           </span>
         )}
@@ -66,10 +59,7 @@ export function TeamPage() {
   return (
     <>
       <Seo page="team" />
-      <section
-        className="border-b"
-        style={{ ["--accent"]: sectionColor.team } as React.CSSProperties}
-      >
+      <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
           {/* Split masthead: headline left, statement + recruiting
               link right — the reference's exact arrangement. */}
@@ -81,7 +71,7 @@ export function TeamPage() {
                 pushes the faces (the point of the page) below the fold,
                 so it only appears from sm up. */}
             <div className="hidden max-w-lg sm:block">
-              <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">
+              <p className="text-lg leading-relaxed text-foreground sm:text-xl">
                 We are builders and programmers. Problem solvers and
                 storytellers. We are a diverse team of students, all makers at
                 heart.
@@ -103,7 +93,7 @@ export function TeamPage() {
             {board.map((group) => (
               <div key={group.group}>
                 <Reveal>
-                  <h2 className="eyebrow accent-text">{group.group}</h2>
+                  <h2 className="eyebrow text-team-text">{group.group}</h2>
                 </Reveal>
                 <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
                   {group.members.map((m, i) => (
@@ -131,7 +121,7 @@ export function TeamPage() {
             <dl className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {legacyPresidents.map((p) => (
                 <div key={p.season} className="border-t py-4">
-                  <dt className="accent-text text-xs font-medium tabular-nums">
+                  <dt className="text-xs font-medium text-team-text tabular-nums">
                     {p.season}
                   </dt>
                   <dd className="mt-1 text-sm">{p.names}</dd>

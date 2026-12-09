@@ -8,21 +8,19 @@
     --font-sans: 'Inter Variable', sans-serif;
     --color-team: var(--team);
     --color-team-hover: var(--team-hover);
+    --color-team-text: var(--team-text);
+    --color-team-foreground: var(--team-foreground);
+    --color-scrim: var(--scrim);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
     --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
@@ -42,34 +40,42 @@
    luminance separation, so a card's border is LOAD-BEARING.
    ────────────────────────────────────────────────────────────── */
 
+/* Every colour literal on the site lives in this block (scripts/check-css.mjs
+   enforces it). Roles are named for what they do, not what they look like. */
 :root {
+    /* Neutrals */
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.185 0 0);
-    --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.185 0 0);
     --popover-foreground: oklch(0.985 0 0);
     --primary: oklch(0.97 0 0);
     --primary-foreground: oklch(0.16 0 0);
-    --secondary: oklch(0.24 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.24 0 0);
     --muted-foreground: oklch(0.68 0 0);
-    --accent: oklch(0.24 0 0);
-    --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.68 0.19 22);
     --border: oklch(1 0 0 / 8%);
-    --input: oklch(1 0 0 / 12%);
-    --ring: oklch(0.627 0.194 149.21);
+    /* Control borders (inputs, selects): solid, 3.3:1 on --background so the
+       edge of a field is visible (WCAG 1.4.11). Hairlines stay --border. */
+    --input: oklch(0.5 0 0);
+    /* Scrim under sheets and photo captions: --background itself, so it
+       never reads as pure black. Used with an alpha (bg-scrim/60). */
+    --scrim: oklch(0.145 0 0);
 
-    /* The team accent. #15803D is the anchor; every other green on the
-       site is a lightness step on the same oklch hue (~150) — one
-       family, zero one-off greens. --team is a FILL colour (3.95:1 on
-       bg — large text/graphics only); accent TEXT uses --team-text.
-       A solid --team fill takes a white label (5.01:1, AA). */
-    --team: oklch(0.527 0.154 150.07);       /* #15803D */
-    --team-hover: oklch(0.448 0.119 151.33); /* hover of a solid fill */
-    --team-text: oklch(0.723 0.192 149.58);  /* accent text on dark, 8.7:1 */
+    /* One green family on the oklch hue line ~150 (Tailwind v4 steps).
+       Components never use these directly; they use the roles below. */
+    --green-300: oklch(0.871 0.15 154.45);
+    --green-400: oklch(0.792 0.209 151.71);
+    --green-500: oklch(0.723 0.192 149.58);
+    --green-600: oklch(0.627 0.194 149.21);
+    --green-700: oklch(0.527 0.154 150.07);
+    --green-800: oklch(0.448 0.119 151.33);
+
+    --team: var(--green-700);              /* #008236, solid fills */
+    --team-hover: var(--green-800);        /* hover of a solid fill */
+    --team-foreground: var(--foreground);  /* label on a --team fill */
+    --team-text: var(--green-500);         /* the one accent TEXT colour */
+    --ring: var(--green-600);              /* focus ring, full strength */
 
     --radius: 0.75rem;
 
@@ -78,7 +84,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
     }
   body {
     @apply bg-background text-foreground;
@@ -149,10 +155,10 @@
   }
   .hero-rise > *:nth-child(2) { animation-delay: 60ms; }
 
-  /* Image edge: 1px pure white at 10%, inset so it never widens the box.
+  /* Image edge: 1px foreground at 10%, inset so it never widens the box.
      Gives every photo the same faint depth on the near-black ground. */
   .img-outline {
-    outline: 1px solid oklch(1 0 0 / 0.1);
+    outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
     outline-offset: -1px;
   }
 
@@ -179,13 +185,13 @@
       opacity 0.6s var(--ease-site),
       transform 0.6s var(--ease-site);
   }
-  /* Set --accent on a section root; these read it. Falls back to neutral
-     so any component still works standalone. */
-  .accent-text   { color: var(--accent, var(--primary)); }
-  .accent-chip {
-    color: color-mix(in oklch, var(--accent, var(--foreground)) 78%, var(--foreground));
-    background: color-mix(in oklch, var(--accent, var(--foreground)) 11%, transparent);
-    border: 1px solid color-mix(in oklch, var(--accent, var(--foreground)) 24%, transparent);
+
+  /* Accent label text is always --team-text (one green, 8.7:1). The chip
+     is the same colour on a faint tint of itself. */
+  .label-chip {
+    color: var(--team-text);
+    background: color-mix(in oklch, var(--team-text) 11%, transparent);
+    border: 1px solid color-mix(in oklch, var(--team-text) 24%, transparent);
   }
 }
 
@@ -200,22 +206,4 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* ── Section accents ─────────────────────────────────────────────
-   One hue FAMILY, not six unrelated colours: every step is the team
-   accent hue (~150, from --team / #15803D) at a different lightness.
-   Every step clears AA for small text on --background.
-
-   Allowed on: small text, rules, chips. NEVER a fill, a gradient, or
-   a large surface.
-   ────────────────────────────────────────────────────────────── */
-
-:root {
-  --c-about:    oklch(0.871 0.15 154.45);   /* green-300 */
-  --c-numeral:  oklch(0.792 0.209 151.71);  /* green-400, the footer numeral */
-  --c-team:     oklch(0.627 0.194 149.21);  /* green-600 */
-  --c-sponsors: oklch(0.792 0.209 151.71);  /* green-400 */
-  --c-press:    oklch(0.723 0.192 149.58);  /* green-500 */
-  --c-contact:  oklch(0.792 0.209 151.71);  /* green-400 */
 }

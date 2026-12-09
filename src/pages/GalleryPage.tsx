@@ -4,7 +4,6 @@ import { Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
-import { sectionColor } from "@/data/site"
 import {
   galleryImages,
   type GalleryImage as GalleryImageData,
@@ -42,7 +41,7 @@ const years = [
 
 // Matches the Input beside it.
 const selectClass =
-  "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
+  "h-8 shrink-0 rounded-lg border border-input bg-card px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm"
 
 function GalleryImage({ image }: { image: GalleryImageData }) {
   const { alt, caption, date, src, srcSet, avif, width, height } = image
@@ -63,14 +62,14 @@ function GalleryImage({ image }: { image: GalleryImageData }) {
         />
         {/* Touch screens have no hover, so below md the caption is
             simply there; from md up it keeps the hover slide-up. */}
-        <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/90 via-black/50 to-transparent p-5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
-          <h3 className="mb-1 font-semibold tracking-tight text-white transition-transform duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+        <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-scrim/90 via-scrim/50 to-transparent p-5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
+          <h3 className="mb-1 font-semibold tracking-tight text-foreground transition-transform duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {alt}
           </h3>
-          <p className="mb-2 text-sm text-white/75 transition-transform delay-75 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="mb-2 text-sm text-foreground transition-transform delay-75 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {caption}
           </p>
-          <p className="text-xs text-white/55 transition-transform delay-100 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="text-xs text-foreground transition-transform delay-100 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
             {date}
           </p>
         </div>
@@ -94,10 +93,7 @@ export function GalleryPage() {
   }, [searchQuery, selectedYear, selectedMonth])
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ ["--accent"]: sectionColor.team } as React.CSSProperties}
-    >
+    <div className="min-h-screen">
       <Seo page="gallery" />
       {/* Same masthead voice as /team, /press and /sponsors. */}
       <header>
@@ -169,7 +165,7 @@ export function GalleryPage() {
               <p className="text-lg text-muted-foreground">
                 No images found matching your filters.
               </p>
-              <p className="mt-2 text-sm text-muted-foreground/70">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Try adjusting your search or filters.
               </p>
             </div>

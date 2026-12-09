@@ -1,11 +1,10 @@
-import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { ImageSlot } from "@/components/site/ImageSlot"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
-import { sectionColor, team } from "@/data/site"
+import { team } from "@/data/site"
 
 /**
  * The introduction below the hero: the sponsor strip with a one-line
@@ -14,11 +13,7 @@ import { sectionColor, team } from "@/data/site"
  */
 export function About() {
   return (
-    <section
-      id="about"
-      className="border-b"
-      style={{ ["--accent"]: sectionColor.about } as React.CSSProperties}
-    >
+    <section id="about" className="border-b">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
         <Reveal>
           <SponsorStrip />

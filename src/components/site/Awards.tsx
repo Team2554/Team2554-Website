@@ -1,10 +1,9 @@
-import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { AwardRow } from "@/components/site/AwardRow"
 import { Reveal } from "@/components/site/Reveal"
-import { awards, sectionColor } from "@/data/site"
+import { awards } from "@/data/site"
 
 /**
  * Recent recognition on the front page: the newest few awards as a
@@ -14,11 +13,7 @@ export function Awards() {
   const recent = awards.slice(0, 5)
 
   return (
-    <section
-      id="awards"
-      className="border-b"
-      style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}
-    >
+    <section id="awards" className="border-b">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">

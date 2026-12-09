@@ -2,7 +2,7 @@ import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { Reveal } from "@/components/site/Reveal"
-import { press, sectionColor } from "@/data/site"
+import { press } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 type PressItem = (typeof press)[number]
@@ -35,9 +35,7 @@ export function PressPage() {
   return (
     <>
       <Seo page="press" />
-      <header
-        style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}
-      >
+      <header>
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
           <Reveal>
             <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
@@ -50,10 +48,7 @@ export function PressPage() {
         </div>
       </header>
 
-      <section
-        className="border-b"
-        style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}
-      >
+      <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 sm:pb-16">
           {groups.map(([year, items], groupIndex) => (
             <Reveal
@@ -61,7 +56,7 @@ export function PressPage() {
               delay={Math.min(groupIndex * 60, 240)}
             >
               <div className="grid gap-x-10 gap-y-4 py-10 sm:grid-cols-[6rem_minmax(0,1fr)] sm:py-12">
-                <h2 className="mono accent-text text-sm font-semibold tabular-nums sm:pt-1">
+                <h2 className="mono text-sm font-semibold text-team-text tabular-nums sm:pt-1">
                   {year ?? "Undated"}
                 </h2>
 

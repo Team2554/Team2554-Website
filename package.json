@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs && node scripts/check-dist.mjs",
-    "lint": "eslint . && knip && node scripts/check-config.mjs",
+    "lint": "eslint . && knip && node scripts/check-config.mjs && node scripts/check-css.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",

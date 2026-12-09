@@ -188,7 +188,7 @@ export function Footer() {
               fontSize="270"
               letterSpacing="-0.04em"
               fill="none"
-              stroke="color-mix(in oklch, var(--c-numeral) 60%, transparent)"
+              stroke="color-mix(in oklch, var(--team-text) 60%, transparent)"
               strokeWidth="2.5"
             >
               {team.number}

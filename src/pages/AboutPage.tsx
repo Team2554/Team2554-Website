@@ -3,7 +3,7 @@ import * as React from "react"
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
-import { sectionColor, seasonsCompeted, team } from "@/data/site"
+import { seasonsCompeted, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import { galleryPhoto } from "@/lib/images"
 
@@ -96,7 +96,7 @@ const subteams = [
 
 export function AboutPage() {
   return (
-    <div style={{ ["--accent"]: sectionColor.about } as React.CSSProperties}>
+    <div>
       <Seo page="about" />
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
@@ -202,7 +202,7 @@ export function AboutPage() {
                   {s.focus.map((f) => (
                     <span
                       key={f}
-                      className="accent-chip rounded-full px-3 py-1 text-xs font-medium"
+                      className="label-chip rounded-full px-3 py-1 text-xs font-medium"
                     >
                       {f}
                     </span>

@@ -571,17 +571,3 @@ export const press: {
     href: "https://www.optimum.com/about-us/news/articles/feature/community/supporting-future-innovation-and-stem",
   },
 ]
-
-// ─────────────────────────────────────────────────────────────
-// Section accents. One green family, separated by lightness.
-// Set as --accent on a section; used ONLY on small marks and text.
-// ─────────────────────────────────────────────────────────────
-
-export const sectionColor = {
-  about: "var(--c-about)",
-  impact: "var(--c-about)",
-  team: "var(--c-team)",
-  sponsors: "var(--c-sponsors)",
-  press: "var(--c-press)",
-  contact: "var(--c-contact)",
-} as const

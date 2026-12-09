@@ -1,9 +1,8 @@
-import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { AppLink } from "@/components/site/AppLink"
 import { Reveal } from "@/components/site/Reveal"
-import { links, sectionColor, socials, sponsorship, team } from "@/data/site"
+import { links, socials, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import type { Href } from "@/lib/seo"
 
@@ -106,7 +105,7 @@ function InfoCard({ link }: { link: InfoLink }) {
       <p className="mt-2 text-sm text-pretty text-muted-foreground">
         {link.description}
       </p>
-      <p className="accent-text mt-auto pt-5 text-sm font-medium">
+      <p className="mt-auto pt-5 text-sm font-medium text-team-text">
         {link.linkLabel}
       </p>
     </AppLink>
@@ -115,7 +114,7 @@ function InfoCard({ link }: { link: InfoLink }) {
 
 export function InfoPage() {
   return (
-    <div style={{ ["--accent"]: sectionColor.contact } as React.CSSProperties}>
+    <div>
       <Seo page="info" />
       <header>
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
@@ -136,7 +135,7 @@ export function InfoPage() {
           {groups.map((group) => (
             <div key={group.title}>
               <Reveal>
-                <h2 className="eyebrow accent-text">{group.title}</h2>
+                <h2 className="eyebrow text-team-text">{group.title}</h2>
               </Reveal>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.links.map((link, i) => (
