@@ -90,7 +90,7 @@ export const awards: {
   {
     year: 2025,
     name: "Playoff Quarterfinalist",
-    event: "Brunswick Eruption Off-Season Event",
+    event: "Brunswick Eruption",
   },
   {
     year: 2025,
