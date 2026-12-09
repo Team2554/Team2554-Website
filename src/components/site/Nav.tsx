@@ -3,20 +3,19 @@ import { Menu } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 import { nav } from "@/data/site"
 import warhawksLogo from "../../../images/Warhawks.png"
 
+// The dialog code loads on first use: most visits never open the menu.
+const loadMobileMenu = () =>
+  import("./MobileMenu").then((m) => ({ default: m.MobileMenu }))
+const MobileMenu = React.lazy(loadMobileMenu)
+
 export function Nav() {
   const [scrolled, setScrolled] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const [menuLoaded, setMenuLoaded] = React.useState(false)
   const { pathname } = useLocation()
 
   React.useEffect(() => {
@@ -74,53 +73,30 @@ export function Nav() {
         </nav>
 
         <div className="ml-auto lg:hidden">
-          <Sheet>
-            <SheetTrigger
-              render={
-                <Button variant="ghost" size="icon" aria-label="Open menu" />
-              }
-            >
-              <Menu />
-            </SheetTrigger>
-            <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle>The Warhawks</SheetTitle>
-              </SheetHeader>
-              {/* The panel outlives a client-side navigation, so every item closes it. */}
-              <nav className="flex flex-col gap-1 px-4">
-                {nav.map((item) => (
-                  <SheetClose
-                    key={item.href}
-                    render={
-                      <Link
-                        to={item.href}
-                        aria-current={isCurrent(item.href) ? "page" : undefined}
-                        className={cn(
-                          "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                          isCurrent(item.href) && "text-foreground"
-                        )}
-                      />
-                    }
-                  >
-                    {item.label}
-                  </SheetClose>
-                ))}
-                <SheetClose
-                  render={
-                    <Button
-                      variant="team"
-                      size="lg"
-                      className="mt-4"
-                      nativeButton={false}
-                      render={<Link to="/join" />}
-                    />
-                  }
-                >
-                  Join the team
-                </SheetClose>
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            onPointerEnter={loadMobileMenu}
+            onFocus={loadMobileMenu}
+            onClick={() => {
+              setMenuLoaded(true)
+              setMenuOpen(true)
+            }}
+          >
+            <Menu />
+          </Button>
+          {menuLoaded && (
+            <React.Suspense fallback={null}>
+              <MobileMenu
+                open={menuOpen}
+                onOpenChange={setMenuOpen}
+                isCurrent={isCurrent}
+              />
+            </React.Suspense>
+          )}
         </div>
       </div>
     </header>

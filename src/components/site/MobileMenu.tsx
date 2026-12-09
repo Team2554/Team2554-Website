@@ -1,0 +1,65 @@
+import { Link } from "react-router-dom"
+
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
+import { cn } from "@/lib/utils"
+import { nav } from "@/data/site"
+
+export function MobileMenu({
+  open,
+  onOpenChange,
+  isCurrent,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  isCurrent: (href: string) => boolean
+}) {
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>The Warhawks</SheetTitle>
+        </SheetHeader>
+        {/* The panel outlives a client-side navigation, so every item closes it. */}
+        <nav className="flex flex-col gap-1 px-4">
+          {nav.map((item) => (
+            <SheetClose
+              key={item.href}
+              render={
+                <Link
+                  to={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  className={cn(
+                    "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                    isCurrent(item.href) && "text-foreground"
+                  )}
+                />
+              }
+            >
+              {item.label}
+            </SheetClose>
+          ))}
+          <SheetClose
+            render={
+              <Button
+                variant="team"
+                size="lg"
+                className="mt-4"
+                nativeButton={false}
+                render={<Link to="/join" />}
+              />
+            }
+          >
+            Join the team
+          </SheetClose>
+        </nav>
+      </SheetContent>
+    </Sheet>
+  )
+}
