@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
 import { galleryImages, type GalleryImage as GalleryImageData } from "@/data/gallery"
 import { Seo } from "@/components/site/Seo"
+import { filterGallery } from "@/lib/gallery-filter"
 
 /**
  * /gallery — a masthead, a filter row (search, year, month) and a 4:3
@@ -67,19 +68,11 @@ export function GalleryPage() {
   const [selectedMonth, setSelectedMonth] = React.useState("All Months")
 
   const filteredImages = React.useMemo(() => {
-    return galleryImages.filter((image) => {
-      const matchesSearch =
-        image.alt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        image.caption.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        image.category.toLowerCase().includes(searchQuery.toLowerCase())
-
-      const matchesYear =
-        selectedYear === "All Years" || image.year.toString() === selectedYear
-
-      const matchesMonth =
-        selectedMonth === "All Months" || months[image.month] === selectedMonth
-
-      return matchesSearch && matchesYear && matchesMonth
+    return filterGallery(galleryImages, {
+      query: searchQuery,
+      year: selectedYear === "All Years" ? "all" : Number(selectedYear),
+      // months[0] is "All Months", so the index is the 1-based month.
+      month: months.indexOf(selectedMonth) || "all",
     })
   }, [searchQuery, selectedYear, selectedMonth])
 
