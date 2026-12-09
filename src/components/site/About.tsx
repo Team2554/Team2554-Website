@@ -54,6 +54,7 @@ export function About() {
         <Reveal delay={140}>
           <ImageSlot
             {...team.photo}
+            sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
             alt={`Students from FIRST Robotics Team ${team.number}, the Warhawks`}
             aspect="aspect-[4/3] sm:aspect-[16/9]"
             className="mt-20 sm:mt-28"

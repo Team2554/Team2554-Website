@@ -129,6 +129,7 @@ Reuse them. Site sections live in `src/components/site/`:
 | `<AwardRow>` | One line of the award ledger, shared by `/` and `/awards`. |
 | `<SponsorStrip>` | Sponsor logo row in each mark's own color; shared by `/` and `/sponsors`. |
 | `<ImageSlot>` | A framed, lazy-loaded photo with explicit `width`/`height`. |
+| `<Picture>` | The one `<picture>`: AVIF source plus a JPEG/PNG `<img>`. Variants come from `scripts/images.sh`. |
 | `<AppLink>` | The one link: router for pages, new tab for web links and files, same tab for `mailto:`. |
 | `<Seo>` | Keeps `<head>` in step with the route after client navigation. |
 | `<Hawk>` | The animated hawk on `/join`. Decorative, `aria-hidden`. |

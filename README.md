@@ -49,7 +49,7 @@ src/
   main.tsx            Browser entry (hydrates the prerendered HTML)
   index.css           Tailwind setup, theme tokens, global styles
 scripts/prerender.mjs Writes dist/<route>/index.html, 404.html and sitemap.xml
-public/               Static files served as-is (photos, logos, robots.txt, PDF)
+public/               Static files served as-is (photos, logos, robots.txt, PDF); run `scripts/images.sh` after adding a photo to regenerate its AVIF and resized variants
 DESIGN.md             The design system. Read before changing any UI
 ```
 

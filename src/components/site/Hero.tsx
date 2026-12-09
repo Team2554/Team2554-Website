@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
+import { Picture } from "@/components/site/Picture"
 import { Button } from "@/components/ui/button"
 import { LOGO } from "@/lib/seo"
 import { team } from "@/data/site"
@@ -23,11 +24,14 @@ export function Hero() {
       <div className="hero-rise relative mx-auto flex min-h-[26rem] w-full max-w-5xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[34rem] sm:py-20 lg:min-h-[42rem]">
         {/* The wordmark is the page's h1: its alt text is the accessible name. */}
         <h1 className="w-full max-w-3xl">
-          <img
+          <Picture
             src={LOGO.path}
-            alt={`${team.name}, FRC Team ${team.number}`}
+            srcSet={LOGO.srcSet}
+            avif={LOGO.avif}
+            sizes={LOGO.sizes}
             width={LOGO.width}
             height={LOGO.height}
+            alt={`${team.name}, FRC Team ${team.number}`}
             fetchPriority="high"
             className="w-full"
           />

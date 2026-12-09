@@ -12,6 +12,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { galleryImages } from "@/data/gallery"
+import { srcset } from "@/lib/images"
 import {
   awards,
   board,
@@ -39,7 +40,11 @@ export const OG_IMAGE = {
 
 /** The hero wordmark; also the Organization logo in JSON-LD. */
 export const LOGO = {
-  path: "/warhawks-logo-2-smol_orig.png",
+  path: "/wordmark-1509.png",
+  srcSet: srcset(["/wordmark-800.png", 800], ["/wordmark-1509.png", 1509]),
+  avif: srcset(["/wordmark-800.avif", 800], ["/wordmark-1509.avif", 1509]),
+  /** The hero slot: max-w-3xl inside 24px gutters. */
+  sizes: "(min-width: 816px) 768px, calc(100vw - 48px)",
   width: 1509,
   height: 234,
 }
@@ -488,7 +493,7 @@ export function headTags(key: RouteKey) {
     // preloading it anywhere else would cost bandwidth for nothing.
     ...(key === "home"
       ? [
-          `<link rel="preload" as="image" href="${LOGO.path}" fetchpriority="high" />`,
+          `<link rel="preload" as="image" type="image/avif" imagesrcset="${LOGO.avif}" imagesizes="${LOGO.sizes}" fetchpriority="high" />`,
         ]
       : []),
   ].join("\n    ")

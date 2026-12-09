@@ -10,8 +10,8 @@
 // articles themselves.
 // ─────────────────────────────────────────────────────────────
 
-import aboutUsImage from "../../images/about_us_image/about_us_front.jpg"
 import type { Href, RoutePath } from "@/lib/seo"
+import { srcset } from "../lib/images.ts"
 
 export const team = {
   number: "2554",
@@ -23,7 +23,21 @@ export const team = {
   location: "Edison, NJ",
   email: "jpsrobotics@gmail.com",
   /** Team photo under the About statement on the front page (1440×1080). */
-  photo: { src: aboutUsImage, width: 1440, height: 1080 },
+  photo: {
+    src: "/og-image.jpg",
+    srcSet: srcset(
+      ["/photos/team-480.jpg", 480],
+      ["/photos/team-960.jpg", 960],
+      ["/og-image.jpg", 1440]
+    ),
+    avif: srcset(
+      ["/photos/team-480.avif", 480],
+      ["/photos/team-960.avif", 960],
+      ["/photos/team-1440.avif", 1440]
+    ),
+    width: 1440,
+    height: 1080,
+  },
 }
 
 /** The season the content was last updated for. Bump it each January. */
@@ -146,9 +160,10 @@ export const awards: {
   },
 ]
 
-/** Exec portraits are 480px wide JPEGs in public/exec_images/; `height` is the file's own. */
+/** Exec portraits are 480px wide JPEGs (plus an AVIF) in public/exec_images/; `height` is the file's own. */
 const portrait = (file: string, height: number) => ({
   src: `/exec_images/${file}.jpg`,
+  avif: `/exec_images/${file}.avif`,
   width: 480,
   height,
 })

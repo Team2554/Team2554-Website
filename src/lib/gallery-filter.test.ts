@@ -9,6 +9,7 @@ const all = { query: "", year: "all", month: "all" } as const
 const photo = (over: Partial<GalleryImage>): GalleryImage => ({
   id: 0,
   src: "/x.jpg",
+  avif: "/x.avif",
   width: 1,
   height: 1,
   alt: "",

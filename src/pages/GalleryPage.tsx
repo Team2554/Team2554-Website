@@ -2,6 +2,7 @@ import * as React from "react"
 import { Search } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
+import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
 import {
@@ -44,15 +45,18 @@ const selectClass =
   "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
 
 function GalleryImage({ image }: { image: GalleryImageData }) {
-  const { src, alt, caption, date, width, height } = image
+  const { alt, caption, date, src, srcSet, avif, width, height } = image
   return (
     <div className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-colors duration-150 ease-site hover:border-border">
       <div className="relative aspect-[4/3] overflow-hidden">
-        <img
+        <Picture
           src={src}
-          alt={alt}
+          srcSet={srcSet}
+          avif={avif}
           width={width}
           height={height}
+          sizes="(min-width: 1024px) 357px, (min-width: 640px) 50vw, 100vw"
+          alt={alt}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

@@ -1,10 +1,11 @@
 import * as React from "react"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
+import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor, seasonsCompeted, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
-import { OG_IMAGE } from "@/lib/seo"
+import { galleryPhoto } from "@/lib/images"
 
 /**
  * /about — headline, a full-width team photo, then split sections
@@ -65,28 +66,28 @@ function Split({
 const subteams = [
   {
     name: "Mechanical",
-    image: { src: "/gallery/mechanical-work.jpg", width: 960, height: 540 },
+    image: galleryPhoto("mechanical-work", 960, 540),
     lead: "The hands that build the robot.",
     body: "The Mechanical Team is in charge of creating a prototype and the physical construction of the robot. They train new members to safely use power tools and handle build equipment to create a practice field to use before competition. They also design components such as drive chains, the chassis, and shooters.",
     focus: ["Robot design", "Shop safety", "CAD", "Field building"],
   },
   {
     name: "Electrical",
-    image: { src: "/gallery/electrical-work.jpg", width: 960, height: 720 },
+    image: galleryPhoto("electrical-work", 960, 720),
     lead: "The nervous system connecting power to motion.",
     body: "The Electrical Team organizes and puts together the electrical board. The electrical board essentially connects the power and the programming to the motors and other parts of the robot so that it may perform all the desired functions!",
     focus: ["Board design", "Power systems", "Sensors", "Motor integration"],
   },
   {
     name: "Programming",
-    image: { src: "/gallery/programming-work-3.jpg", width: 960, height: 720 },
+    image: galleryPhoto("programming-work-3", 960, 720),
     lead: "The code that makes it think.",
     body: "The Programming Team creates and runs a program in Java that allows students to control the robot. Programming code directs the robot to carry out a specific job within the limits of its hardware but also has to take into account the limits of human ability in order to program AI for competitions.",
     focus: ["Autonomous", "Vision systems", "Controls", "Data analysis"],
   },
   {
     name: "Operations",
-    image: { src: "/gallery/outreach.jpg", width: 960, height: 640 },
+    image: galleryPhoto("outreach", 960, 640),
     lead: "Everything around the robot.",
     body: "The Operations Team runs the rest: outreach events like Hack JPS and STEM Day, sponsorships and funding, social media, and the mentoring programs that bring new students into engineering.",
     focus: ["Outreach", "Funding", "PR & media", "Mentoring"],
@@ -110,11 +111,11 @@ export function AboutPage() {
             {/* Cropped a touch shorter than 16:9; the crop is anchored
                 low (65%) so it eats the wall above the group and keeps
                 the 2554 sign at their feet. */}
-            <img
-              src={OG_IMAGE.path}
+            <Picture
+              {...team.photo}
+              sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
+              fetchPriority="high"
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
-              width={OG_IMAGE.width}
-              height={OG_IMAGE.height}
               className="img-outline aspect-[4/3] w-full rounded-xl object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>
@@ -185,11 +186,10 @@ export function AboutPage() {
                 id={s.name.toLowerCase()}
                 heading={s.name}
                 media={
-                  <img
-                    src={s.image.src}
+                  <Picture
+                    {...s.image}
+                    sizes="(min-width: 1024px) 448px, min(448px, 100vw - 48px)"
                     alt={`The ${s.name} subteam at work`}
-                    width={s.image.width}
-                    height={s.image.height}
                     loading="lazy"
                     decoding="async"
                     className="img-outline aspect-[3/2] w-full max-w-md rounded-xl object-cover"

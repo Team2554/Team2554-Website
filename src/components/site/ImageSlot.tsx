@@ -1,11 +1,11 @@
+import { Picture } from "@/components/site/Picture"
+import type { PictureData } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
-type ImageSlotProps = {
-  src: string
+type ImageSlotProps = PictureData & {
   alt: string
-  /** The file's own pixel size: reserves space and stops layout shift. */
-  width: number
-  height: number
+  /** Slot width for the srcsets, e.g. "(min-width: 1152px) 1104px, 100vw". */
+  sizes: string
   /** e.g. "aspect-square", "aspect-video", "aspect-[3/4]". */
   aspect?: string
   className?: string
@@ -17,12 +17,10 @@ type ImageSlotProps = {
  * every use sits below the fold.
  */
 export function ImageSlot({
-  src,
   alt,
-  width,
-  height,
   aspect = "aspect-video",
   className,
+  ...picture
 }: ImageSlotProps) {
   return (
     <div
@@ -32,11 +30,9 @@ export function ImageSlot({
         className
       )}
     >
-      <img
-        src={src}
+      <Picture
+        {...picture}
         alt={alt}
-        width={width}
-        height={height}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover"

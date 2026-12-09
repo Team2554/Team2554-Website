@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
+import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
 import {
   board,
@@ -35,11 +36,9 @@ function MemberTile({ member }: { member: Member }) {
           /* 4:5 matches the 480x600 portraits, so the whole photo shows
              down to the waist. object-top keeps the face whole on the
              few older, taller files. */
-          <img
-            src={member.image.src}
+          <Picture
+            {...member.image}
             alt={member.name}
-            width={member.image.width}
-            height={member.image.height}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top"
