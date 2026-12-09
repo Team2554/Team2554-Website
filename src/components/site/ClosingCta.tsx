@@ -3,9 +3,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { AppLink } from "@/components/site/AppLink"
 import { Reveal } from "@/components/site/Reveal"
 import { Button } from "@/components/ui/button"
+import type { Href } from "@/lib/seo"
 import { cn, isRoute } from "@/lib/utils"
 
-type CtaAction = { label: string; href: string }
+type CtaAction = { label: string; href: Href }
 
 function CtaButton({
   action,

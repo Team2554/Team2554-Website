@@ -2,6 +2,7 @@ import * as React from "react"
 import { Link } from "react-router-dom"
 
 import { isRoute } from "@/lib/utils"
+import type { Href } from "@/lib/seo"
 
 /**
  * One link for every destination: pages go through the router, web
@@ -11,7 +12,7 @@ export function AppLink({
   href,
   ...props
 }: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
-  href: string
+  href: Href
 }) {
   if (isRoute(href)) return <Link to={href} {...props} />
   const newTab = !href.startsWith("mailto:")

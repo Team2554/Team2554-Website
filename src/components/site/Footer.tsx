@@ -1,6 +1,7 @@
 import * as React from "react"
 import { AppLink } from "@/components/site/AppLink"
 import { links, socials, team } from "@/data/site"
+import type { Href } from "@/lib/seo"
 
 /* Brand icons, inlined: lucide-react no longer ships brand marks.
    Paths are the classic lucide outlines, stroked in currentColor. */
@@ -64,7 +65,7 @@ function GithubIcon() {
   )
 }
 
-type FooterLink = { label: string; href: string }
+type FooterLink = { label: string; href: Href }
 
 const iconFor: Record<string, () => React.JSX.Element> = {
   Instagram: InstagramIcon,

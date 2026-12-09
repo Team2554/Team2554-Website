@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
+import type { Href } from "@/lib/seo"
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
@@ -26,6 +28,6 @@ export function spellCount(n: number) {
 }
 
 /** A page of this site, as opposed to a file in public/, a web link or mailto:. */
-export function isRoute(href: string) {
+export function isRoute(href: Href) {
   return href.startsWith("/") && !/\.\w+$/.test(href)
 }

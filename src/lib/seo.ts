@@ -44,18 +44,7 @@ export const LOGO = {
   height: 234,
 }
 
-export type RouteKey =
-  | "home"
-  | "about"
-  | "team"
-  | "press"
-  | "sponsors"
-  | "gallery"
-  | "awards"
-  | "join"
-  | "info"
-
-export type RouteMeta = {
+type RouteMeta = {
   path: string
   title: string
   description: string
@@ -71,7 +60,7 @@ export type RouteMeta = {
 const school = team.school
 const place = team.location
 
-export const routes: Record<RouteKey, RouteMeta> = {
+export const routes = {
   home: {
     path: "/",
     title: `${team.name} | FRC Team ${team.number} | JPS Robotics, ${place}`,
@@ -153,7 +142,22 @@ export const routes: Record<RouteKey, RouteMeta> = {
     changefreq: "monthly",
     priority: 0.4,
   },
-}
+} as const satisfies Record<string, RouteMeta>
+
+export type RouteKey = keyof typeof routes
+export type RoutePath = (typeof routes)[RouteKey]["path"]
+
+/** Every destination a link may point at: a page (optionally with a #hash), a web link, mailto: or a file in public/. */
+export type Href =
+  | RoutePath
+  | `${RoutePath}#${string}`
+  | `https://${string}`
+  | `mailto:${string}`
+  | `/${string}.${string}`
+
+const isRouteKey = (key: string): key is RouteKey => key in routes
+
+export const routeKeys = Object.keys(routes).filter(isRouteKey)
 
 /** Unknown URLs. Not in `routes`: it is never indexed, linked or put in the sitemap. */
 export const notFound = {

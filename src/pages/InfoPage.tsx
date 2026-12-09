@@ -5,13 +5,14 @@ import { AppLink } from "@/components/site/AppLink"
 import { Reveal } from "@/components/site/Reveal"
 import { links, sectionColor, socials, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import type { Href } from "@/lib/seo"
 
 /** /info — every link and resource in one place, drawn from data/site.ts. */
 
 type InfoLink = {
   title: string
   description: string
-  href: string
+  href: Href
   linkLabel: string
 }
 

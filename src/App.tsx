@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
 
 import { Nav } from "@/components/site/Nav"
 import { Footer } from "@/components/site/Footer"
+import { routeKeys, routes, type RouteKey } from "@/lib/seo"
 import { AboutPage } from "@/pages/AboutPage"
 import { AwardsPage } from "@/pages/AwardsPage"
 import { GalleryPage } from "@/pages/GalleryPage"
@@ -13,6 +14,18 @@ import { NotFoundPage } from "@/pages/NotFoundPage"
 import { PressPage } from "@/pages/PressPage"
 import { SponsorsPage } from "@/pages/SponsorsPage"
 import { TeamPage } from "@/pages/TeamPage"
+
+const pages: Record<RouteKey, React.ComponentType> = {
+  home: HomePage,
+  about: AboutPage,
+  team: TeamPage,
+  press: PressPage,
+  sponsors: SponsorsPage,
+  gallery: GalleryPage,
+  awards: AwardsPage,
+  join: JoinPage,
+  info: InfoPage,
+}
 
 /**
  * Route changes reset the scroll position; a route with a hash
@@ -52,15 +65,12 @@ export function AppShell() {
         <Nav />
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/awards" element={<AwardsPage />} />
-            <Route path="/join" element={<JoinPage />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/press" element={<PressPage />} />
-            <Route path="/sponsors" element={<SponsorsPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/info" element={<InfoPage />} />
+            {routeKeys.map((key) => {
+              const Page = pages[key]
+              return (
+                <Route key={key} path={routes[key].path} element={<Page />} />
+              )
+            })}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

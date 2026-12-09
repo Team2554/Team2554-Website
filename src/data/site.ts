@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import aboutUsImage from "../../images/about_us_image/about_us_front.jpg"
+import type { Href, RoutePath } from "@/lib/seo"
 
 export const team = {
   number: "2554",
@@ -42,7 +43,7 @@ export const nav = [
   { label: "Press", href: "/press" },
   { label: "Sponsors", href: "/sponsors" },
   { label: "Gallery", href: "/gallery" },
-]
+] as const satisfies readonly { label: string; href: RoutePath }[]
 
 // ─────────────────────────────────────────────────────────────
 // Off-site destinations, each defined once. There is deliberately NO
@@ -54,7 +55,7 @@ export const links = {
   blueAlliance: "https://www.thebluealliance.com/team/2554",
   docs: "https://docs.jpsrobotics2554.org",
   frc: "https://www.firstinspires.org/robotics/frc",
-}
+} as const satisfies Record<string, Href>
 
 /** Footer icons are keyed by `label`; add an icon there for a new network. */
 export const socials = [
@@ -63,7 +64,7 @@ export const socials = [
   { label: "Facebook", href: "https://www.facebook.com/jpsrobotics/" },
   { label: "TikTok", href: "https://www.tiktok.com/@warhawks2554" },
   { label: "GitHub", href: "https://github.com/Team2554" },
-]
+] as const satisfies readonly { label: string; href: Href }[]
 
 // ─────────────────────────────────────────────────────────────
 // Award history, newest first. Sourced from The Blue Alliance
@@ -436,7 +437,7 @@ export const sponsors: {
 // ─────────────────────────────────────────────────────────────
 
 export const sponsorship = {
-  packetUrl: "/sponsorship-packet.pdf",
+  packetUrl: "/sponsorship-packet.pdf" as const satisfies Href,
   packetSeason: "2025-2026",
   contactEmail: "jpsroboticsmarketing@gmail.com",
   /**

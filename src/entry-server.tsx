@@ -9,6 +9,7 @@ import {
   OG_IMAGE,
   headTags,
   notFoundHead,
+  routeKeys,
   routes,
   type RouteKey,
 } from "./lib/seo"
@@ -39,6 +40,14 @@ export function renderNotFound() {
   return { html, head: notFoundHead() }
 }
 
-export const routeKeys = Object.keys(routes) as RouteKey[]
-export { routes, awards, board, sponsors, press, currentSeason, spellCount }
+export {
+  routeKeys,
+  routes,
+  awards,
+  board,
+  sponsors,
+  press,
+  currentSeason,
+  spellCount,
+}
 export const site = { url: SITE_URL, ogImagePath: OG_IMAGE.path }
