@@ -172,12 +172,12 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Harshil K",
-        image: portrait("harshil", 624),
+        image: portrait("harshil", 600),
         role: "Build President",
       },
       {
         name: "Meer Patel",
-        image: portrait("meer", 686),
+        image: portrait("meer", 600),
         role: "Admin President",
       },
     ],
@@ -187,22 +187,26 @@ export const board: { group: string; members: Member[] }[] = [
     members: [
       {
         name: "Shastha",
-        image: portrait("shastha", 572),
+        image: portrait("shastha", 600),
         role: "Mechanical Captain",
       },
       {
         name: "Dhairya P",
-        image: portrait("dhairya", 582),
+        image: portrait("dhairya", 600),
         role: "Mechanical Captain",
       },
       {
         name: "Asad",
-        image: portrait("asad", 669),
+        image: portrait("asad", 600),
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Vivek",
         role: "Mechanical Captain",
       },
       {
         name: "Abheek",
-        image: portrait("abheek", 597),
+        image: portrait("abheek", 600),
         role: "Mechanical Captain",
       },
     ],
@@ -212,17 +216,17 @@ export const board: { group: string; members: Member[] }[] = [
     members: [
       {
         name: "Mandar Padole",
-        image: portrait("mandar", 535),
+        image: portrait("mandar", 600),
         role: "Field Design Captain",
       },
       {
         name: "Kaushik C",
-        image: portrait("kaushik", 602),
+        image: portrait("kaushik", 600),
         role: "Field Design Captain",
       },
       {
         name: "Arjun",
-        image: portrait("arjun", 550),
+        image: portrait("arjun", 600),
         role: "Safety & Organization Captain",
       },
     ],
@@ -237,17 +241,16 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Advik",
-        image: portrait("advik", 663),
         role: "Electrical Captain",
       },
       {
         name: "Advaith",
-        image: portrait("advaith", 661),
+        image: portrait("advaith", 600),
         role: "Electrical Captain",
       },
       {
         name: "Ahaan",
-        image: portrait("ahaan", 663),
+        image: portrait("ahaan", 600),
         role: "Electrical Captain",
       },
     ],
@@ -257,7 +260,7 @@ export const board: { group: string; members: Member[] }[] = [
     members: [
       {
         name: "Sarthak",
-        image: portrait("sarthak", 640),
+        image: portrait("sarthak", 600),
         role: "Programming Captain",
       },
       {
@@ -272,12 +275,12 @@ export const board: { group: string; members: Member[] }[] = [
     members: [
       {
         name: "Aryan Mittal",
-        image: portrait("aryan", 662),
+        image: portrait("aryan", 600),
         role: "Operations Programming Manager",
       },
       {
         name: "Prathmesh",
-        image: portrait("prathmesh", 640),
+        image: portrait("prathmesh", 600),
         role: "Director of Visuals Production",
       },
       {
@@ -287,17 +290,17 @@ export const board: { group: string; members: Member[] }[] = [
       },
       {
         name: "Ibrahim Ahmad",
-        image: portrait("ibrahim", 568),
+        image: portrait("ibrahim", 600),
         role: "Operations Manager",
       },
       {
         name: "Arya Vora",
-        image: portrait("arya", 598),
+        image: portrait("arya", 600),
         role: "PR Manager",
       },
       {
         name: "Aadi",
-        image: portrait("aadi", 597),
+        image: portrait("aadi", 600),
         role: "Mentoring Liaison",
       },
     ],
