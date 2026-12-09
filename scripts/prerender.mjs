@@ -7,8 +7,8 @@
 //      route's title/description/canonical/OG/JSON-LD in <head>
 //   4. writes 404.html from the not-found page
 //   5. writes sitemap.xml from the same route table
-//   6. rewrites the Awards list in llms.txt (and its robots.txt mirror)
-//      from the award data, so the AI-facing copy can't drift from /awards
+//   6. rewrites the Awards, Executive board, Sponsors and Press sections of
+//      llms.txt from src/data/site.ts, so the AI-facing copy can't drift
 //
 // Hosts serve the matching file for each route (/about returns
 // dist/about/index.html) and 404.html, with a 404 status, for anything else.
@@ -23,7 +23,7 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 const template = await readFile(path.join(dist, "index.html"), "utf8")
-const { render, renderNotFound, routeKeys, routes, site, awards } = await import(
+const { render, renderNotFound, routeKeys, routes, site, awards, board, sponsors, press } = await import(
   pathToFileURL(path.join(serverDir, "entry-server.js")).href
 )
 
@@ -109,31 +109,52 @@ console.log("wrote sitemap.xml")
 // The SSR bundle is a build tool, not a deliverable.
 await rm(serverDir, { recursive: true, force: true })
 
-// The Awards section of llms.txt is generated, not hand-kept: every award
-// in src/data/site.ts, newest first. robots.txt carries the same text with
-// each line commented out, so the block is spliced into both.
-const awardLines = [
-  `## Awards (${awards.at(-1).year}–${awards[0].year}, ${awards.length} entries)`,
-  "",
-  ...awards.map(
-    (a) =>
-      // Some award names carry their own em dash; a comma keeps the
-      // "award — event" split unambiguous
-      `- ${a.year}: ${a.name.replaceAll(" — ", ", ")}${a.person ? ` (${a.person})` : ""} — ${a.event}`
-  ),
-  "",
-]
-
-async function spliceAwards(file, prefix) {
-  const full = path.join(dist, file)
-  const lines = (await readFile(full, "utf8")).split("\n")
-  const start = lines.findIndex((l) => l.startsWith(`${prefix}## Awards`))
-  const end = lines.findIndex((l, i) => i > start && l.startsWith(`${prefix}## `))
-  if (start === -1 || end === -1) throw new Error(`no Awards section in ${file}`)
-  const block = awardLines.map((l) => (prefix && l ? prefix + l : prefix.trimEnd() || l))
-  lines.splice(start, end - start, ...block)
-  await writeFile(full, lines.join("\n"))
+// These llms.txt sections are generated, not hand-kept: each one is replaced
+// from its heading to the next "## " line.
+const sections = {
+  Awards: [
+    `## Awards (${awards.at(-1).year}–${awards[0].year}, ${awards.length} entries)`,
+    "",
+    ...awards.map(
+      (a) =>
+        // Some award names carry their own em dash; a comma keeps the
+        // "award — event" split unambiguous
+        `- ${a.year}: ${a.name.replaceAll(" — ", ", ")}${a.person ? ` (${a.person})` : ""} — ${a.event}`
+    ),
+    "",
+  ],
+  "Executive board": [
+    "## Executive board",
+    "",
+    ...board.flatMap((g) => [
+      `${g.group}:`,
+      ...g.members.map((m) => `- ${m.name} — ${m.role}`),
+      "",
+    ]),
+  ],
+  Sponsors: ["## Sponsors", "", ...sponsors.map((s) => `- ${s.name} — ${s.blurb}`), ""],
+  Press: [
+    "## Press",
+    "",
+    ...press.map(
+      (p) =>
+        `- ${p.year ? `${p.year} — ` : ""}${p.outlet}, "${p.title}"${p.date ? ` (${p.date})` : ""}: ${p.summary}${p.href ? ` ${p.href}` : ""}`
+    ),
+    "",
+  ],
 }
-await spliceAwards("llms.txt", "")
-await spliceAwards("robots.txt", "# ")
-console.log(`wrote ${awards.length} awards into llms.txt and robots.txt`)
+
+async function spliceSection(file, heading, lines) {
+  const full = path.join(dist, file)
+  const all = (await readFile(full, "utf8")).split("\n")
+  const start = all.findIndex((l) => l === `## ${heading}`)
+  if (start === -1) throw new Error(`no "## ${heading}" section in ${file}`)
+  let end = all.findIndex((l, i) => i > start && l.startsWith("## "))
+  if (end === -1) end = all.length
+  all.splice(start, end - start, ...lines)
+  await writeFile(full, all.join("\n"))
+}
+for (const [heading, lines] of Object.entries(sections)) {
+  await spliceSection("llms.txt", heading, lines)
+}
+console.log(`wrote ${Object.keys(sections).join(", ")} into llms.txt`)

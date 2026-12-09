@@ -56,42 +56,9 @@ Most people join knowing nothing about robots. You pick a subteam, learn from th
 - Programming — "The code that makes it think." Writes and runs the Java program that lets students control the robot, working within the limits of the hardware and of human ability, including autonomous code for competitions. Focus: autonomous, vision systems, controls, data analysis.
 - Operations — "Everything around the robot." Runs outreach events like Hack JPS and STEM Day, sponsorships and funding, social media, and the mentoring programs that bring new students into engineering. Focus: outreach, funding, PR & media, mentoring.
 
-## Executive board (2026-2027)
+## Executive board
 
-Leadership:
-- Ishaan — Build President
-- Harshil K — Build President
-- Meer Patel — Admin President
-
-Mechanical:
-- Shastha — Mechanical Captain
-- Dhairya P — Mechanical Captain
-- Asad — Mechanical Captain
-- Vivek — Mechanical Captain
-- Abheek — Mechanical Captain
-
-Field Design, Safety & Organization:
-- Mandar Padole — Field Design Captain
-- Kaushik C — Field Design Captain
-- Arjun — Safety & Organization Captain
-
-Electrical:
-- Olivia — Electrical Captain
-- Advik — Electrical Captain
-- Advaith — Electrical Captain
-- Ahaan — Electrical Captain
-
-Programming:
-- Sarthak — Programming Captain
-- Kriday — Programming Captain
-
-Operations:
-- Aryan Mittal — Operations Programming Manager
-- Prathmesh — Director of Visuals Production
-- Olivia — Funding Manager
-- Ibrahim Ahmad — Operations Manager
-- Arya Vora — PR Manager
-- Aadi — Mentoring Liaison
+Generated from src/data/site.ts at build time.
 
 ## Past presidents
 
@@ -109,45 +76,17 @@ Operations:
 - 2014–2015: Mandev, Susan
 - 2013–2014: Sam Mao, Nikki Huang
 
-## Awards (2008–2026, 15 entries)
+## Awards
 
-- 2026: Playoff Quarterfinalist — Brunswick Eruption
-- 2026: Gracious Professionalism Award — FMA District Seneca Event
-- 2026: FIRST Leadership Award Semi-Finalist (Vedanth R.) — FMA District Championship
-- 2025: Team Sustainability Award sponsored by Dow — FMA District Centennial Event
-- 2025: 2nd Place, District Event Finalist — FMA District Seneca Event
-- 2025: Quality Award — FMA District Seneca Event
-- 2025: FIRST Dean's List Semi-Finalist (Jahnavi S.) — FMA District Championship
-- 2023: FIRST Dean's List Semi-Finalist (Sai Voruganti) — FMA District Championship
-- 2022: Excellence in Innovation Award — Altice USA, for VisualEyes
-- 2022: Excellence in Inspiration Award — Optimum Innovator Awards
-- 2022: Judges' Award — FMA District Bensalem Event
-- 2021: FIRST Innovation Challenge Semi-Finalist — presented by Qualcomm
-- 2021: FIRST Dean's List Finalist (Sanmathi Priya Abiram Lakshmi Devi) — FMA District Awards Event
-- 2009: Website Award — New York City Regional
-- 2008: Rookie Participation Award — New York City Regional
+Generated from src/data/site.ts at build time.
 
 ## Press
 
-- 2025 — Code4Hope, "Code4Hope Hosts 'Hack to Business' Workshop at HackJPS 2025" (June 17, 2025): Code4Hope sponsored, mentored, and ran a "Hack to Business" workshop at HackJPS 2025, the Warhawks' two-day hackathon for high school students. https://blogs.code4hope.net/blog/code4hope-at-hackjps
-- 2022 — Cheddar News, "'First' Team 'WarHawks' Creates Device To Help Aid The Blind": Cheddar's Young Innovators series features Warhawks students Vivek Isukapalli and Priya Abiram and VisualEyes, the AI-powered hat they built to give blind and low-vision users spatial awareness. https://cheddar.com/media/first-team-warhawks-creates-device-to-help-aid-the-blind
-- 2022 — Office of Senator Patrick Diegnan, "Award-winning J.P. Stevens High School FIRST Robotics team honored" (May 2, 2022): State Senator Patrick Diegnan Jr. and Assemblymen Robert Karabinchak and Sterley Stanley recognize the Warhawks for VisualEyes and for programming courses that reached nearly 3,500 students worldwide. Originally reported by TAPinto Edison. https://senatordiegnancom.wordpress.com/2022/05/02/award-winning-j-p-stevens-high-school-first-robotics-team-honored/
-- 2022 — Optimum (Altice USA), "Supporting the Future of Innovation and STEM" (May 6, 2022): Optimum's write-up of its Innovator Awards names Team 2554 of Edison, NJ as the Inspiration Award winner. https://www.optimum.com/about-us/news/articles/feature/community/supporting-future-innovation-and-stem
+Generated from src/data/site.ts at build time.
 
 ## Sponsors
 
-Ten companies and neighbors funding the engineers, the builders, and the marketers of the future:
-
-- Optimum — Cost-effective, reliable internet and television services across the U.S.
-- Hack Club — A global community of students who build projects and learn to code together.
-- GradeScout — A startup app that helps students stay on top of grades and assignments.
-- Kasa Bella Realty — A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.
-- Electronic Technology Society of NJ — Members share an interest in electronics through workshops, seminars, and community projects.
-- True Edu — An education company backing the Warhawks' build season.
-- Picatinny STEM — The STEM outreach program at Picatinny Arsenal, the U.S. Army's armaments research center in New Jersey.
-- 168 Hibachi Grill Inc. — A hibachi restaurant cooking teppanyaki-style Japanese food for Edison and the surrounding towns.
-- EMS Marcon — A Rahway, NJ marine automation company that has built cargo-control and engine-room systems for ships since 1978.
-- ValueMate — A local business backing the Warhawks' build season.
+Generated from src/data/site.ts at build time.
 
 ## Sponsorship tiers (2025-2026 packet)
 
