@@ -4,14 +4,10 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
     --font-sans: 'Inter Variable', sans-serif;
     --color-team: var(--team);
     --color-team-hover: var(--team-hover);
-    --color-up: var(--up);
-    --color-down: var(--down);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -46,7 +42,7 @@
    luminance separation, so a card's border is LOAD-BEARING.
    ────────────────────────────────────────────────────────────── */
 
-:root, .dark {
+:root {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.185 0 0);
@@ -74,11 +70,6 @@
     --team: oklch(0.527 0.154 150.07);       /* #15803D */
     --team-hover: oklch(0.448 0.119 151.33); /* hover of a solid fill */
     --team-text: oklch(0.723 0.192 149.58);  /* accent text on dark, 8.7:1 */
-
-    /* Semantic colour. Never the sole signal for a state — always
-       paired with a sign or an arrow glyph. */
-    --up: oklch(0.723 0.192 149.58);
-    --down: oklch(0.68 0.19 22);
 
     --radius: 0.75rem;
 
@@ -191,7 +182,6 @@
   /* Set --accent on a section root; these read it. Falls back to neutral
      so any component still works standalone. */
   .accent-text   { color: var(--accent, var(--primary)); }
-  .accent-rule   { background: var(--accent, var(--border)); }
   .accent-chip {
     color: color-mix(in oklch, var(--accent, var(--foreground)) 78%, var(--foreground));
     background: color-mix(in oklch, var(--accent, var(--foreground)) 11%, transparent);

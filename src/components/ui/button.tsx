@@ -20,7 +20,6 @@ const buttonVariants = cva(
           "border-border bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)]",
         ghost:
           "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
-        link: "rounded-none text-primary underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-8 gap-1.5 px-3.5 has-data-[icon=inline-end]:pr-3",
@@ -53,4 +52,4 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+export { Button }

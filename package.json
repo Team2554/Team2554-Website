@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs && node scripts/check-dist.mjs",
-    "lint": "eslint . && node scripts/check-config.mjs",
+    "lint": "eslint . && knip && node scripts/check-config.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",
@@ -37,6 +37,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17",
+    "knip": "6.55.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "shadcn": "^4.22.0",

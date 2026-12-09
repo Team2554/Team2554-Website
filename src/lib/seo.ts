@@ -27,7 +27,7 @@ import {
 /** Canonical origin. No trailing slash. */
 export const SITE_URL = "https://jpsrobotics2554.org"
 
-export const SITE_NAME = `${team.name} — FRC Team ${team.number}`
+const SITE_NAME = `${team.name} — FRC Team ${team.number}`
 
 /** 1440×1080 team photo; every route uses it for link previews. */
 export const OG_IMAGE = {
@@ -161,7 +161,7 @@ export const notFound = {
   description: "This page does not exist. Head back to the Warhawks home page.",
 }
 
-export function absolute(path: string) {
+function absolute(path: string) {
   return `${SITE_URL}${path}`
 }
 
