@@ -1,0 +1,145 @@
+// Deterministic checks over the built site (dist/). Run after `npm run build`.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs"
+import { join, relative } from "node:path"
+import { gzipSync } from "node:zlib"
+
+const budgets = {
+  jsGzipKB: 125,
+  cssGzipKB: 11,
+  imageRawKB: 300,
+}
+// The single approved exception location. Route keys whose h1 may lack cta-display.
+const exceptions = {
+  // /awards h1 predates cta-display; a later task removes this entry
+  h1CtaDisplay: ["awards"],
+}
+
+const dist = "dist"
+const failures = []
+const fail = (file, problem, fix) => failures.push(`${file}: ${problem} — ${fix}`)
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n)
+    return statSync(p).isDirectory() ? walk(p) : [p]
+  })
+
+// dist/server is the SSR bundle, not shipped content
+const all = walk(dist).filter((f) => !f.startsWith(join(dist, "server")))
+// The prerender also writes flat <route>.html mirrors for Vercel cleanUrls; check only the directory form
+const htmlFiles = all.filter(
+  (f) => f.endsWith(".html") && !existsSync(f.replace(/\.html$/, "/index.html")),
+)
+const pageKey = (f) => {
+  const r = relative(dist, f)
+  return r === "index.html" ? "" : r.replace(/(\/index)?\.html$/, "")
+}
+const html = new Map(htmlFiles.map((f) => [f, readFileSync(f, "utf8")]))
+const idsOf = (src) => new Set([...src.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]))
+const pageIds = new Map([...html].map(([f, s]) => [f, idsOf(s)]))
+
+const resolveTarget = (path) => {
+  if (path === "/") return join(dist, "index.html")
+  const base = join(dist, path.replace(/\/$/, ""))
+  return [join(base, "index.html"), base + ".html", base].find(
+    (c) => existsSync(c) && statSync(c).isFile(),
+  )
+}
+
+const titles = new Map()
+for (const [file, src] of html) {
+  const key = pageKey(file)
+  const h1s = [...src.matchAll(/<h1\b([^>]*)>/g)]
+  if (h1s.length !== 1)
+    fail(file, `${h1s.length} <h1> elements`, "each page has exactly one h1; add or demote h1s until there is one")
+  else if (
+    file !== join(dist, "index.html") &&
+    !exceptions.h1CtaDisplay.includes(key) &&
+    !/class="[^"]*\bcta-display\b/.test(h1s[0][1])
+  )
+    fail(file, "h1 lacks the cta-display class", "add cta-display to the page h1 (see DESIGN.md)")
+
+  for (const m of src.matchAll(/<img\b[^>]*>/g))
+    if (!/\swidth="/.test(m[0]) || !/\sheight="/.test(m[0]))
+      fail(file, `<img> without width/height (${(m[0].match(/src="([^"]*)"/) || [])[1]})`, "add intrinsic width and height attributes to the img")
+
+  for (const m of src.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
+    const href = m[1]
+    if (/^(mailto:|tel:|https?:|\/\/)/.test(href)) continue
+    const [path, hash] = href.split("#")
+    const target = path === "" ? file : resolveTarget(path)
+    if (!target) {
+      fail(file, `href "${href}" points at no built page or file`, "fix the link or add the route to routes in src/lib/seo.ts")
+      continue
+    }
+    if (hash && target.endsWith(".html") && !pageIds.get(target)?.has(hash))
+      fail(file, `href "${href}" has no matching id="${hash}" on the target page`, `add id="${hash}" to the target or fix the link`)
+  }
+
+  // lengths are of the decoded text, not the escaped markup
+  const decode = (s) => s?.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
+  const title = decode((src.match(/<title>([^<]*)<\/title>/) || [])[1])
+  if (title === undefined) fail(file, "no <title>", "set a title in src/lib/seo.ts")
+  else {
+    if (titles.has(title))
+      fail(file, `duplicate <title> "${title}" (also ${titles.get(title)})`, "give each route a unique title in src/lib/seo.ts")
+    titles.set(title, file)
+    if (title.length > 60) fail(file, `title is ${title.length} chars`, "shorten the title to 60 chars or fewer in src/lib/seo.ts")
+  }
+  const desc = decode((src.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) ||
+    src.match(/<meta[^>]*content="([^"]*)"[^>]*name="description"/) || [])[1])
+  if (desc && desc.length > 165) fail(file, `description is ${desc.length} chars`, "shorten the description to 165 chars or fewer in src/lib/seo.ts")
+
+  if (/<script\b[^>]*\ssrc="(https?:)?\/\//.test(src))
+    fail(file, "external <script src>", "bundle the script or remove it; no third-party scripts")
+
+  const seen = new Set()
+  const dupes = new Set()
+  for (const m of src.matchAll(/\sid="([^"]*)"/g)) (seen.has(m[1]) ? dupes : seen).add(m[1])
+  for (const d of dupes) fail(file, `duplicate id="${d}"`, "make each id unique within the page")
+}
+
+const nf = join(dist, "404.html")
+if (!html.has(nf)) fail(nf, "missing", "the prerender must write 404.html")
+else if (!/noindex/.test(html.get(nf))) fail(nf, "no noindex robots meta", "render NotFoundPage with noindex")
+
+// Sitemap must list exactly the prerendered pages (404 excluded)
+const smPath = join(dist, "sitemap.xml")
+if (!existsSync(smPath)) fail(smPath, "missing", "the prerender must write sitemap.xml")
+else {
+  const got = new Set(
+    [...readFileSync(smPath, "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/(.)\/$/, "$1")),
+  )
+  const want = new Set(htmlFiles.filter((f) => f !== nf).map((f) => "/" + pageKey(f)))
+  for (const p of want) if (!got.has(p)) fail(smPath, `missing <loc> for ${p}`, "add the route to routes in src/lib/seo.ts")
+  for (const p of got) if (!want.has(p)) fail(smPath, `<loc> ${p} has no prerendered page`, "remove it from sitemap generation or prerender the page")
+}
+
+// Budgets
+const gz = (f) => gzipSync(readFileSync(f), { level: 9 }).length
+const assets = all.filter((f) => f.startsWith(join(dist, "assets") + "/"))
+const sum = (ext) => assets.filter((f) => f.endsWith(ext)).reduce((n, f) => n + gz(f), 0)
+const js = sum(".js")
+const css = sum(".css")
+if (js > budgets.jsGzipKB * 1024)
+  fail("dist/assets/*.js", `${(js / 1024).toFixed(1)} KB gzip exceeds ${budgets.jsGzipKB} KB`, "lazy-load or drop dependencies, or raise budgets.jsGzipKB deliberately")
+if (css > budgets.cssGzipKB * 1024)
+  fail("dist/assets/*.css", `${(css / 1024).toFixed(1)} KB gzip exceeds ${budgets.cssGzipKB} KB`, "remove unused styles, or raise budgets.cssGzipKB deliberately")
+let maxImg = { size: 0, file: "-" }
+for (const f of all.filter((f) => /\.(jpe?g|png|webp|avif|svg)$/i.test(f))) {
+  const size = statSync(f).size
+  if (size > maxImg.size) maxImg = { size, file: f }
+  if (size > budgets.imageRawKB * 1024) fail(f, `${(size / 1024).toFixed(0)} KB exceeds ${budgets.imageRawKB} KB`, "resize or recompress the image")
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"))
+  console.error(`\ncheck-dist: ${failures.length} failure(s)`)
+  process.exit(1)
+}
+console.log(`check-dist: ${html.size} pages OK`)
+console.table([
+  { budget: "JS gzip KB", used: +(js / 1024).toFixed(1), limit: budgets.jsGzipKB },
+  { budget: "CSS gzip KB", used: +(css / 1024).toFixed(1), limit: budgets.cssGzipKB },
+  { budget: `largest image KB (${maxImg.file})`, used: +(maxImg.size / 1024).toFixed(0), limit: budgets.imageRawKB },
+])

@@ -80,7 +80,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   about: {
     path: "/about",
     title: `About | FRC Team ${team.number} Warhawks at John P. Stevens HS`,
-    description: `The Warhawks, ${school}'s FIRST Robotics team in ${place}: ${seasonsCompeted} seasons since ${team.rookieYear}, with Mechanical, Electrical, Programming, and Operations subteams.`,
+    description: `The Warhawks, ${school}'s FIRST Robotics team in ${place}: ${seasonsCompeted} seasons since ${team.rookieYear}, with Mechanical, Electrical, Programming, and Operations.`,
     pageType: "AboutPage",
     label: "About",
     changefreq: "monthly",
