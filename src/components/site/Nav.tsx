@@ -85,7 +85,16 @@ export function Nav() {
                 {nav.map((item) => (
                   <SheetClose
                     key={item.href}
-                    render={<Link to={item.href} className="border-b py-3 text-sm" />}
+                    render={
+                      <Link
+                        to={item.href}
+                        aria-current={isCurrent(item.href) ? "page" : undefined}
+                        className={cn(
+                          "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                          isCurrent(item.href) && "text-foreground"
+                        )}
+                      />
+                    }
                   >
                     {item.label}
                   </SheetClose>
