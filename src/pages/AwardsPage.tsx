@@ -11,22 +11,12 @@ export function AwardsPage() {
   return (
     <>
       <Seo page="awards" />
-      <header
-        className="border-b"
-        style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}
-      >
-        <div className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20">
-          <Reveal className="grid gap-10 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
-            <div>
-              <h1 className="text-3xl font-medium tracking-[-0.035em] text-balance sm:text-4xl">
-                Recognition, over time.
-              </h1>
-            </div>
-
-            {/* Same type as the voice statement on the team page. */}
-            <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">
-              Every award we've won since 2008, newest first.
-            </p>
+      <header style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}>
+        <div className="mx-auto w-full max-w-6xl px-6 pt-14 sm:pt-20">
+          <Reveal>
+            <h1 className="text-3xl font-medium tracking-[-0.035em] text-balance sm:text-4xl">
+              Recognition, over time.
+            </h1>
           </Reveal>
         </div>
       </header>
@@ -35,7 +25,7 @@ export function AwardsPage() {
         className="border-b"
         style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}
       >
-        <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-6xl px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
           <ol className="border-t">
             {awards.map((award, index) => (
               <Reveal
