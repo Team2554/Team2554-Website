@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
@@ -84,7 +84,7 @@ export function TeamPage() {
                 className="text-muted-foreground hover:text-foreground group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
               >
                 Learn more
-                <ArrowRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ArrowUpRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </Reveal>

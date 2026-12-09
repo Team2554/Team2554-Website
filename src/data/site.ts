@@ -78,6 +78,11 @@ export const awards: {
 }[] = [
   {
     year: 2026,
+    name: "Playoff Quarterfinalist",
+    event: "Brunswick Eruption",
+  },
+  {
+    year: 2026,
     name: "Gracious Professionalism Award",
     event: "FMA District Seneca Event",
   },
@@ -86,11 +91,6 @@ export const awards: {
     name: "FIRST Leadership Award Semi-Finalist",
     event: "FMA District Championship",
     person: "Vedanth R.",
-  },
-  {
-    year: 2025,
-    name: "Playoff Quarterfinalist",
-    event: "Brunswick Eruption",
   },
   {
     year: 2025,
