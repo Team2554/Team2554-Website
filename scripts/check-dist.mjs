@@ -4,9 +4,11 @@ import { join, relative } from "node:path"
 import { gzipSync } from "node:zlib"
 
 const budgets = {
-  jsGzipKB: 125,
-  cssGzipKB: 11,
-  imageRawKB: 300,
+  initialJsGzipKB: 107,
+  totalJsGzipKB: 124,
+  cssGzipKB: 9,
+  htmlGzipKB: 16,
+  imageRawKB: 270,
 }
 
 const dist = "dist"
@@ -185,18 +187,56 @@ const sum = (ext) =>
   assets.filter((f) => f.endsWith(ext)).reduce((n, f) => n + gz(f), 0)
 const js = sum(".js")
 const css = sum(".css")
-if (js > budgets.jsGzipKB * 1024)
-  fail(
-    "dist/assets/*.js",
-    `${(js / 1024).toFixed(1)} KB gzip exceeds ${budgets.jsGzipKB} KB`,
-    "lazy-load or drop dependencies, or raise budgets.jsGzipKB deliberately"
-  )
-if (css > budgets.cssGzipKB * 1024)
-  fail(
-    "dist/assets/*.css",
-    `${(css / 1024).toFixed(1)} KB gzip exceeds ${budgets.cssGzipKB} KB`,
-    "remove unused styles, or raise budgets.cssGzipKB deliberately"
-  )
+const pageWeight = (src) => {
+  const refs = [
+    ...src.matchAll(
+      /<(?:script|link)\b[^>]*(?:src|href)="(\/assets\/[^"]+\.js)"/g
+    ),
+  ].map((m) => join(dist, m[1]))
+  return {
+    js: [...new Set(refs)].reduce((n, f) => n + gz(f), 0),
+    html: gzipSync(src, { level: 9 }).length,
+  }
+}
+let heaviest = { js: 0, html: 0, jsFile: "-", htmlFile: "-" }
+for (const [file, src] of html) {
+  const w = pageWeight(src)
+  if (w.js > heaviest.js) heaviest = { ...heaviest, js: w.js, jsFile: file }
+  if (w.html > heaviest.html)
+    heaviest = { ...heaviest, html: w.html, htmlFile: file }
+}
+const over = (used, limitKB, where, fix) => {
+  if (used > limitKB * 1024)
+    fail(
+      where,
+      `${(used / 1024).toFixed(1)} KB gzip exceeds ${limitKB} KB`,
+      fix
+    )
+}
+over(
+  heaviest.js,
+  budgets.initialJsGzipKB,
+  heaviest.jsFile,
+  "load more code on first use (React.lazy), or raise budgets.initialJsGzipKB deliberately"
+)
+over(
+  js,
+  budgets.totalJsGzipKB,
+  "dist/assets/*.js",
+  "drop dependencies, or raise budgets.totalJsGzipKB deliberately"
+)
+over(
+  css,
+  budgets.cssGzipKB,
+  "dist/assets/*.css",
+  "remove unused styles, or raise budgets.cssGzipKB deliberately"
+)
+over(
+  heaviest.html,
+  budgets.htmlGzipKB,
+  heaviest.htmlFile,
+  "trim the page markup or the inlined CSS, or raise budgets.htmlGzipKB deliberately"
+)
 let maxImg = { size: 0, file: "-" }
 for (const f of all.filter((f) => /\.(jpe?g|png|webp|avif|svg)$/i.test(f))) {
   const size = statSync(f).size
@@ -217,14 +257,24 @@ if (failures.length) {
 console.log(`check-dist: ${html.size} pages OK`)
 console.table([
   {
-    budget: "JS gzip KB",
+    budget: `initial JS gzip KB (${heaviest.jsFile})`,
+    used: +(heaviest.js / 1024).toFixed(1),
+    limit: budgets.initialJsGzipKB,
+  },
+  {
+    budget: "total JS gzip KB",
     used: +(js / 1024).toFixed(1),
-    limit: budgets.jsGzipKB,
+    limit: budgets.totalJsGzipKB,
   },
   {
     budget: "CSS gzip KB",
     used: +(css / 1024).toFixed(1),
     limit: budgets.cssGzipKB,
+  },
+  {
+    budget: `HTML gzip KB (${heaviest.htmlFile})`,
+    used: +(heaviest.html / 1024).toFixed(1),
+    limit: budgets.htmlGzipKB,
   },
   {
     budget: `largest image KB (${maxImg.file})`,
