@@ -40,13 +40,13 @@ function Split({
       className="grid scroll-mt-16 gap-8 border-t py-16 sm:py-20 lg:grid-cols-2 lg:gap-16"
     >
       <div>
-        <h2 className="cta-display max-w-xs text-[1.75rem] sm:text-[2rem]">
+        <h2 className="cta-display max-w-xs text-section sm:text-section-lg">
           {heading}
         </h2>
         {media ? <div className="mt-6">{media}</div> : null}
       </div>
       <div>
-        <p className="text-[17px] leading-snug font-semibold text-pretty">
+        <p className="text-lead leading-snug font-semibold text-pretty">
           {lead}
         </p>
         {paragraphs.map((p, i) => (
@@ -101,7 +101,7 @@ export function AboutPage() {
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
           <Reveal>
-            <h1 className="cta-display max-w-2xl text-[clamp(1.9rem,3.8vw,2.9rem)]">
+            <h1 className="cta-display max-w-2xl text-display">
               Building tomorrow's engineers today
             </h1>
           </Reveal>

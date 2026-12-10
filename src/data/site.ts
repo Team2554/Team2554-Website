@@ -529,7 +529,7 @@ export const press: {
   year?: number
   date?: string
   summary: string
-  href?: string
+  href?: Href
 }[] = [
   {
     title: 'Code4Hope Hosts "Hack to Business" Workshop at HackJPS 2025',

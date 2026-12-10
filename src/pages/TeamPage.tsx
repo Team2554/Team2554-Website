@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react"
-import { Link } from "react-router-dom"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Picture } from "@/components/site/Picture"
 import { Reveal } from "@/components/site/Reveal"
 import { board, legacyPresidents, team, type Member } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import { AppLink } from "@/components/site/AppLink"
 
 function initials(name: string) {
   return name
@@ -44,7 +44,7 @@ function MemberTile({ member }: { member: Member }) {
       </div>
       <figcaption className="mt-3.5">
         <p className="text-sm font-semibold tracking-tight">{member.name}</p>
-        <p className="mt-0.5 text-[13px] text-muted-foreground">
+        <p className="mt-0.5 text-caption text-muted-foreground">
           {member.role}
         </p>
       </figcaption>
@@ -64,7 +64,7 @@ export function TeamPage() {
           {/* Split masthead: headline left, statement + recruiting
               link right — the reference's exact arrangement. */}
           <Reveal className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <h1 className="cta-display max-w-md text-[clamp(1.9rem,3.6vw,2.6rem)]">
+            <h1 className="cta-display max-w-md text-display">
               Meet the team behind the Warhawks
             </h1>
             {/* The voice statement is desktop furniture — on a phone it
@@ -76,8 +76,8 @@ export function TeamPage() {
                 storytellers. We are a diverse team of students, all makers at
                 heart.
               </p>
-              <Link
-                to="/join"
+              <AppLink
+                href="/join"
                 className="group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 Learn more
@@ -85,7 +85,7 @@ export function TeamPage() {
                   strokeWidth={1.5}
                   className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-              </Link>
+              </AppLink>
             </div>
           </Reveal>
 
@@ -112,7 +112,7 @@ export function TeamPage() {
           {/* Legacy — every past president, names only, in columns
               ruled like the rest of the page. */}
           <Reveal className="mt-28 sm:mt-32">
-            <h2 className="cta-display text-[1.75rem] sm:text-[2rem]">
+            <h2 className="cta-display text-section sm:text-section-lg">
               Legacy
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">

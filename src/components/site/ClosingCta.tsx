@@ -53,7 +53,7 @@ export function ClosingCta({
         aria-hidden
         className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
       />
-      <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
+      <h2 className="cta-display relative mx-auto text-display">
         {lines[0]}
         <br />
         {lines[1]}

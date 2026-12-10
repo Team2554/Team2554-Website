@@ -12,7 +12,7 @@ export function JoinPage() {
           {/* Same masthead voice as /sponsors, /team, and /press: the
               claim in white, the elaboration in gray on its own line. */}
           <Reveal>
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+            <h1 className="cta-display text-display">
               Applications are closed.
               <span className="block text-muted-foreground">
                 Thanks to everyone who applied. Check back next season.

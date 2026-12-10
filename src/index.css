@@ -6,6 +6,18 @@
 
 @theme inline {
     --font-sans: 'Inter Variable', sans-serif;
+    --text-display: clamp(1.75rem, 3.6vw, 2.75rem);
+    --text-display--line-height: 1.12;
+    --text-section: 1.75rem;
+    --text-section--line-height: 1.12;
+    --text-section-lg: 2rem;
+    --text-section-lg--line-height: 1.12;
+    --text-lead: 1.0625rem;
+    --text-lead--line-height: 1.375;
+    --text-caption: 0.8125rem;
+    --text-caption--line-height: 1.5;
+    --tracking-snug: -0.01em;
+    --color-muted-hover: var(--muted-hover);
     --color-team: var(--team);
     --color-team-hover: var(--team-hover);
     --color-team-text: var(--team-text);
@@ -52,6 +64,7 @@
     --primary: oklch(0.97 0 0);
     --primary-foreground: oklch(0.16 0 0);
     --muted: oklch(0.24 0 0);
+    --muted-hover: color-mix(in oklch, var(--muted), var(--foreground) 6%);
     --muted-foreground: oklch(0.68 0 0);
     --destructive: oklch(0.68 0.19 22);
     --border: oklch(1 0 0 / 8%);

@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react"
-import { Link } from "react-router-dom"
 
 import { AwardRow } from "@/components/site/AwardRow"
 import { Reveal } from "@/components/site/Reveal"
 import { awards } from "@/data/site"
+import { AppLink } from "@/components/site/AppLink"
 
 /**
  * Recent recognition on the front page: the newest few awards as a
@@ -16,11 +16,9 @@ export function Awards() {
     <section id="awards" className="border-b">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
-            Awards and Recognition
-          </h2>
-          <Link
-            to="/awards"
+          <h2 className="cta-display text-display">Awards and Recognition</h2>
+          <AppLink
+            href="/awards"
             className="group -my-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             See the coverage
@@ -28,7 +26,7 @@ export function Awards() {
               strokeWidth={1.5}
               className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
-          </Link>
+          </AppLink>
         </Reveal>
 
         <Reveal delay={80}>

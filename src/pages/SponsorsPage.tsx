@@ -26,7 +26,7 @@ export function SponsorsPage() {
           <Reveal>
             {/* Same voice as the closing CTA — .cta-display, full
                 container width, no max-w cap. */}
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)] text-pretty">
+            <h1 className="cta-display text-display text-pretty">
               Powered by our community of supporters.{" "}
               <span className="text-muted-foreground">
                 {spellCount(sponsors.length)} companies and neighbors funding

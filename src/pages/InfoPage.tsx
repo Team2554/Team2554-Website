@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/Reveal"
 import { links, socials, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import type { Href } from "@/lib/seo"
+import { PageHeader } from "@/components/site/PageHeader"
 
 /** /info — every link and resource in one place, drawn from data/site.ts. */
 
@@ -15,7 +16,11 @@ type InfoLink = {
   linkLabel: string
 }
 
-const social = (label: string) => socials.find((s) => s.label === label)!.href
+const social = (label: string) => {
+  const link = socials.find((s) => s.label === label)
+  if (!link) throw new Error(`src/data/site.ts socials: no "${label}" entry`)
+  return link.href
+}
 
 const groups: { title: string; links: InfoLink[] }[] = [
   {
@@ -116,19 +121,10 @@ export function InfoPage() {
   return (
     <div>
       <Seo page="info" />
-      <header>
-        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
-          <Reveal>
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Info & links
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
-              Everything worth bookmarking — the program, our events, and where
-              to find us.
-            </p>
-          </Reveal>
-        </div>
-      </header>
+      <PageHeader
+        title="Info & links"
+        lead="Everything worth bookmarking — the program, our events, and where to find us."
+      />
 
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">

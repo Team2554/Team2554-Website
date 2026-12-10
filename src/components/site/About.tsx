@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react"
-import { Link } from "react-router-dom"
 
 import { ImageSlot } from "@/components/site/ImageSlot"
 import { Reveal } from "@/components/site/Reveal"
 import { SponsorStrip } from "@/components/site/SponsorStrip"
 import { team } from "@/data/site"
+import { AppLink } from "@/components/site/AppLink"
 
 /**
  * The introduction below the hero: the sponsor strip with a one-line
@@ -21,8 +21,8 @@ export function About() {
             <p className="eyebrow">
               Backed by the companies and programs behind us
             </p>
-            <Link
-              to="/sponsors"
+            <AppLink
+              href="/sponsors"
               aria-label="Our sponsors"
               className="group inline-flex size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -30,12 +30,12 @@ export function About() {
                 strokeWidth={1.5}
                 className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
-            </Link>
+            </AppLink>
           </div>
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="cta-display mt-16 text-[clamp(1.75rem,3.6vw,2.75rem)] text-pretty sm:mt-24">
+          <h2 className="cta-display mt-16 text-display text-pretty sm:mt-24">
             We are the Warhawks.{" "}
             <span className="text-muted-foreground">
               {team.school}&apos;s FIRST robotics team. Every year since{" "}

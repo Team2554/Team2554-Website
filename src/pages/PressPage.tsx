@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/site/Reveal"
 import { press } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import { AppLink } from "@/components/site/AppLink"
+import { PageHeader } from "@/components/site/PageHeader"
 
 type PressItem = (typeof press)[number]
 
@@ -35,18 +37,16 @@ export function PressPage() {
   return (
     <>
       <Seo page="press" />
-      <header>
-        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
-          <Reveal>
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Warhawks In the Press.
-              <span className="block text-muted-foreground">
-                See what the media has to say about us.
-              </span>
-            </h1>
-          </Reveal>
-        </div>
-      </header>
+      <PageHeader
+        title={
+          <>
+            Warhawks In the Press.
+            <span className="block text-muted-foreground">
+              See what the media has to say about us.
+            </span>
+          </>
+        }
+      />
 
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 sm:pb-16">
@@ -64,7 +64,7 @@ export function PressPage() {
                   {items.map((item) => {
                     const body = (
                       <>
-                        <p className="text-[17px] leading-snug font-semibold tracking-[-0.01em]">
+                        <p className="text-lead leading-snug font-semibold tracking-snug">
                           {item.outlet}
                         </p>
                         <p className="mt-3 text-pretty text-muted-foreground">
@@ -82,14 +82,12 @@ export function PressPage() {
                     return (
                       <li key={item.title} className="border-b">
                         {item.href ? (
-                          <a
+                          <AppLink
                             href={item.href}
-                            target="_blank"
-                            rel="noreferrer"
                             className="row-hover group -mx-4 block rounded-lg px-4 py-6"
                           >
                             {body}
-                          </a>
+                          </AppLink>
                         ) : (
                           <div className="py-6">{body}</div>
                         )}

@@ -8,11 +8,6 @@ const budgets = {
   cssGzipKB: 11,
   imageRawKB: 300,
 }
-// The single approved exception location. Route keys whose h1 may lack cta-display.
-const exceptions = {
-  // /awards h1 predates cta-display; a later task removes this entry
-  h1CtaDisplay: ["awards"],
-}
 
 const dist = "dist"
 const failures = []
@@ -50,7 +45,6 @@ const resolveTarget = (path) => {
 
 const titles = new Map()
 for (const [file, src] of html) {
-  const key = pageKey(file)
   const h1s = [...src.matchAll(/<h1\b([^>]*)>/g)]
   if (h1s.length !== 1)
     fail(
@@ -60,13 +54,14 @@ for (const [file, src] of html) {
     )
   else if (
     file !== join(dist, "index.html") &&
-    !exceptions.h1CtaDisplay.includes(key) &&
-    !/class="[^"]*\bcta-display\b/.test(h1s[0][1])
+    !["cta-display", "text-display"].every((c) =>
+      new RegExp(`class="[^"]*\\b${c}\\b`).test(h1s[0][1])
+    )
   )
     fail(
       file,
-      "h1 lacks the cta-display class",
-      "add cta-display to the page h1 (see DESIGN.md)"
+      "h1 lacks cta-display text-display",
+      "give the page h1 `cta-display text-display`, or render it with <PageHeader>"
     )
 
   for (const m of src.matchAll(/<img\b[^>]*>/g))

@@ -17,7 +17,7 @@ const buttonVariants = cva(
         team: "bg-team text-team-foreground hover:bg-team-hover",
         // Dark hairline: the secondary half of a matched pair.
         secondary:
-          "border-border bg-muted text-foreground hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)]",
+          "border-border bg-muted text-foreground hover:bg-muted-hover",
         ghost:
           "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
       },

@@ -3,13 +3,13 @@ import { Search } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
 import { Picture } from "@/components/site/Picture"
-import { Reveal } from "@/components/site/Reveal"
 import {
   galleryImages,
   type GalleryImage as GalleryImageData,
 } from "@/data/gallery"
 import { Seo } from "@/components/site/Seo"
 import { filterGallery } from "@/lib/gallery-filter"
+import { PageHeader } from "@/components/site/PageHeader"
 
 /**
  * /gallery — a masthead, a filter row (search, year, month) and a 4:3
@@ -95,20 +95,10 @@ export function GalleryPage() {
   return (
     <div className="min-h-screen">
       <Seo page="gallery" />
-      {/* Same masthead voice as /team, /press and /sponsors. */}
-      <header>
-        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
-          <Reveal>
-            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
-              Life as a Warhawk
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
-              Some of our favorite photos from the lab, competitions, and
-              everywhere in between.
-            </p>
-          </Reveal>
-        </div>
-      </header>
+      <PageHeader
+        title="Life as a Warhawk"
+        lead="Some of our favorite photos from the lab, competitions, and everywhere in between."
+      />
 
       <section className="border-b pb-16 sm:pb-20">
         <div className="mx-auto w-full max-w-6xl px-6 pt-8 sm:pt-10">
@@ -119,7 +109,8 @@ export function GalleryPage() {
             <div className="relative min-w-0 flex-1">
               <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                type="text"
+                type="search"
+                aria-label="Search photos"
                 placeholder="Search gallery..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

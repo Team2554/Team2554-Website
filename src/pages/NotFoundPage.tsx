@@ -20,7 +20,7 @@ export function NotFoundPage() {
     <section className="border-b">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24 lg:min-h-[60vh]">
         <Reveal>
-          <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+          <h1 className="cta-display text-display">
             This page does not exist.
             <span className="block text-muted-foreground">
               The link may be old or mistyped.
