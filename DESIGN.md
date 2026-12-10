@@ -39,7 +39,7 @@ type-led. The team accent carries meaning and nothing else.
 
 `:root` in `src/index.css` is the only place a colour value is written; `@theme`
 maps each token to a Tailwind class (`bg-card`, `text-team-text`, …). The green
-family is one oklch hue (~150), `--green-300` to `--green-800`; components use
+family is one oklch hue (~150), `--green-500` to `--green-800`; components use
 the role tokens, never a step:
 
 | Role | Token | Use |
@@ -138,8 +138,8 @@ ledgers (not badge tiles or image cards); the board is a bare portrait grid
 
 ## Radius
 
-One scale. Nothing else is allowed (no `rounded-md`, `rounded-2xl`, arbitrary
-`rounded-[…]`); `--radius-xl` is pinned to 16px and `2xl` is an alias of it.
+One scale, enforced by lint: `rounded-full`, `rounded-xl` (pinned to 16px) and
+`rounded-lg`.
 
 | Token | Value | Used for |
 |---|---|---|

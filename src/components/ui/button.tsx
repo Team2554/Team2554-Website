@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Light primary: the default action.
-        default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         // Team green: identity actions (Join). --team-foreground on --team is AA.
         team: "bg-team text-team-foreground hover:bg-team-hover",
         // Dark hairline: the secondary half of a matched pair.

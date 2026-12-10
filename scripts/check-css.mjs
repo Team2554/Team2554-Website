@@ -4,8 +4,10 @@
 //      only references var()
 //   3. no pure-black box-shadow, background or token
 //   4. the contrast pairs below clear their WCAG ratio
+//   5. every :root token is referenced, and every @theme colour is used by a class
 // Plain Node, no dependencies. Fails with `src/index.css:<line>: <problem> — <fix>`.
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
+import { join } from "node:path"
 
 const FILE = "src/index.css"
 const src = readFileSync(FILE, "utf8")
@@ -161,6 +163,33 @@ const LITERAL =
 const KEYWORD = /(^|[\s,(])(black|white)(?=$|[\s,)])/i
 const COLOUR_RE =
   /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|oklch)\([^)]*\)|(?<![\w-])(?:black|white)(?![\w-])/gi
+
+const sources = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? sources(join(dir, e.name))
+      : /\.tsx?$/.test(e.name)
+        ? [readFileSync(join(dir, e.name), "utf8")]
+        : []
+  )
+const code = sources("src").join("\n")
+for (const [name, { line }] of tokens)
+  if (!new RegExp(`var\\(\\s*${name}\\b`).test(text))
+    fail(line, `${name} is never referenced`, "delete the token")
+for (const d of decls) {
+  const m = d.prop.match(/^--color-([\w-]+)$/)
+  if (
+    m &&
+    !d.ctx.root &&
+    !new RegExp(`-${m[1]}(?![\\w-])`).test(code) &&
+    !text.includes(`var(${d.prop}`)
+  )
+    fail(
+      d.line,
+      `no class uses ${d.prop}`,
+      "delete the @theme entry (and its :root token if nothing else uses it)"
+    )
+}
 
 for (const d of decls) {
   const { prop, value, line: ln, ctx } = d

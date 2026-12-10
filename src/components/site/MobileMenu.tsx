@@ -36,7 +36,8 @@ export function MobileMenu({
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={cn(
                     "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                    isCurrent(item.href) && "text-foreground"
+                    isCurrent(item.href) &&
+                      "text-foreground underline decoration-team-text decoration-2 underline-offset-4"
                   )}
                 />
               }

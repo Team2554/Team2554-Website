@@ -8,7 +8,8 @@ import { nav } from "@/data/site"
 import warhawksLogo from "../../../images/Warhawks.png"
 import { AppLink } from "@/components/site/AppLink"
 
-// The dialog code loads on first use: most visits never open the menu.
+// The dialog code stays out of the main bundle; it loads after hydration
+// on screens that show the menu button.
 const loadMobileMenu = () =>
   import("./MobileMenu").then((m) => ({ default: m.MobileMenu }))
 const MobileMenu = React.lazy(loadMobileMenu)
@@ -24,6 +25,10 @@ export function Nav() {
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  React.useEffect(() => {
+    if (window.matchMedia("(width < 64rem)").matches) void loadMobileMenu()
   }, [])
 
   const current = pathname.replace(/\/+$/, "") || "/"
@@ -57,7 +62,8 @@ export function Nav() {
               aria-current={isCurrent(item.href) ? "page" : undefined}
               className={cn(
                 "eyebrow transition-colors hover:text-foreground",
-                isCurrent(item.href) && "text-foreground"
+                isCurrent(item.href) &&
+                  "text-foreground underline decoration-team-text decoration-2 underline-offset-8"
               )}
             >
               {item.label}
@@ -80,8 +86,6 @@ export function Nav() {
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            onPointerEnter={() => void loadMobileMenu()}
-            onFocus={() => void loadMobileMenu()}
             onClick={() => {
               setMenuLoaded(true)
               setMenuOpen(true)

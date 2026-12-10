@@ -36,7 +36,8 @@ const font = css.match(
 if (!font) throw new Error(`${cssHref}: no Inter latin font to preload`)
 const template = shell.replace(
   `<link rel="stylesheet" crossorigin href="${cssHref}">`,
-  `<link rel="preload" as="font" type="font/woff2" crossorigin href="${font}">\n    <style>${css}</style>`
+  () =>
+    `<link rel="preload" as="font" type="font/woff2" crossorigin href="${font}">\n    <style>${css}</style>`
 )
 const {
   render,
@@ -83,8 +84,8 @@ function lastmod(key) {
 for (const key of routeKeys) {
   const { html, head } = render(key)
   const page = template
-    .replace("<!--seo-head-->", head)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+    .replace("<!--seo-head-->", () => head)
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
 
   const route = routes[key].path
   const outDir = route === "/" ? dist : path.join(dist, route.slice(1))
@@ -104,8 +105,11 @@ for (const key of routeKeys) {
 // JSON-LD, so it can never be indexed or name another URL as its own.
 const notFound = renderNotFound()
 const notFoundPage = template
-  .replace("<!--seo-head-->", notFound.head)
-  .replace('<div id="root"></div>', `<div id="root">${notFound.html}</div>`)
+  .replace("<!--seo-head-->", () => notFound.head)
+  .replace(
+    '<div id="root"></div>',
+    () => `<div id="root">${notFound.html}</div>`
+  )
   .replace(
     /<meta name="robots" content="[^"]*" \/>/,
     '<meta name="robots" content="noindex, follow" />'

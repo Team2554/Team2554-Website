@@ -24,7 +24,10 @@ function parts(token) {
 
 function problem(token) {
   const variants = parts(token)
-  const utility = variants.pop().replace(/^!/, "").replace(/^-/, "")
+  const last = variants.pop()
+  const utility = last.replace(/^!|!$/g, "").replace(/^-/, "")
+  if (utility !== last.replace(/^-/, ""))
+    return `\`${token}\` is !important — fix the specificity (put the rule in the right @layer) instead`
   if (variants.includes("dark"))
     return `\`${token}\`: the site is dark-only — write the dark value as the base class and drop \`dark:\``
   if (scaled.test(utility))
@@ -52,9 +55,21 @@ function classStrings(node) {
   return []
 }
 
+function enclosingAttribute(node) {
+  for (let p = node.parent; p; p = p.parent)
+    if (p.type === "JSXAttribute") return p.name.name
+  return null
+}
+
 function isClassContext(node) {
   for (let p = node.parent; p; p = p.parent) {
     if (p.type === "JSXAttribute") return p.name.name === "className"
+    if (
+      p.type === "VariableDeclarator" &&
+      p.id.type === "Identifier" &&
+      /class(?:name)?$/i.test(p.id.name)
+    )
+      return true
     if (
       p.type === "CallExpression" &&
       p.callee.type === "Identifier" &&
@@ -92,6 +107,7 @@ const noRawColour = {
   },
   create(context) {
     const check = (node) => {
+      if (!isClassContext(node) && enclosingAttribute(node) !== "style") return
       for (const s of classStrings(node))
         if (rawColour.test(s))
           context.report({

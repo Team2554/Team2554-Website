@@ -74,6 +74,39 @@ for (const [file, src] of html) {
         "add intrinsic width and height attributes to the img"
       )
 
+  const assets = [
+    ...[...src.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]),
+    ...[...src.matchAll(/\s(?:srcset|imagesrcset)="([^"]*)"/gi)].flatMap((m) =>
+      m[1].split(",").map((c) => c.trim().split(/\s+/)[0])
+    ),
+  ].filter((u) => /^\/[^/]/.test(u) && /\.[a-z0-9]+$/i.test(u))
+  for (const u of new Set(assets))
+    if (!existsSync(join(dist, u)))
+      fail(
+        file,
+        `references ${u}, which is not in dist/`,
+        "add the file to public/ (scripts/images.sh writes the image variants) or fix the path"
+      )
+
+  if (/<link\b[^>]*rel="stylesheet"/.test(src))
+    fail(
+      file,
+      "render-blocking <link rel=stylesheet>",
+      "inline it: match its markup in the stylesheet pattern in scripts/prerender.mjs"
+    )
+  if (!src.includes("<style>"))
+    fail(
+      file,
+      "no inlined <style>",
+      "run the prerender, which inlines the built CSS"
+    )
+  if (!/<link rel="preload" as="font"[^>]*\.woff2"/.test(src))
+    fail(
+      file,
+      "no Inter font preload",
+      "keep the font preload the prerender adds; check its font pattern"
+    )
+
   for (const m of src.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
     const href = m[1]
     if (/^(mailto:|tel:|https?:|\/\/)/.test(href)) continue

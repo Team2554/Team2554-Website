@@ -30,7 +30,7 @@ const restrictedImports = (extra = []) => [
 ]
 
 const upward = (from, layers) => ({
-  regex: `^@/(${layers.join("|")})(/|$)`,
+  regex: `^(?:@/|(?:\\.\\./)+)(${layers.join("|")})(/|$)`,
   message: `${from} must not import ${layers.join(", ")}: dependencies point from pages → components → lib/data`,
 })
 
@@ -121,6 +121,11 @@ export default defineConfig([
       "no-restricted-syntax": "off",
       "no-restricted-imports": restrictedImports([
         upward("components/ui", ["components/site", "pages", "data"]),
+        {
+          regex: "^\\.\\./site(/|$)",
+          message:
+            "components/ui must not import components/site: dependencies point from pages → components → lib/data",
+        },
       ]),
     },
   },

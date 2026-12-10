@@ -4,6 +4,8 @@ import { createRoot, hydrateRoot } from "react-dom/client"
 import "./index.css"
 import { App } from "./App.tsx"
 
+window.addEventListener("vite:preloadError", () => window.location.reload())
+
 const root = document.getElementById("root")
 if (!root) throw new Error("index.html: no #root element to render into")
 const app = (
