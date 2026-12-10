@@ -26,13 +26,14 @@ Open the URL Vite prints (usually http://localhost:5173). Edits reload instantly
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the local dev server with hot reload |
-| `npm run build` | Typecheck, then build the client, the server-render bundle and the static HTML for every route, plus `sitemap.xml`. Output goes to `dist/` |
+| `npm run build` | Typecheck, then build the client, the server-render bundle and the static HTML for every route, plus `sitemap.xml`, then check the output (`scripts/check-dist.mjs`: one `h1` per page, links resolve, size budgets). Output goes to `dist/` |
 | `npm run preview` | Serve `dist/` locally to check the production build |
 | `npm run typecheck` | TypeScript only, no output |
-| `npm run lint` | ESLint. Must pass with zero errors |
-| `npm run format` | Prettier on all `.ts` / `.tsx` files |
+| `npm run lint` | ESLint (design-system and link rules), knip (dead code), the Firebase/Vercel header parity check and the CSS token and contrast check. Must pass with no errors or warnings |
+| `npm test` | Unit tests (`src/**/*.test.ts`, Node's test runner) |
+| `npm run format` | Prettier on all `.ts` / `.tsx` / `.js` / `.mjs` files (`format:check` only checks) |
 
-There are no automated tests. **Run `npm run build` and `npm run lint` before every push.** The build fails on type errors and on any page that crashes while rendering.
+**Run `npm run lint`, `npm test` and `npm run build` before every push.** CI runs the same checks on every pull request and before every deploy.
 
 ## Project layout
 
@@ -59,12 +60,12 @@ DESIGN.md             The design system. Read before changing any UI
 Almost all content lives in **`src/data/site.ts`**. Edit it there, not in the page components. Each section has a comment that explains its fields and where the facts come from.
 
 ### Update the executive board
-1. Add or replace the photo in `public/exec_images/` as a **JPEG about 480px wide** (`firstname.jpg`). Keep it under ~100 KB.
+1. Add or replace the photo in `public/exec_images/` as a **JPEG about 480px wide** (`firstname.jpg`). Keep it under ~100 KB, then run `scripts/images.sh` to make its AVIF.
 2. Edit the `board` array in `src/data/site.ts`. Set `image: portrait("firstname", <the file's pixel height>)`, or leave `image` out to show the person's initials.
 3. When a year ends, add the outgoing presidents to `legacyPresidents` in the same file.
 
 ### Add a gallery photo
-Put the image in `public/gallery/`, resized to about **960px wide**, then add an entry to `src/data/gallery.ts` with the file's own `width` and `height`. The year filter updates on its own.
+Put the image in `public/gallery/`, resized to about **960px wide**, run `scripts/images.sh` (it writes the 480px and AVIF variants), then add an entry to `src/data/gallery.ts` with `galleryPhoto("name", width, height)` using the file's own size. The year filter updates on its own.
 
 To resize on macOS:
 ```bash
@@ -72,9 +73,9 @@ sips --resampleWidth 960 -s format jpeg -s formatOptions 70 photo.jpg
 ```
 
 ### Add a new page
-1. Create `src/pages/MyPage.tsx` (the file name must be the route key capitalised plus `Page`, which the sitemap's `lastmod` relies on) and render `<Seo page="mypage" />` at the top. Give it exactly one `h1`.
+1. Create `src/pages/MyPage.tsx` (the file name must be the route key capitalised plus `Page`, which the sitemap's `lastmod` relies on) and render `<Seo page="mypage" />` at the top. Give it exactly one `h1`, normally through `<PageHeader>`.
 2. Add a `mypage` entry to `routes` in `src/lib/seo.ts` (path, title, description).
-3. Add a `<Route>` for it in `src/App.tsx`.
+3. Add it to the `pages` map in `src/App.tsx`. TypeScript fails the build if a route has no page or a page has no route.
 
 The page is then prerendered and added to the sitemap automatically. Don't commit a `sitemap.xml`; the build generates it. Unknown URLs render `src/pages/NotFoundPage.tsx`, which the build also writes to `dist/404.html`.
 

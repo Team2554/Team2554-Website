@@ -20,13 +20,14 @@ Website for FRC Team 2554, the JPS Warhawks: https://jpsrobotics2554.org
 ```bash
 npm install
 npm run dev         # local dev server
-npm run build       # typecheck + client build + SSR build + prerender (the real check)
+npm run build       # typecheck + client build + SSR build + prerender + dist checks and budgets
 npm run typecheck
-npm run lint        # must pass clean
+npm run lint        # eslint (design/link rules), knip, header parity, CSS tokens and contrast
+npm test
 npm run format
 ```
 
-There are no tests. Run `npm run build` before you commit. It fails on type errors and on routes that don't render.
+Run `npm run lint`, `npm test` and `npm run build` before you commit. CI runs the same on every PR and before every deploy. A failure message names the fix; change the code, not the rule. Rule exceptions live only in `eslint.config.js`.
 
 ## Layout
 
@@ -34,6 +35,7 @@ There are no tests. Run `npm run build` before you commit. It fails on type erro
 |---|---|
 | `src/data/site.ts` | Content: team info, exec board (`board`), legacy presidents, awards, sponsors, press, nav, social and off-site links. Change content here, not in the pages. |
 | `src/data/gallery.ts` | Gallery images |
+| `scripts/` | `images.sh` (image variants), `check-*.mjs` (the checks above), `prerender.mjs` |
 | `src/pages/` | One component per route |
 | `src/components/site/` | Site sections (Hero, Nav, Footer, Reveal, Seo, …) |
 | `src/components/ui/` | Generic UI primitives. Reuse these instead of writing new ones |
@@ -45,18 +47,17 @@ There are no tests. Run `npm run build` before you commit. It fails on type erro
 
 ## Conventions
 
-- Follow `DESIGN.md`: near-black background, 1px hairlines, the team green (`--team`) only for meaning, no gradients or shadows on cards.
-- Add a page by adding it to `routes` in `src/lib/seo.ts` and to the router in `src/App.tsx`; name the file `<Key>Page.tsx`. Prerendering and the sitemap pick it up automatically. Unknown URLs render `NotFoundPage`, which the prerender writes to `404.html`.
+- Follow `DESIGN.md`. Colours are tokens in `src/index.css` `:root`; use role classes (`text-team-text`, `bg-card`, …), never a palette step.
+- Add a page by adding it to `routes` in `src/lib/seo.ts` and to `pages` in `src/App.tsx`; name the file `<Key>Page.tsx` and give it a `<PageHeader>`. Prerendering and the sitemap pick it up automatically. Unknown URLs render `NotFoundPage`, which the prerender writes to `404.html`.
 - `sitemap.xml` is generated at build time. Don't commit one to `public/`.
-- The Awards list in `llms.txt` (and its mirror in `robots.txt`) is rewritten from `awards` at build time. Add awards in `src/data/site.ts`; the History bullets in both files are hand-written, so mention notable new awards there too.
-- Exec photos go in `public/exec_images/<firstname>.jpg` (480px wide), referenced from `board` in `src/data/site.ts` with `portrait("<firstname>", <height>)`. A member with no `image` shows their initials.
-- Every `<img>` carries its intrinsic `width` and `height`, and `loading="lazy"` unless it is above the fold. Each page has exactly one `h1`.
-- Link through `<AppLink>`; never point at a `/#id` that does not exist.
+- The Awards, Executive board, Sponsors and Press sections of `llms.txt` are rewritten from `src/data/site.ts` at build time. Its History bullets are hand-written, so mention notable new awards there too.
+- Exec photos go in `public/exec_images/<firstname>.jpg` (480px wide), then run `scripts/images.sh`; reference them from `board` in `src/data/site.ts` with `portrait("<firstname>", <height>)`. A member with no `image` shows their initials.
+- Images use `<Picture>` with `loading="lazy"` unless they are above the fold.
 - Wrap animated sections in `<Reveal>`.
 - Match the code around your change: 2-space indent, no semicolons, double quotes, and short comments that explain why.
 
 ## Deploy
 
 - Pushing to `main` deploys to Firebase Hosting through `.github/workflows/firebase-hosting-merge.yml`. PRs get a preview channel.
-- `vercel.json` is also kept up to date with matching headers and rewrites.
+- `vercel.json` carries the same headers as `firebase.json`; `npm run lint` fails if they drift.
 - `main` is production. Build locally before you push.
