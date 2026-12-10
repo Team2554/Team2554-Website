@@ -353,8 +353,8 @@ export const legacyPresidents: { season: string; names: string }[] = [
 export const firstLogo = {
   name: "FIRST Robotics Competition",
   src: "/sponsor-logos/first.png",
-  width: 1027,
-  height: 740,
+  width: 177,
+  height: 128,
 }
 
 /**
