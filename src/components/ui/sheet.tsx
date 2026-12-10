@@ -96,10 +96,4 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   )
 }
 
-export {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-}
+export { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle }

@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react"
-import { Link } from "react-router-dom"
 
 import { Picture } from "@/components/site/Picture"
 import { Button } from "@/components/ui/button"
 import { LOGO } from "@/lib/seo"
 import { team } from "@/data/site"
+import { AppLink } from "@/components/site/AppLink"
 
 /**
  * Hero — the Warhawks wordmark centred on the canvas with two actions
@@ -41,7 +41,7 @@ export function Hero() {
             size="lg"
             variant="team"
             nativeButton={false}
-            render={<Link to="/#about" />}
+            render={<AppLink href="/#about" />}
           >
             Learn More
             <ArrowRight data-icon="inline-end" />
@@ -50,7 +50,7 @@ export function Hero() {
             size="lg"
             variant="secondary"
             nativeButton={false}
-            render={<Link to="/about#operations" />}
+            render={<AppLink href="/about#operations" />}
           >
             Outreach
             <ArrowRight data-icon="inline-end" />

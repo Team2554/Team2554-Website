@@ -8,11 +8,11 @@ type PictureProps = PictureData &
   }
 
 /** AVIF where supported, the JPEG/PNG everywhere else. The one <picture> in the site. */
-export function Picture({ avif, sizes, ...img }: PictureProps) {
+export function Picture({ avif, sizes, width, height, ...img }: PictureProps) {
   return (
     <picture>
       <source type="image/avif" srcSet={avif} sizes={sizes} />
-      <img {...img} sizes={sizes} />
+      <img {...img} width={width} height={height} sizes={sizes} />
     </picture>
   )
 }

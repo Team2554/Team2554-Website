@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom"
-
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -10,6 +8,7 @@ import {
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 import { nav } from "@/data/site"
+import { AppLink } from "@/components/site/AppLink"
 
 export function MobileMenu({
   open,
@@ -32,8 +31,8 @@ export function MobileMenu({
             <SheetClose
               key={item.href}
               render={
-                <Link
-                  to={item.href}
+                <AppLink
+                  href={item.href}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={cn(
                     "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
@@ -52,7 +51,7 @@ export function MobileMenu({
                 size="lg"
                 className="mt-4"
                 nativeButton={false}
-                render={<Link to="/join" />}
+                render={<AppLink href="/join" />}
               />
             }
           >

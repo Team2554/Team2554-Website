@@ -1,11 +1,12 @@
 import * as React from "react"
 import { Menu } from "lucide-react"
-import { Link, useLocation } from "react-router-dom"
+import { useLocation } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { nav } from "@/data/site"
 import warhawksLogo from "../../../images/Warhawks.png"
+import { AppLink } from "@/components/site/AppLink"
 
 // The dialog code loads on first use: most visits never open the menu.
 const loadMobileMenu = () =>
@@ -38,7 +39,7 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-        <Link to="/" className="flex shrink-0 items-center">
+        <AppLink href="/" className="flex shrink-0 items-center">
           <img
             src={warhawksLogo}
             alt="The Warhawks — home"
@@ -46,13 +47,13 @@ export function Nav() {
             height={60}
             className="h-10 w-auto object-contain"
           />
-        </Link>
+        </AppLink>
 
         <nav className="ml-auto hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
-            <Link
+            <AppLink
               key={item.href}
-              to={item.href}
+              href={item.href}
               aria-current={isCurrent(item.href) ? "page" : undefined}
               className={cn(
                 "eyebrow transition-colors hover:text-foreground",
@@ -60,13 +61,13 @@ export function Nav() {
               )}
             >
               {item.label}
-            </Link>
+            </AppLink>
           ))}
           <Button
             size="sm"
             variant="team"
             nativeButton={false}
-            render={<Link to="/join" />}
+            render={<AppLink href="/join" />}
           >
             Join the team
           </Button>
@@ -79,8 +80,8 @@ export function Nav() {
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            onPointerEnter={loadMobileMenu}
-            onFocus={loadMobileMenu}
+            onPointerEnter={() => void loadMobileMenu()}
+            onFocus={() => void loadMobileMenu()}
             onClick={() => {
               setMenuLoaded(true)
               setMenuOpen(true)
