@@ -80,18 +80,6 @@ function TeamPhotos() {
 export function Hero() {
   return (
     <section id="top" className="jersey field">
-      <svg width="0" height="0" aria-hidden className="absolute">
-        <defs>
-          <filter id="newsprint" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-              <feFuncR type="table" tableValues=".025 .15 .46 .79 1" />
-              <feFuncG type="table" tableValues=".078 .23 .52 .83 1" />
-              <feFuncB type="table" tableValues=".056 .19 .485 .80 .98" />
-            </feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
       <div className="jersey-copy" id="about">
         <Jersey />
         <p>

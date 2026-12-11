@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
 
 import { Nav } from "@/components/site/Nav"
 import { Footer } from "@/components/site/Footer"
+import { PrintFilter } from "@/components/site/PrintFilter"
 import { routeKeys, routes, type RouteKey } from "@/lib/seo"
 import { AboutPage } from "@/pages/AboutPage"
 import { AwardsPage } from "@/pages/AwardsPage"
@@ -61,6 +62,7 @@ export function AppShell() {
   return (
     <>
       <ScrollBehaviour />
+      <PrintFilter />
       <div className="flex min-h-svh flex-col">
         <Nav />
         <main className="flex-1">
