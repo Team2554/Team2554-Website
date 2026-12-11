@@ -17,22 +17,24 @@ export function NotFoundPage() {
   }, [])
 
   return (
-    <section className="border-b">
-      <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24 lg:min-h-[60vh]">
-        <div>
+    <section className="program-pad">
+      <div className="results">
+        <div className="season">
+          <span className="font-display text-display">404</span>
+        </div>
+        <div className="program-width program-pad">
           <PageHeader
             compact
-            title="This page does not exist."
-            lead="The link may be old or mistyped."
+            title="Out of bounds"
+            lead="This page does not exist. The link may be old or mistyped."
           />
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="actions justify-start">
             <Button
               size="lg"
               nativeButton={false}
               render={<AppLink href="/" />}
             >
-              Back to home
-              <ArrowRight data-icon="inline-end" />
+              Back to home <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
               size="lg"
@@ -40,8 +42,7 @@ export function NotFoundPage() {
               nativeButton={false}
               render={<AppLink href="/about" />}
             >
-              About the team
-              <ArrowRight data-icon="inline-end" />
+              About the team <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
         </div>

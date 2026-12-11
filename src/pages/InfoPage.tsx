@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/site/PageHeader"
 
 type InfoLink = {
   title: string
-  description: string
+  description?: string
   href: Href
   linkLabel: string
 }
@@ -34,15 +34,14 @@ const groups: { title: string; links: InfoLink[] }[] = [
       },
       {
         title: "The Blue Alliance",
-        description:
-          "Our full competition record: every match, event, and award since 2008.",
+        description: `Our full competition record: every match, event, and award since ${team.rookieYear}.`,
         href: links.blueAlliance,
-        linkLabel: "Team 2554 on TBA",
+        linkLabel: `Team ${team.number} on TBA`,
       },
     ],
   },
   {
-    title: "Things we run",
+    title: "Team resources",
     links: [
       {
         title: "Hack JPS",
@@ -50,6 +49,11 @@ const groups: { title: string; links: InfoLink[] }[] = [
           "Our annual student hackathon: build and ship a project over one weekend.",
         href: links.hackJps,
         linkLabel: "hackjps.org",
+      },
+      {
+        title: "Documentation",
+        href: links.docs,
+        linkLabel: new URL(links.docs).hostname,
       },
       {
         title: "Sponsorship packet",
@@ -81,6 +85,8 @@ const groups: { title: string; links: InfoLink[] }[] = [
         href: social("Facebook"),
         linkLabel: "JPS Robotics",
       },
+      { title: "TikTok", href: social("TikTok"), linkLabel: "@warhawks2554" },
+      { title: "GitHub", href: social("GitHub"), linkLabel: "Team2554" },
     ],
   },
   {
@@ -92,55 +98,61 @@ const groups: { title: string; links: InfoLink[] }[] = [
         href: `mailto:${team.email}`,
         linkLabel: team.email,
       },
+      {
+        title: "Sponsorship questions",
+        href: `mailto:${sponsorship.contactEmail}`,
+        linkLabel: sponsorship.contactEmail,
+      },
     ],
   },
 ]
 
-function InfoCard({ link }: { link: InfoLink }) {
+function DirectoryRow({ link }: { link: InfoLink }) {
   return (
-    <AppLink
-      href={link.href}
-      className="row-hover group flex h-full flex-col border border-border/60 p-6 hover:border-border"
-    >
-      <h3 className="flex items-center gap-2 font-semibold tracking-tight">
-        {link.title}
-        <ArrowUpRight className="size-4 text-muted-foreground transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
-      </h3>
-      <p className="mt-2 text-sm text-pretty text-muted-foreground">
-        {link.description}
-      </p>
-      <p className="mt-auto pt-5 text-sm font-medium text-team-text">
-        {link.linkLabel}
-      </p>
-    </AppLink>
+    <li className="border-b">
+      <AppLink
+        href={link.href}
+        className="row-hover grid items-center gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-4"
+      >
+        <div>
+          <h3 className="text-xl leading-tight font-extrabold">{link.title}</h3>
+          {link.description && (
+            <p className="text-muted-foreground">{link.description}</p>
+          )}
+        </div>
+        <span className="flex items-center justify-between gap-2 font-bold text-team-text underline decoration-2 underline-offset-4">
+          {link.linkLabel}
+          <ArrowUpRight aria-hidden className="size-5 shrink-0" />
+        </span>
+      </AppLink>
+    </li>
   )
 }
 
 export function InfoPage() {
   return (
-    <div>
+    <div className="program-width program-pad">
       <Seo page="info" />
       <PageHeader
+        compact
         title="Info & links"
         lead="Everything worth bookmarking: the program, our events, and where to find us."
       />
-
-      <section className="border-b">
-        <div className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h2 className="eyebrow text-team-text">{group.title}</h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {group.links.map((link) => (
-                  <div key={link.title}>
-                    <InfoCard link={link} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {groups.map((group) => (
+        <section
+          key={group.title}
+          className="mt-9 grid items-start border-t-4 border-team lg:grid-cols-[1fr_3fr] lg:gap-8"
+        >
+          <h2 className="eyebrow border-b-4 border-gold bg-team px-4 py-3 text-team-foreground">
+            {group.title}
+          </h2>
+          <ul>
+            {group.links.map((link) => (
+              <DirectoryRow key={link.title} link={link} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }

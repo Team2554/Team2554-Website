@@ -1,67 +1,100 @@
+import { ArrowUpRight } from "lucide-react"
+import { AppLink } from "@/components/site/AppLink"
 import { PageHeader } from "@/components/site/PageHeader"
-import { ClosingCta } from "@/components/site/ClosingCta"
-import { SponsorStrip } from "@/components/site/SponsorStrip"
-import { sponsors, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
+import { sponsors, sponsorship, team } from "@/data/site"
+import type { Href } from "@/lib/seo"
 import { spellCount } from "@/lib/utils"
 
-/**
- * /sponsors - the sponsor logo strip, the sponsors without a mark,
- * and the closing ask. The
- * sponsorship tiers live in the packet PDF (`sponsorship` in
- * data/site.ts transcribes them for structured data).
- */
-export function SponsorsPage() {
-  // Sponsors without a usable mark fill a bare name/description
-  // table beneath the shared logo strip.
-  const withoutLogos = sponsors.filter((s) => !s.logo)
+const contact: Href = `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
+  `Sponsorship enquiry - FRC Team ${team.number}`
+)}`
 
+function Support() {
+  return (
+    <section
+      className="field tickets program-pad"
+      id="support"
+      aria-label="Support the team"
+    >
+      <div className="program-width">
+        <article>
+          <h2>Sponsor the Warhawks</h2>
+          <p>
+            Help build our next robot. See the sponsorship levels and benefits
+            in our {sponsorship.packetSeason} packet.
+          </p>
+          <AppLink
+            href={sponsorship.packetUrl}
+            className="inline-flex min-h-11 items-center gap-2"
+          >
+            Sponsorship packet (PDF){" "}
+            <ArrowUpRight aria-hidden className="size-5" />
+          </AppLink>
+        </article>
+        <article>
+          <h2>In-kind support</h2>
+          <p>
+            {sponsorship.inKindNote.replace(" \u2014 it", ". It")} Email our
+            marketing team:
+          </p>
+          <AppLink
+            href={contact}
+            className="inline-flex min-h-11 items-center gap-2 text-base"
+          >
+            {sponsorship.contactEmail}{" "}
+            <ArrowUpRight aria-hidden className="size-5" />
+          </AppLink>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+export function SponsorsPage() {
   return (
     <>
       <Seo page="sponsors" />
-      <section className="border-b">
-        <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
+      <section className="program-width program-pad">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <PageHeader
             compact
             title="Our sponsors"
             lead={`${spellCount(sponsors.length)} companies and neighbors support our team.`}
           />
-
-          <SponsorStrip eager className="mt-16 sm:mt-24" />
-
-          {/* Sponsors without a usable mark. No column headers - the
-              rows are self-explanatory: name left, description right. */}
-          <ul className="mt-16 border-t sm:mt-20">
-            {withoutLogos.map((s) => (
-              <li
-                key={s.name}
-                className="row-hover grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
-              >
-                <p className="text-sm font-semibold tracking-tight">{s.name}</p>
-                <p className="text-sm text-pretty text-muted-foreground sm:justify-self-end sm:text-right">
-                  {s.blurb}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          {/* The tier wall is gone: the packet PDF is the canonical tier
-              list, and the page ends on one clear ask. */}
-          <ClosingCta
-            lines={["Help build our next robot.", "Sponsor the Warhawks."]}
-            primary={{
-              label: "Contact Us",
-              href: `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
-                `Sponsorship enquiry - FRC Team ${team.number}`
-              )}`,
-            }}
-            secondary={{
-              label: "Sponsorship Packet",
-              href: sponsorship.packetUrl,
-            }}
-          />
+          <AppLink
+            href="/sponsors#support"
+            className="inline-flex min-h-11 items-center font-bold text-team-text underline decoration-2 underline-offset-4"
+          >
+            How to sponsor us
+          </AppLink>
         </div>
+        <ul className="mt-9 grid gap-x-10 border-t-4 border-team lg:grid-cols-2">
+          {sponsors.map(({ name, logo, blurb }, index) => (
+            <li
+              key={name}
+              className="grid items-center gap-3 border-b py-5 text-center sm:grid-cols-[10rem_1fr] sm:text-left"
+            >
+              {logo && (
+                <img
+                  src={logo.src}
+                  width={logo.width}
+                  height={logo.height}
+                  alt=""
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="mx-auto h-16 w-40 object-contain"
+                />
+              )}
+              <div className={logo ? undefined : "sm:col-span-2"}>
+                <h2 className="eyebrow text-team-text">{name}</h2>
+                <p className="mt-2 text-muted-foreground">{blurb}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
+      <Support />
     </>
   )
 }

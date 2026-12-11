@@ -4,48 +4,16 @@ import { cn } from "@/lib/utils"
 const HEAD =
   "M172 80 C166 66 148 58 126 60 C100 62 80 74 72 96 C66 112 68 126 72 140 C74 170 72 200 70 240 L178 240 C176 210 174 180 174 158 C174 142 176 130 174 120 C173 116 172 113 170 110 Z"
 
-/**
- * A red-tailed hawk's head in profile, drawn to the real anatomy: flat
- * crown, heavy brow ridge shading the eye, yellow cere, short hooked
- * beak, pale throat, and the dark malar stripe below the eye. Mirrored
- * to face left, toward the page copy; the neck fades into the
- * background. It blinks every few seconds (not under
- * prefers-reduced-motion). Decorative, so hidden from screen readers.
- */
+/** A left-facing mascot, cropped at the gold seam under the join notice. */
 export function Hawk({ className }: { className?: string }) {
   return (
-    <svg viewBox="60 50 150 190" aria-hidden className={cn(className)}>
+    <svg viewBox="60 50 150 145" aria-hidden className={cn(className)}>
       <style>{`
         .hawk-lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: hawk-blink 4.5s infinite; }
         @keyframes hawk-blink { 0%, 90%, 100% { transform: scaleY(0) } 93%, 95% { transform: scaleY(1) } }
         @media (prefers-reduced-motion: reduce) { .hawk-lid { animation: none } }
       `}</style>
       <defs>
-        <linearGradient id="hawk-head" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--walnut)" />
-          <stop offset=".5" stopColor="var(--tawny)" />
-          <stop offset="1" stopColor="var(--tawny)" />
-        </linearGradient>
-        <linearGradient id="hawk-beak" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--muted-foreground)" />
-          <stop offset=".55" stopColor="var(--graphite)" />
-          <stop offset="1" stopColor="var(--foreground)" />
-        </linearGradient>
-        <radialGradient id="hawk-iris" cx=".45" cy=".4" r=".6">
-          <stop offset="0" stopColor="var(--tawny)" />
-          <stop offset="1" stopColor="var(--walnut)" />
-        </radialGradient>
-        <linearGradient id="hawk-throat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--paper)" />
-          <stop offset="1" stopColor="var(--throat)" />
-        </linearGradient>
-        <linearGradient id="hawk-fade-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".72" stopColor="var(--background)" />
-          <stop offset="1" stopColor="var(--background)" stopOpacity="0" />
-        </linearGradient>
-        <mask id="hawk-fade">
-          <rect x="0" y="0" width="240" height="240" fill="url(#hawk-fade-g)" />
-        </mask>
         <clipPath id="hawk-clip">
           <path d={HEAD} />
         </clipPath>
@@ -53,11 +21,11 @@ export function Hawk({ className }: { className?: string }) {
 
       {/* Drawn facing right; mirrored about the viewBox centre. */}
       <g transform="translate(270 0) scale(-1 1)">
-        <g mask="url(#hawk-fade)">
-          <path fill="url(#hawk-head)" d={HEAD} />
+        <g>
+          <path fill="var(--tawny)" d={HEAD} />
           {/* Pale throat. */}
           <path
-            fill="url(#hawk-throat)"
+            fill="var(--throat)"
             d="M170 112 C175 118 176 128 174 140 C172 156 174 186 176 214 L178 240 L134 240 C136 210 138 182 144 158 C150 136 158 120 170 112 Z"
           />
           {/* Tawny cheek, then the dark malar stripe below the eye. */}
@@ -98,7 +66,7 @@ export function Hawk({ className }: { className?: string }) {
         />
         {/* Eye, with the brow's shadow over its top edge. */}
         <circle cx="155" cy="93" r="10" fill="var(--foreground)" />
-        <circle cx="155" cy="93" r="8.5" fill="url(#hawk-iris)" />
+        <circle cx="155" cy="93" r="8.5" fill="var(--gold)" />
         <circle cx="156" cy="93.5" r="4.2" fill="var(--foreground)" />
         <circle
           cx="152.5"
@@ -128,7 +96,7 @@ export function Hawk({ className }: { className?: string }) {
         <ellipse cx="179" cy="91" rx="2.3" ry="1.5" fill="var(--walnut)" />
         {/* Upper mandible: continues the forehead line, then hooks. */}
         <path
-          fill="url(#hawk-beak)"
+          fill="var(--foreground)"
           d="M184 81 C192 82 198 87 201 96 C204 106 202 118 195 128 C195 121 193 116 189 113 C186 111 183 110 179 110 L186 104 Z"
         />
         <path

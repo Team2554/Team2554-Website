@@ -1,22 +1,36 @@
-import { PageHeader } from "@/components/site/PageHeader"
+import { ArrowUpRight } from "lucide-react"
+import { AppLink } from "@/components/site/AppLink"
 import { Hawk } from "@/components/site/Hawk"
+import { PageHeader } from "@/components/site/PageHeader"
 import { Seo } from "@/components/site/Seo"
+import { Button } from "@/components/ui/button"
+import { team } from "@/data/site"
 
-/** /join - applications are closed for the season. Just the notice and the hawk. */
 export function JoinPage() {
   return (
     <>
       <Seo page="join" />
-      <section className="border-b">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 sm:py-24 lg:min-h-[70vh] lg:grid-cols-[minmax(0,1fr)_auto]">
-          <PageHeader
-            compact
-            title="Applications are closed."
-            lead="Thanks to everyone who applied. Check back next season."
-          />
-          <div className="justify-self-center">
-            <Hawk className="w-64 sm:w-80 lg:w-[22rem]" />
+      <section className="program-width program-pad">
+        <div className="grid items-end gap-4 border-b-4 border-gold sm:grid-cols-2">
+          <div className="self-center sm:py-8">
+            <PageHeader compact title="Join the Warhawks" />
+            <p className="mt-6 font-display text-section leading-tight">
+              Applications are closed.
+            </p>
+            <p className="mt-2 text-lg text-muted-foreground">
+              Thanks to everyone who applied. Check back next season.
+            </p>
+            <p className="mt-6 font-bold">Questions about joining?</p>
+            <Button
+              className="mt-2"
+              size="lg"
+              nativeButton={false}
+              render={<AppLink href={`mailto:${team.email}`} />}
+            >
+              {team.email} <ArrowUpRight data-icon="inline-end" />
+            </Button>
           </div>
+          <Hawk className="mx-auto w-64 sm:w-full sm:max-w-xs" />
         </div>
       </section>
     </>
