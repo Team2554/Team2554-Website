@@ -110,7 +110,7 @@ export function GalleryPage() {
         <PageHeader
           compact
           title="Life as a Warhawk"
-          lead="Some of our favorite photos from the lab, competitions, and everywhere in between."
+          lead="Browse build sessions, outreach events, and competitions by date or activity."
         />
       </div>
       <section className="results" aria-label="Filter photos">
@@ -125,7 +125,7 @@ export function GalleryPage() {
             <Input
               type="search"
               aria-label="Search photos"
-              placeholder="Search gallery..."
+              placeholder="Search photos, activities, or dates"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="bg-background md:text-base"
@@ -177,10 +177,7 @@ export function GalleryPage() {
         ))}
         {!photos.length && (
           <div className="mt-9 text-center">
-            <p className="text-lg">No images found matching your filters.</p>
-            <p className="mt-2 text-muted-foreground">
-              Try adjusting your search or filters.
-            </p>
+            <p className="text-lg">No photos match this search.</p>
             <Button
               className="mt-4"
               onClick={() => {
@@ -195,7 +192,16 @@ export function GalleryPage() {
         )}
       </div>
       {selection && (
-        <Suspense fallback={<span role="status">Loading photo...</span>}>
+        <Suspense
+          fallback={
+            <span
+              role="status"
+              className="fixed inset-x-0 bottom-0 bg-team p-4 text-center font-bold text-team-foreground"
+            >
+              Loading photo...
+            </span>
+          }
+        >
           <Lightbox {...selection} onClose={() => select(undefined)} />
         </Suspense>
       )}

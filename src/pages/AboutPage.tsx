@@ -10,29 +10,29 @@ const subteams = [
   {
     name: "Mechanical",
     image: galleryPhoto("mechanical-work", 960, 540),
-    lead: "The hands that build the robot.",
-    body: "The Mechanical Team is in charge of creating a prototype and the physical construction of the robot. They train new members to safely use power tools and handle build equipment to create a practice field to use before competition. They also design components such as drive chains, the chassis, and shooters.",
+    lead: "Build the robot and the field we practice on.",
+    body: "We start with prototypes, then design and build parts like the chassis and drive chains. New members learn to use power tools safely as we put the practice field together.",
     focus: ["Robot design", "Shop safety", "CAD", "Field building"],
   },
   {
     name: "Electrical",
     image: galleryPhoto("electrical-work", 960, 720),
-    lead: "The nervous system connecting power to motion.",
-    body: "The Electrical Team organizes and puts together the electrical board. The electrical board essentially connects the power and the programming to the motors and other parts of the robot so that it may perform all the desired functions!",
+    lead: "Wire the robot so it can move and sense the field.",
+    body: "We lay out the electrical board and wire it to the motors and sensors. When a driver moves the controls, those connections carry the signals and power that turn the wheels.",
     focus: ["Board design", "Power systems", "Sensors", "Motor integration"],
   },
   {
     name: "Programming",
     image: galleryPhoto("programming-work-3", 960, 720),
-    lead: "The code that makes it think.",
-    body: "The Programming Team creates and runs a program in Java that allows students to control the robot. Programming code directs the robot to carry out a specific job within the limits of its hardware but also has to take into account the limits of human ability in order to program AI for competitions.",
+    lead: "Write the Java code that drives the robot.",
+    body: "We decide how the robot responds to the driver’s controls. For the autonomous part of a match, we write routines the robot can run without a driver.",
     focus: ["Autonomous", "Vision systems", "Controls", "Data analysis"],
   },
   {
     name: "Operations",
     image: galleryPhoto("outreach", 960, 640),
-    lead: "Everything around the robot.",
-    body: "The Operations Team runs the rest: outreach events like Hack JPS and STEM Day, sponsorships and funding, social media, and the mentoring programs that bring new students into engineering.",
+    lead: "Run Hack JPS and STEM Day.",
+    body: "We organize events, work with sponsors to fund the team, and share what happens in the lab on social media. We also mentor students who are new to engineering.",
     focus: ["Outreach", "Funding", "PR & media", "Mentoring"],
   },
 ]
@@ -65,6 +65,12 @@ function Story() {
             learn from the students who did it last year, and before long you're
             the one teaching.
           </p>
+          <AppLink
+            href="/about#subteams"
+            className="inline-flex min-h-11 items-center font-bold underline decoration-gold decoration-2 underline-offset-4"
+          >
+            Explore the subteams
+          </AppLink>
         </div>
       </div>
     </section>
@@ -210,14 +216,14 @@ export function AboutPage() {
       </div>
       <Story />
       <History />
-      <div className="program-width">
+      <div id="subteams" className="program-width">
         {subteams.map((subteam) => (
           <Subteam key={subteam.name} {...subteam} />
         ))}
         <ClosingCta
           lines={["Want to work on the robot?", "Check back next season."]}
-          primary={{ label: "Join the Team", href: "/join" }}
-          secondary={{ label: "Meet the Team", href: "/team" }}
+          primary={{ label: "Joining next season", href: "/join" }}
+          secondary={{ label: "Meet the team", href: "/team" }}
         />
       </div>
     </>

@@ -22,7 +22,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     title: "Get involved",
     links: [
       { label: "Join the team", href: "/join" },
-      { label: "Become a sponsor", href: "/sponsors" },
+      { label: "Become a sponsor", href: "/sponsors#support" },
       { label: "Contact us", href: `mailto:${team.email}` },
     ],
   },
@@ -61,9 +61,13 @@ export function Footer() {
             Competing since {team.rookieYear}
           </span>
         </AppLink>
-        <div className="flex flex-wrap items-center gap-x-5">
+        <div className="grid grid-cols-3 items-center gap-x-5 sm:flex">
           {socials.map(({ label, href }) => (
-            <AppLink key={label} href={href} className="py-2 font-semibold">
+            <AppLink
+              key={label}
+              href={href}
+              className="inline-flex min-h-11 items-center font-semibold"
+            >
               {label}
             </AppLink>
           ))}
@@ -78,7 +82,7 @@ export function Footer() {
                 <AppLink
                   key={link.href}
                   href={link.href}
-                  className="py-3 text-sm font-semibold"
+                  className="min-w-11 py-3 text-sm font-semibold"
                 >
                   {link.label}
                 </AppLink>

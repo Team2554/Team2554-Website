@@ -65,7 +65,7 @@ export function PressPage() {
         <PageHeader
           compact
           title="Warhawks in the press"
-          lead="See what the media has to say about us."
+          lead="Coverage of Hack JPS and VisualEyes, our project for blind and low-vision users."
         />
       </div>
       <div className="program-width space-y-8 pb-16">

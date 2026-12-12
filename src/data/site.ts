@@ -54,9 +54,11 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
+  { label: "Awards", href: "/awards" },
   { label: "Press", href: "/press" },
   { label: "Sponsors", href: "/sponsors" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Info", href: "/info" },
 ] as const satisfies readonly { label: string; href: RoutePath }[]
 
 // ─────────────────────────────────────────────────────────────

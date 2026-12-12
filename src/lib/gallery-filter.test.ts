@@ -55,6 +55,18 @@ await test("query is case-insensitive over alt, caption and category", () => {
   assert.deepEqual(ids, [1, 2, 3])
 })
 
+await test("search matches displayed dates and ignores surrounding spaces", () => {
+  const march = photo({ date: "March 2024", year: 2024, month: 3 })
+  const images = [march, photo({ date: "February 2025" })]
+  assert.deepEqual(filterGallery(images, { ...all, query: " mArch 2024 " }), [
+    march,
+  ])
+  assert.deepEqual(
+    filterGallery(images, { ...all, query: "2024", year: 2025 }),
+    []
+  )
+})
+
 await test("no match returns an empty array", () => {
   assert.deepEqual(
     filterGallery(galleryImages, { ...all, query: "zzzz-nope" }),

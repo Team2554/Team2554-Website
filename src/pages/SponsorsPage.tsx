@@ -7,7 +7,7 @@ import type { Href } from "@/lib/seo"
 import { spellCount } from "@/lib/utils"
 
 const contact: Href = `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
-  `Sponsorship enquiry - FRC Team ${team.number}`
+  `Sponsorship inquiry - FRC Team ${team.number}`
 )}`
 
 function Support() {
@@ -21,8 +21,8 @@ function Support() {
         <article>
           <h2>Sponsor the Warhawks</h2>
           <p>
-            Help build our next robot. See the sponsorship levels and benefits
-            in our {sponsorship.packetSeason} packet.
+            Help build our next robot. Our {sponsorship.packetSeason} packet
+            lists sponsorship levels and benefits.
           </p>
           <AppLink
             href={sponsorship.packetUrl}
@@ -33,10 +33,10 @@ function Support() {
           </AppLink>
         </article>
         <article>
-          <h2>In-kind support</h2>
+          <h2>Contact our team</h2>
           <p>
-            {sponsorship.inKindNote.replace(" \u2014 it", ". It")} Email our
-            marketing team:
+            Email us about current sponsor options. In-kind gifts of materials,
+            machining, or expertise may qualify for a higher level.
           </p>
           <AppLink
             href={contact}

@@ -16,7 +16,7 @@ function Sponsors() {
         {sponsors.map((s) => !s.logo && <li key={s.name}>{s.name}</li>)}
       </ul>
       <AppLink
-        className="font-bold text-team-text underline decoration-2 underline-offset-4"
+        className="inline-flex min-h-11 items-center font-bold text-team-text underline decoration-2 underline-offset-4"
         href="/sponsors"
       >
         Meet our sponsors
@@ -32,10 +32,10 @@ function Tickets() {
         <article>
           <h2>Join the Warhawks</h2>
           <p>
-            <strong>Applications are closed.</strong> Check back next season to
-            join the team.
+            <strong>Applications are closed.</strong> See what each subteam does
+            and how to reach us.
           </p>
-          <AppLink href="/join">Joining the team</AppLink>
+          <AppLink href="/join">Joining next season</AppLink>
         </article>
         <article>
           <h2>Sponsor our team</h2>
@@ -43,7 +43,7 @@ function Tickets() {
             Help us build our next robot. We welcome funding, materials,
             machining and advice.
           </p>
-          <AppLink href="/sponsors">How to sponsor us</AppLink>
+          <AppLink href="/sponsors#support">How to sponsor us</AppLink>
         </article>
       </div>
     </section>

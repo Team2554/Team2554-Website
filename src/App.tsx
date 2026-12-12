@@ -35,20 +35,23 @@ const pages: Record<RouteKey, React.ComponentType> = {
  * halfway down.
  */
 function ScrollBehaviour() {
-  const { pathname, hash } = useLocation()
+  // A second tap on the same link changes the location key, not the URL.
+  const { hash, key } = useLocation()
 
   React.useEffect(() => {
     if (hash) {
-      // After a cross-page navigation the target may not be mounted
-      // yet, so try again once the paint lands.
-      const scroll = () =>
-        document.querySelector(hash)?.scrollIntoView({ block: "start" })
+      // Fragments are IDs, not CSS selectors. Retry after cross-page mounts.
+      const scroll = () => {
+        const target = document.getElementById(hash.slice(1))
+        if (target) target.scrollIntoView({ block: "start" })
+        else window.scrollTo(0, 0)
+      }
       scroll()
       const id = window.requestAnimationFrame(scroll)
       return () => window.cancelAnimationFrame(id)
     }
     window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [key, hash])
 
   return null
 }

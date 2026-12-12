@@ -57,8 +57,7 @@ const groups: { title: string; links: InfoLink[] }[] = [
       },
       {
         title: "Sponsorship packet",
-        description:
-          "The tiers, the benefits, and what sponsorship pays for, as a PDF.",
+        description: `Sponsorship levels and benefits for ${sponsorship.packetSeason}.`,
         href: sponsorship.packetUrl,
         linkLabel: "View the PDF",
       },
@@ -136,7 +135,7 @@ export function InfoPage() {
       <PageHeader
         compact
         title="Info & links"
-        lead="Everything worth bookmarking: the program, our events, and where to find us."
+        lead="Find match results, team documentation, and contacts for membership and sponsorship."
       />
       {groups.map((group) => (
         <section

@@ -18,12 +18,21 @@ export function JoinPage() {
               Applications are closed.
             </p>
             <p className="mt-2 text-lg text-muted-foreground">
-              Thanks to everyone who applied. Check back next season.
+              Check back next season to apply. You can learn to wire motors,
+              write code, or organize events like Hack JPS.
             </p>
+            <Button
+              className="mt-4"
+              size="lg"
+              nativeButton={false}
+              render={<AppLink href="/about#subteams" />}
+            >
+              Explore the subteams
+            </Button>
             <p className="mt-6 font-bold">Questions about joining?</p>
             <Button
               className="mt-2"
-              size="lg"
+              variant="secondary"
               nativeButton={false}
               render={<AppLink href={`mailto:${team.email}`} />}
             >

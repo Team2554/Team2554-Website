@@ -172,6 +172,12 @@
     outline-color: var(--team-foreground);
   }
   .lineup a,
+  .tickets a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lineup a,
   .tickets a,
   .title-block a {
     text-decoration: underline;
@@ -196,11 +202,14 @@
     padding-block: 14px;
   }
   .brand {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
     width: clamp(224px, 20.8vw, 312px);
     margin-right: auto;
   }
   .mast nav {
-    gap: clamp(24px, 2.5vw, 43px);
+    gap: clamp(18px, 2vw, 32px);
     font-size: 17px;
     font-weight: 700;
   }
@@ -703,6 +712,7 @@
       width: 100%;
     }
     .views [data-slot] {
+      min-width: 44px;
       font-size: 15px;
     }
     .plot {

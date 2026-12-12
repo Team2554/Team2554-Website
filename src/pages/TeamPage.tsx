@@ -57,9 +57,8 @@ function HonourRoll() {
     <section className="program-width program-pad grid gap-8 lg:grid-cols-3">
       <div>
         <h2 className="program-heading">Legacy</h2>
-        <p className="mt-4 text-xl font-bold">Presidents’ honour roll</p>
-        <p className="text-muted-foreground">
-          Every past president of Team {team.number}
+        <p className="mt-4 text-xl font-bold">
+          Past presidents of Team {team.number}
         </p>
       </div>
       <dl className="border-t-4 border-gold lg:col-span-2">
@@ -80,13 +79,13 @@ function HonourRoll() {
 }
 
 function RosterGroup({ group, members }: (typeof board)[number]) {
-  // Keep six-person groups in two even rows and smaller groups on one line.
+  // Keep three-column rows close to the four-column portrait size.
   const columns =
     members.length === 5
       ? "lg:grid-cols-5"
       : members.length === 4
         ? "lg:grid-cols-4"
-        : ""
+        : "lg:w-3/4"
   return (
     <section className="program-width border-b py-10">
       <h2 className="cta-display mb-4 text-section sm:text-section-lg">
@@ -111,7 +110,7 @@ export function TeamPage() {
         <PageHeader
           compact
           title="Meet the Warhawks"
-          lead="Meet the presidents and captains who lead our subteams."
+          lead="Student leaders by subteam and past presidents by season."
         />
       </div>
       <section className="field py-10">
@@ -124,7 +123,7 @@ export function TeamPage() {
               {currentSeason}–{currentSeason + 1} executive board
             </p>
             <AppLink className="inline-flex min-h-11 items-center" href="/join">
-              How to join
+              Joining next season
             </AppLink>
           </div>
           {leadership.members.map((member) => (
@@ -141,8 +140,8 @@ export function TeamPage() {
       <ClosingCta
         className="program-width border-t"
         lines={["Interested in robotics?", "Get involved next season."]}
-        primary={{ label: "Join the Team", href: "/join" }}
-        secondary={{ label: "Contact Us", href: `mailto:${team.email}` }}
+        primary={{ label: "Joining the team", href: "/join" }}
+        secondary={{ label: "Contact us", href: `mailto:${team.email}` }}
       />
     </>
   )
