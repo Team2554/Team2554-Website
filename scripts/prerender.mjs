@@ -1,7 +1,7 @@
 // Build-time prerender.
 //
 // Runs after `vite build` (client) and `vite build --ssr` (server):
-//   1. loads dist/index.html — the client template with hashed assets
+//   1. loads dist/index.html - the client template with hashed assets
 //   2. renders every route through src/entry-server.tsx
 //   3. writes dist/<route>/index.html with the markup in #root and the
 //      route's title/description/canonical/OG/JSON-LD in <head>
@@ -23,7 +23,7 @@ const dist = path.join(root, "dist")
 const serverDir = path.join(dist, "server")
 
 // The stylesheet is small enough to inline, which saves a render-blocking
-// round trip; the body font is preloaded so text paints in Inter at once.
+// round trip; the body font is preloaded so text paints in Barlow at once.
 const shell = await readFile(path.join(dist, "index.html"), "utf8")
 const cssHref = shell.match(
   /<link rel="stylesheet" crossorigin href="([^"]+)">/
@@ -31,14 +31,24 @@ const cssHref = shell.match(
 if (!cssHref) throw new Error("dist/index.html: no stylesheet link to inline")
 const css = await readFile(path.join(dist, cssHref), "utf8")
 const font = css.match(
-  /url\((\/assets\/inter-latin-wght-normal-[^)]+\.woff2)\)/
+  /url\((\/assets\/barlow-latin-400-normal-[^)]+\.woff2)\)/
 )?.[1]
-if (!font) throw new Error(`${cssHref}: no Inter latin font to preload`)
-const template = shell.replace(
-  `<link rel="stylesheet" crossorigin href="${cssHref}">`,
-  () =>
-    `<link rel="preload" as="font" type="font/woff2" crossorigin href="${font}">\n    <style>${css}</style>`
-)
+if (!font) throw new Error(`${cssHref}: no Barlow latin font to preload`)
+// The shell is shared with development. Derive browser chrome from the inlined team token.
+const teamColor = css.match(/--team:\s*(#[a-f\d]{6})/i)?.[1]
+if (!teamColor) throw new Error("Missing team surface colour")
+const template = shell
+  .replaceAll(" \u2014 ", " - ")
+  .replace(
+    'name="color-scheme" content="dark"',
+    'name="color-scheme" content="light"'
+  )
+  .replace(/(name="theme-color" content=")[^"]+/, `$1${teamColor}`)
+  .replace(
+    `<link rel="stylesheet" crossorigin href="${cssHref}">`,
+    () =>
+      `<link rel="preload" as="font" type="font/woff2" crossorigin href="${font}">\n    <style>${css}</style>`
+  )
 const {
   render,
   renderNotFound,
@@ -157,8 +167,8 @@ const sections = {
     ...awards.map(
       (a) =>
         // Some award names carry their own em dash; a comma keeps the
-        // "award — event" split unambiguous
-        `- ${a.year}: ${a.name.replaceAll(" — ", ", ")}${a.person ? ` (${a.person})` : ""} — ${a.event}`
+        // "award - event" split unambiguous
+        `- ${a.year}: ${a.name.replaceAll(" \u2014 ", ", ")}${a.person ? ` (${a.person})` : ""} - ${a.event}`
     ),
     "",
   ],
@@ -167,7 +177,7 @@ const sections = {
     "",
     ...board.flatMap((g) => [
       `${g.group}:`,
-      ...g.members.map((m) => `- ${m.name} — ${m.role}`),
+      ...g.members.map((m) => `- ${m.name} - ${m.role}`),
       "",
     ]),
   ],
@@ -176,7 +186,7 @@ const sections = {
     "",
     `${spellCount(sponsors.length)} companies and neighbors funding the engineers, the builders, and the marketers of the future:`,
     "",
-    ...sponsors.map((s) => `- ${s.name} — ${s.blurb}`),
+    ...sponsors.map((s) => `- ${s.name} - ${s.blurb}`),
     "",
   ],
   Press: [
@@ -184,7 +194,7 @@ const sections = {
     "",
     ...press.map(
       (p) =>
-        `- ${p.year ? `${p.year} — ` : ""}${p.outlet}, "${p.title.replaceAll('"', "'")}"${p.date ? ` (${p.date})` : ""}: ${p.summary}${p.href ? ` ${p.href}` : ""}`
+        `- ${p.year ? `${p.year} - ` : ""}${p.outlet}, "${p.title.replaceAll('"', "'")}"${p.date ? ` (${p.date})` : ""}: ${p.summary}${p.href ? ` ${p.href}` : ""}`
     ),
     "",
   ],

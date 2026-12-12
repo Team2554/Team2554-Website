@@ -1,7 +1,6 @@
 import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
-import { Reveal } from "@/components/site/Reveal"
 import { press } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import { AppLink } from "@/components/site/AppLink"
@@ -10,11 +9,11 @@ import { PageHeader } from "@/components/site/PageHeader"
 type PressItem = (typeof press)[number]
 
 /**
- * /press — every article, grouped by year, as a plain ledger.
+ * /press - every article, grouped by year, as a plain ledger.
  *
  * Same layout language as the award ledger on /awards: a year in the
  * left column, the entries for that year to its right, one hairline
- * between each. No imagery — the page is a list, not a gallery.
+ * between each. No imagery - the page is a list, not a gallery.
  *
  * An item without an `href` renders as plain text rather than a dead
  * link. An item without a `year` lands in the trailing "Undated"
@@ -38,25 +37,16 @@ export function PressPage() {
     <>
       <Seo page="press" />
       <PageHeader
-        title={
-          <>
-            Warhawks In the Press.
-            <span className="block text-muted-foreground">
-              See what the media has to say about us.
-            </span>
-          </>
-        }
+        title="Warhawks in the press"
+        lead="See what the media has to say about us."
       />
 
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 sm:pb-16">
-          {groups.map(([year, items], groupIndex) => (
-            <Reveal
-              key={year ?? "undated"}
-              delay={Math.min(groupIndex * 60, 240)}
-            >
+          {groups.map(([year, items]) => (
+            <div key={year ?? "undated"}>
               <div className="grid gap-x-10 gap-y-4 py-10 sm:grid-cols-[6rem_minmax(0,1fr)] sm:py-12">
-                <h2 className="mono text-sm font-semibold text-team-text tabular-nums sm:pt-1">
+                <h2 className="text-sm font-semibold text-team-text tabular-nums sm:pt-1">
                   {year ?? "Undated"}
                 </h2>
 
@@ -72,7 +62,7 @@ export function PressPage() {
                           {item.href ? (
                             <ArrowUpRight
                               strokeWidth={1.5}
-                              className="ml-1.5 inline size-4 align-[-2px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                              className="ml-1.5 inline size-4 align-[-2px] transition-transform group-hover:text-foreground motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                             />
                           ) : null}
                         </p>
@@ -84,7 +74,7 @@ export function PressPage() {
                         {item.href ? (
                           <AppLink
                             href={item.href}
-                            className="row-hover group -mx-4 block rounded-lg px-4 py-6"
+                            className="row-hover group -mx-4 block px-4 py-6"
                           >
                             {body}
                           </AppLink>
@@ -96,7 +86,7 @@ export function PressPage() {
                   })}
                 </ol>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>

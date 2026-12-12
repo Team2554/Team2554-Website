@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/site/PageHeader"
 import * as React from "react"
 import { ArrowRight } from "lucide-react"
 
 import { AppLink } from "@/components/site/AppLink"
-import { Reveal } from "@/components/site/Reveal"
 import { Button } from "@/components/ui/button"
 import { notFound } from "@/lib/seo"
 
@@ -19,13 +19,12 @@ export function NotFoundPage() {
   return (
     <section className="border-b">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24 lg:min-h-[60vh]">
-        <Reveal>
-          <h1 className="cta-display text-display">
-            This page does not exist.
-            <span className="block text-muted-foreground">
-              The link may be old or mistyped.
-            </span>
-          </h1>
+        <div>
+          <PageHeader
+            compact
+            title="This page does not exist."
+            lead="The link may be old or mistyped."
+          />
           <div className="mt-9 flex flex-wrap gap-3">
             <Button
               size="lg"
@@ -45,7 +44,7 @@ export function NotFoundPage() {
               <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

@@ -12,7 +12,7 @@ import { filterGallery } from "@/lib/gallery-filter"
 import { PageHeader } from "@/components/site/PageHeader"
 
 /**
- * /gallery — a masthead, a filter row (search, year, month) and a 4:3
+ * /gallery - a masthead, a filter row (search, year, month) and a 4:3
  * photo grid. Captions slide up over a scrim on hover; below md, where
  * there is no hover, they are always shown.
  */
@@ -41,12 +41,12 @@ const years = [
 
 // Matches the Input beside it.
 const selectClass =
-  "h-8 shrink-0 rounded-lg border border-input bg-card px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm"
+  "h-11 shrink-0 border border-input bg-card px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm"
 
 function GalleryImage({ image }: { image: GalleryImageData }) {
   const { alt, caption, date, src, srcSet, avif, width, height } = image
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-colors duration-150 ease-site hover:border-border">
+    <div className="group relative overflow-hidden border border-border/60 bg-card transition-colors duration-150 ease-site hover:border-border">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Picture
           src={src}
@@ -58,18 +58,18 @@ function GalleryImage({ image }: { image: GalleryImageData }) {
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
         />
         {/* Touch screens have no hover, so below md the caption is
             simply there; from md up it keeps the hover slide-up. */}
-        <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-scrim/90 via-scrim/50 to-transparent p-5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
-          <h3 className="mb-1 font-semibold tracking-tight text-foreground transition-transform duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+        <div className="absolute inset-x-0 bottom-0 bg-scrim p-4 text-team-foreground transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
+          <h3 className="mb-1 font-semibold tracking-tight transition-transform duration-300 md:group-hover:translate-y-0 motion-safe:md:translate-y-4">
             {alt}
           </h3>
-          <p className="mb-2 text-sm text-foreground transition-transform delay-75 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="mb-2 text-sm transition-transform delay-75 duration-300 md:group-hover:translate-y-0 motion-safe:md:translate-y-4">
             {caption}
           </p>
-          <p className="text-xs text-foreground transition-transform delay-100 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
+          <p className="text-xs transition-transform delay-100 duration-300 md:group-hover:translate-y-0 motion-safe:md:translate-y-4">
             {date}
           </p>
         </div>
@@ -102,7 +102,7 @@ export function GalleryPage() {
 
       <section className="border-b pb-16 sm:pb-20">
         <div className="mx-auto w-full max-w-6xl px-6 pt-8 sm:pt-10">
-          {/* Filters — one row at every width: the search field takes
+          {/* Filters - one row at every width: the search field takes
               the remaining space and the two selects stay compact
               beside it. */}
           <div className="mb-8 flex items-center gap-2 md:gap-4">

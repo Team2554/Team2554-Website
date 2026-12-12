@@ -5,16 +5,18 @@ import { gzipSync } from "node:zlib"
 
 const budgets = {
   initialJsGzipKB: 107,
-  totalJsGzipKB: 124,
-  cssGzipKB: 9,
-  htmlGzipKB: 16,
+  // Includes the robot viewer's three.js chunk,
+  // which is fetched near the drawing sheet and only on the home page.
+  totalJsGzipKB: 252,
+  cssGzipKB: 10,
+  htmlGzipKB: 17,
   imageRawKB: 270,
 }
 
 const dist = "dist"
 const failures = []
 const fail = (file, problem, fix) =>
-  failures.push(`${file}: ${problem} — ${fix}`)
+  failures.push(`${file}: ${problem} - ${fix}`)
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((n) => {
@@ -100,10 +102,14 @@ for (const [file, src] of html) {
       "no inlined <style>",
       "run the prerender, which inlines the built CSS"
     )
-  if (!/<link rel="preload" as="font"[^>]*\.woff2"/.test(src))
+  if (
+    !/<link rel="preload" as="font"[^>]*barlow-latin-400-normal-[^>]*\.woff2"/.test(
+      src
+    )
+  )
     fail(
       file,
-      "no Inter font preload",
+      "no Barlow font preload",
       "keep the font preload the prerender adds; check its font pattern"
     )
 

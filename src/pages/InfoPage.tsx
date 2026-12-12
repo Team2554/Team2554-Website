@@ -1,13 +1,12 @@
 import { ArrowUpRight } from "lucide-react"
 
 import { AppLink } from "@/components/site/AppLink"
-import { Reveal } from "@/components/site/Reveal"
 import { links, socials, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import type { Href } from "@/lib/seo"
 import { PageHeader } from "@/components/site/PageHeader"
 
-/** /info — every link and resource in one place, drawn from data/site.ts. */
+/** /info - every link and resource in one place, drawn from data/site.ts. */
 
 type InfoLink = {
   title: string
@@ -29,7 +28,7 @@ const groups: { title: string; links: InfoLink[] }[] = [
       {
         title: "FIRST Robotics Competition",
         description:
-          "The program we compete in — a new game every January, a robot six weeks later.",
+          "The program we compete in: a new game every January, a robot six weeks later.",
         href: links.frc,
         linkLabel: "firstinspires.org",
       },
@@ -48,14 +47,14 @@ const groups: { title: string; links: InfoLink[] }[] = [
       {
         title: "Hack JPS",
         description:
-          "Our annual student hackathon — build and ship a project over one weekend.",
+          "Our annual student hackathon: build and ship a project over one weekend.",
         href: links.hackJps,
         linkLabel: "hackjps.org",
       },
       {
         title: "Sponsorship packet",
         description:
-          "The tiers, the benefits, and what sponsorship pays for — as a PDF.",
+          "The tiers, the benefits, and what sponsorship pays for, as a PDF.",
         href: sponsorship.packetUrl,
         linkLabel: "View the PDF",
       },
@@ -101,11 +100,11 @@ function InfoCard({ link }: { link: InfoLink }) {
   return (
     <AppLink
       href={link.href}
-      className="row-hover group flex h-full flex-col rounded-xl border border-border/60 p-6 hover:border-border"
+      className="row-hover group flex h-full flex-col border border-border/60 p-6 hover:border-border"
     >
       <h3 className="flex items-center gap-2 font-semibold tracking-tight">
         {link.title}
-        <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="size-4 text-muted-foreground transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
       </h3>
       <p className="mt-2 text-sm text-pretty text-muted-foreground">
         {link.description}
@@ -123,21 +122,19 @@ export function InfoPage() {
       <Seo page="info" />
       <PageHeader
         title="Info & links"
-        lead="Everything worth bookmarking — the program, our events, and where to find us."
+        lead="Everything worth bookmarking: the program, our events, and where to find us."
       />
 
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
           {groups.map((group) => (
             <div key={group.title}>
-              <Reveal>
-                <h2 className="eyebrow text-team-text">{group.title}</h2>
-              </Reveal>
+              <h2 className="eyebrow text-team-text">{group.title}</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {group.links.map((link, i) => (
-                  <Reveal key={link.title} delay={Math.min(i * 60, 180)}>
+                {group.links.map((link) => (
+                  <div key={link.title}>
                     <InfoCard link={link} />
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             </div>

@@ -29,15 +29,16 @@ export function MobileMenu({
         <nav className="flex flex-col gap-1 px-4">
           {nav.map((item) => (
             <SheetClose
+              nativeButton={false}
               key={item.href}
               render={
                 <AppLink
                   href={item.href}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={cn(
-                    "border-b py-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                    "border-b py-3 font-bold text-team-text hover:text-foreground",
                     isCurrent(item.href) &&
-                      "text-foreground underline decoration-team-text decoration-2 underline-offset-4"
+                      "text-foreground underline decoration-gold decoration-2 underline-offset-4"
                   )}
                 />
               }
@@ -46,9 +47,9 @@ export function MobileMenu({
             </SheetClose>
           ))}
           <SheetClose
+            nativeButton={false}
             render={
               <Button
-                variant="team"
                 size="lg"
                 className="mt-4"
                 nativeButton={false}

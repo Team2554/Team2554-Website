@@ -12,7 +12,7 @@ type ImageSlotProps = PictureData & {
 }
 
 /**
- * A framed photo: hairline outline, no tint, no gradient. The aspect
+ * A framed photo: the crop and tint come from its context. The aspect
  * class sets the box; the image fills it and crops. Lazy by default:
  * every use sits below the fold.
  */
@@ -23,13 +23,7 @@ export function ImageSlot({
   ...picture
 }: ImageSlotProps) {
   return (
-    <div
-      className={cn(
-        "img-outline relative overflow-hidden rounded-xl bg-card",
-        aspect,
-        className
-      )}
-    >
+    <div className={cn("relative overflow-hidden bg-card", aspect, className)}>
       <Picture
         {...picture}
         alt={alt}

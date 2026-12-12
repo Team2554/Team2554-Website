@@ -22,26 +22,26 @@ export function Hawk({ className }: { className?: string }) {
       `}</style>
       <defs>
         <linearGradient id="hawk-head" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4a3221" />
-          <stop offset=".5" stopColor="#77522f" />
-          <stop offset="1" stopColor="#8a6440" />
+          <stop offset="0" stopColor="var(--walnut)" />
+          <stop offset=".5" stopColor="var(--tawny)" />
+          <stop offset="1" stopColor="var(--tawny)" />
         </linearGradient>
         <linearGradient id="hawk-beak" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5d6268" />
-          <stop offset=".55" stopColor="#2b2d31" />
-          <stop offset="1" stopColor="#0e0e10" />
+          <stop offset="0" stopColor="var(--muted-foreground)" />
+          <stop offset=".55" stopColor="var(--graphite)" />
+          <stop offset="1" stopColor="var(--foreground)" />
         </linearGradient>
         <radialGradient id="hawk-iris" cx=".45" cy=".4" r=".6">
-          <stop offset="0" stopColor="#8a531f" />
-          <stop offset="1" stopColor="#2a170a" />
+          <stop offset="0" stopColor="var(--tawny)" />
+          <stop offset="1" stopColor="var(--walnut)" />
         </radialGradient>
         <linearGradient id="hawk-throat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f1e6d2" />
-          <stop offset="1" stopColor="#d6c09c" />
+          <stop offset="0" stopColor="var(--paper)" />
+          <stop offset="1" stopColor="var(--throat)" />
         </linearGradient>
         <linearGradient id="hawk-fade-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".72" stopColor="#fff" />
-          <stop offset="1" stopColor="#000" />
+          <stop offset=".72" stopColor="var(--background)" />
+          <stop offset="1" stopColor="var(--background)" stopOpacity="0" />
         </linearGradient>
         <mask id="hawk-fade">
           <rect x="0" y="0" width="240" height="240" fill="url(#hawk-fade-g)" />
@@ -62,19 +62,19 @@ export function Hawk({ className }: { className?: string }) {
           />
           {/* Tawny cheek, then the dark malar stripe below the eye. */}
           <path
-            fill="#a87c4f"
+            fill="var(--feather)"
             opacity=".8"
             d="M126 100 C140 104 154 108 168 112 C162 122 152 128 142 130 C130 130 122 120 126 100 Z"
           />
           <path
-            fill="#3a2516"
+            fill="var(--walnut)"
             d="M160 111 C152 118 144 128 140 140 C138 148 137 156 137 164 C142 150 150 134 164 116 Z"
           />
           {/* Feather scallops on the crown and nape, and throat streaks. */}
           <g
             clipPath="url(#hawk-clip)"
             fill="none"
-            stroke="#2f1f13"
+            stroke="var(--walnut)"
             strokeWidth="1.5"
             strokeLinecap="round"
             opacity=".45"
@@ -83,7 +83,7 @@ export function Hawk({ className }: { className?: string }) {
           </g>
           <path
             fill="none"
-            stroke="#9a7a52"
+            stroke="var(--feather)"
             strokeWidth="1.3"
             strokeLinecap="round"
             opacity=".6"
@@ -91,49 +91,61 @@ export function Hawk({ className }: { className?: string }) {
           />
         </g>
 
-        {/* Brow ridge — the overhang that gives a hawk its glare. */}
+        {/* Brow ridge - the overhang that gives a hawk its glare. */}
         <path
-          fill="#3a2718"
+          fill="var(--walnut)"
           d="M128 82 C142 72 162 72 178 82 C170 85 162 88 156 89 C146 86 136 84 128 82 Z"
         />
         {/* Eye, with the brow's shadow over its top edge. */}
-        <circle cx="155" cy="93" r="10" fill="#1a1008" />
+        <circle cx="155" cy="93" r="10" fill="var(--foreground)" />
         <circle cx="155" cy="93" r="8.5" fill="url(#hawk-iris)" />
-        <circle cx="156" cy="93.5" r="4.2" fill="#050302" />
-        <circle cx="152.5" cy="90" r="1.7" fill="#fff" opacity=".85" />
+        <circle cx="156" cy="93.5" r="4.2" fill="var(--foreground)" />
+        <circle
+          cx="152.5"
+          cy="90"
+          r="1.7"
+          fill="var(--background)"
+          opacity=".85"
+        />
         {/* Eyelid: rests folded up under the brow, sweeps down to blink. */}
-        <circle cx="155" cy="93" r="10.5" fill="#5a3d26" className="hawk-lid" />
+        <circle
+          cx="155"
+          cy="93"
+          r="10.5"
+          fill="var(--walnut)"
+          className="hawk-lid"
+        />
         <path
-          fill="#2a1c10"
+          fill="var(--walnut)"
           opacity=".9"
           d="M143 86 C151 81 163 81 171 86 C165 89 159 90 155 90 C151 90 147 89 143 86 Z"
         />
         {/* Cere and nostril. */}
         <path
-          fill="#e3b22f"
+          fill="var(--gold)"
           d="M172 80 C176 78 181 79 185 82 L186 104 C180 106 175 108 170 110 C172 100 172 90 172 80 Z"
         />
-        <ellipse cx="179" cy="91" rx="2.3" ry="1.5" fill="#3a2a10" />
+        <ellipse cx="179" cy="91" rx="2.3" ry="1.5" fill="var(--walnut)" />
         {/* Upper mandible: continues the forehead line, then hooks. */}
         <path
           fill="url(#hawk-beak)"
           d="M184 81 C192 82 198 87 201 96 C204 106 202 118 195 128 C195 121 193 116 189 113 C186 111 183 110 179 110 L186 104 Z"
         />
         <path
-          fill="#3d4045"
+          fill="var(--graphite)"
           d="M170 110 C177 110 184 111 189 113 C186 117 180 119 175 118 C172 117 170 115 169 113 Z"
         />
         {/* Gape line and a highlight along the beak's ridge. */}
         <path
           fill="none"
-          stroke="#1a1209"
+          stroke="var(--walnut)"
           strokeWidth="1.5"
           strokeLinecap="round"
           d="M189 113 C180 111 171 110 162 109"
         />
         <path
           fill="none"
-          stroke="#8a8f96"
+          stroke="var(--input)"
           strokeWidth="1.4"
           strokeLinecap="round"
           opacity=".6"

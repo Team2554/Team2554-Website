@@ -1,14 +1,14 @@
+import { PageHeader } from "@/components/site/PageHeader"
 import * as React from "react"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Picture } from "@/components/site/Picture"
-import { Reveal } from "@/components/site/Reveal"
 import { seasonsCompeted, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import { galleryPhoto } from "@/lib/images"
 
 /**
- * /about — headline, a full-width team photo, then split sections
+ * /about - headline, a full-width team photo, then split sections
  * (heading left, bold lead and small copy right): Our story, Our
  * history, one per subteam, and the closing CTA.
  *
@@ -35,7 +35,7 @@ function Split({
   children?: React.ReactNode
 }) {
   return (
-    <Reveal
+    <div
       id={id}
       className="grid scroll-mt-16 gap-8 border-t py-16 sm:py-20 lg:grid-cols-2 lg:gap-16"
     >
@@ -59,7 +59,7 @@ function Split({
         ))}
         {children}
       </div>
-    </Reveal>
+    </div>
   )
 }
 
@@ -100,14 +100,10 @@ export function AboutPage() {
       <Seo page="about" />
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
-          <Reveal>
-            <h1 className="cta-display max-w-2xl text-display">
-              Building tomorrow's engineers today
-            </h1>
-          </Reveal>
+          <PageHeader compact title="About the Warhawks" />
 
           {/* Team photo. */}
-          <Reveal delay={80} className="mt-12 sm:mt-16">
+          <div className="mt-12 sm:mt-16">
             {/* Cropped a touch shorter than 16:9; the crop is anchored
                 low (65%) so it eats the wall above the group and keeps
                 the 2554 sign at their feet. */}
@@ -116,16 +112,16 @@ export function AboutPage() {
               sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
               fetchPriority="high"
               alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
-              className="img-outline aspect-[4/3] w-full rounded-xl object-cover object-[center_65%] sm:aspect-[1.9/1]"
+              className="img-outline aspect-[4/3] w-full object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
-          </Reveal>
+          </div>
 
           <div className="mt-16 sm:mt-24">
             <Split
               heading="Our story"
               lead={
                 <>
-                  We're the Warhawks — Team {team.number}, the robotics team at{" "}
+                  We're the Warhawks, Team {team.number}, the robotics team at{" "}
                   {team.school} in {team.location}.
                 </>
               }
@@ -148,7 +144,7 @@ export function AboutPage() {
               heading="Our history"
               lead={
                 <>
-                  We've been at this since {team.rookieYear} — {seasonsCompeted}{" "}
+                  We've been at this since {team.rookieYear}, {seasonsCompeted}{" "}
                   straight seasons in the {team.district} district.
                 </>
               }
@@ -192,7 +188,7 @@ export function AboutPage() {
                     alt={`The ${s.name} subteam at work`}
                     loading="lazy"
                     decoding="async"
-                    className="img-outline aspect-[3/2] w-full max-w-md rounded-xl object-cover"
+                    className="img-outline aspect-[3/2] w-full max-w-md object-cover"
                   />
                 }
                 lead={s.lead}
@@ -214,7 +210,7 @@ export function AboutPage() {
 
           <ClosingCta
             className="border-t"
-            lines={["Sound like your kind of thing?", "Come build with us."]}
+            lines={["Want to work on the robot?", "Check back next season."]}
             primary={{ label: "Join the Team", href: "/join" }}
             secondary={{ label: "Meet the Team", href: "/team" }}
           />

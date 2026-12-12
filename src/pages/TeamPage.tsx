@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/site/PageHeader"
 import { ArrowUpRight } from "lucide-react"
 
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Picture } from "@/components/site/Picture"
-import { Reveal } from "@/components/site/Reveal"
 import { board, legacyPresidents, team, type Member } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 import { AppLink } from "@/components/site/AppLink"
@@ -24,7 +24,7 @@ function initials(name: string) {
 function MemberTile({ member }: { member: Member }) {
   return (
     <figure>
-      <div className="img-outline relative aspect-[4/5] overflow-hidden rounded-lg bg-card">
+      <div className="img-outline relative aspect-[4/5] overflow-hidden bg-card">
         {member.image ? (
           /* 4:5 matches the 480x600 portraits, so the whole photo shows
              down to the waist. object-top keeps the face whole on the
@@ -43,7 +43,7 @@ function MemberTile({ member }: { member: Member }) {
         )}
       </div>
       <figcaption className="mt-3.5">
-        <p className="text-sm font-semibold tracking-tight">{member.name}</p>
+        <p className="font-display">{member.name}</p>
         <p className="mt-0.5 text-caption text-muted-foreground">
           {member.role}
         </p>
@@ -52,7 +52,7 @@ function MemberTile({ member }: { member: Member }) {
   )
 }
 
-/** /team — the executive board: a split masthead (claim left, voice
+/** /team - the executive board: a split masthead (claim left, voice
  *  right), then a bare portrait grid per group. No cards, no borders;
  *  the faces are the page. */
 export function TeamPage() {
@@ -62,56 +62,47 @@ export function TeamPage() {
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
           {/* Split masthead: headline left, statement + recruiting
-              link right — the reference's exact arrangement. */}
-          <Reveal className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <h1 className="cta-display max-w-md text-display">
-              Meet the team behind the Warhawks
-            </h1>
-            {/* The voice statement is desktop furniture — on a phone it
+              link right - the reference's exact arrangement. */}
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <PageHeader compact title="Meet the Warhawks" />
+            {/* The voice statement is desktop furniture - on a phone it
                 pushes the faces (the point of the page) below the fold,
                 so it only appears from sm up. */}
             <div className="hidden max-w-lg sm:block">
               <p className="text-lg leading-relaxed text-foreground sm:text-xl">
-                We are builders and programmers. Problem solvers and
-                storytellers. We are a diverse team of students, all makers at
-                heart.
+                Meet the presidents and captains who lead our subteams.
               </p>
               <AppLink
                 href="/join"
                 className="group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
-                Learn more
+                How to join
                 <ArrowUpRight
                   strokeWidth={1.5}
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-3.5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                 />
               </AppLink>
             </div>
-          </Reveal>
+          </div>
 
           <div className="mt-20 space-y-20 sm:mt-24">
             {board.map((group) => (
               <div key={group.group}>
-                <Reveal>
-                  <h2 className="eyebrow text-team-text">{group.group}</h2>
-                </Reveal>
+                <h2 className="eyebrow text-team-text">{group.group}</h2>
                 <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
-                  {group.members.map((m, i) => (
-                    <Reveal
-                      key={`${m.name}-${m.role}`}
-                      delay={Math.min(i * 50, 200)}
-                    >
+                  {group.members.map((m) => (
+                    <div key={`${m.name}-${m.role}`}>
                       <MemberTile member={m} />
-                    </Reveal>
+                    </div>
                   ))}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Legacy — every past president, names only, in columns
+          {/* Legacy - every past president, names only, in columns
               ruled like the rest of the page. */}
-          <Reveal className="mt-28 sm:mt-32">
+          <div className="mt-28 sm:mt-32">
             <h2 className="cta-display text-section sm:text-section-lg">
               Legacy
             </h2>
@@ -128,10 +119,10 @@ export function TeamPage() {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
 
           <ClosingCta
-            lines={["Be part of what we build.", "Join the Warhawks today."]}
+            lines={["Interested in robotics?", "Get involved next season."]}
             primary={{ label: "Join the Team", href: "/join" }}
             secondary={{ label: "Contact Us", href: `mailto:${team.email}` }}
           />

@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { AppLink } from "@/components/site/AppLink"
-import { Reveal } from "@/components/site/Reveal"
+
 import { Button } from "@/components/ui/button"
 import type { Href } from "@/lib/seo"
 import { cn, isRoute } from "@/lib/utils"
@@ -31,11 +31,6 @@ function CtaButton({
   )
 }
 
-/**
- * The closing ask every page ends on: a two-line .cta-display over the
- * team-green backglow and a matched pair of pills. Sits inside the
- * caller's container.
- */
 export function ClosingCta({
   lines,
   primary,
@@ -48,11 +43,7 @@ export function ClosingCta({
   className?: string
 }) {
   return (
-    <Reveal className={cn("relative py-24 text-center sm:py-40", className)}>
-      <div
-        aria-hidden
-        className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
-      />
+    <div className={cn("py-16 text-center", className)}>
       <h2 className="cta-display relative mx-auto text-display">
         {lines[0]}
         <br />
@@ -62,6 +53,6 @@ export function ClosingCta({
         <CtaButton action={primary} />
         <CtaButton action={secondary} variant="secondary" />
       </div>
-    </Reveal>
+    </div>
   )
 }

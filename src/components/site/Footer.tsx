@@ -1,82 +1,11 @@
-import * as React from "react"
 import { AppLink } from "@/components/site/AppLink"
-import { links, socials, team } from "@/data/site"
+import { firstLogo, links, socials, team } from "@/data/site"
 import type { Href } from "@/lib/seo"
-
-/* Brand icons, inlined: lucide-react no longer ships brand marks.
-   Paths are the classic lucide outlines, stroked in currentColor. */
-function IconBase(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-[18px]"
-      aria-hidden
-      {...props}
-    />
-  )
-}
-
-function InstagramIcon() {
-  return (
-    <IconBase>
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </IconBase>
-  )
-}
-
-function YoutubeIcon() {
-  return (
-    <IconBase>
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <path d="m10 15 5-3-5-3z" />
-    </IconBase>
-  )
-}
-
-function FacebookIcon() {
-  return (
-    <IconBase>
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </IconBase>
-  )
-}
-
-function TiktokIcon() {
-  return (
-    <IconBase>
-      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-    </IconBase>
-  )
-}
-
-function GithubIcon() {
-  return (
-    <IconBase>
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </IconBase>
-  )
-}
 
 type FooterLink = { label: string; href: Href }
 
-const iconFor: Record<string, () => React.JSX.Element> = {
-  Instagram: InstagramIcon,
-  YouTube: YoutubeIcon,
-  Facebook: FacebookIcon,
-  TikTok: TiktokIcon,
-  GitHub: GithubIcon,
-}
-
 // Grouped by intent: what you can read, what you can do, where else
-// the team lives. Home lives on the logo and socials on the icon row,
+// the team lives. Home lives on the logo and socials beside it,
 // so neither repeats here. There is deliberately no link to
 // jpsrobotics2554.org: this site is it.
 const groups: { title: string; links: FooterLink[] }[] = [
@@ -111,90 +40,52 @@ const groups: { title: string; links: FooterLink[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t">
-      <div className="mx-auto w-full max-w-6xl px-6 py-16">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div>
-            <img
-              src="/logo-icon.png"
-              alt={`${team.name} — Team ${team.number}`}
-              width={65}
-              height={38}
-              loading="lazy"
-              decoding="async"
-              className="h-7 w-auto object-contain"
-            />
-            <p className="mt-5 max-w-xs text-sm text-pretty text-muted-foreground">
-              Empowering students to innovate and make impact through FIRST
-              Robotics competition.
-            </p>
-            <div className="mt-5 flex items-center gap-5">
-              {socials.map(({ label, href }) => {
-                const Icon = iconFor[label]
-                return (
-                  <AppLink
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    className="-m-3 p-3 text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <Icon />
-                  </AppLink>
-                )
-              })}
-            </div>
-          </div>
-
-          {groups.map((group) => (
-            <div key={group.title}>
-              <p className="eyebrow">{group.title}</p>
-              <nav className="mt-4 flex flex-col items-start gap-0.5 sm:gap-2.5">
-                {group.links.map((link) => (
-                  <AppLink
-                    key={link.href}
-                    href={link.href}
-                    // py-2 below sm lifts each row to a ~36px touch target;
-                    // sm+ keeps the tighter desktop rhythm.
-                    className="py-2 text-sm text-muted-foreground hover:text-foreground sm:py-0"
-                  >
-                    {link.label}
-                  </AppLink>
-                ))}
-              </nav>
-            </div>
+    <footer className="field bg-team-hover">
+      <div className="program-width flex flex-wrap items-center justify-between gap-5 py-8">
+        <AppLink
+          className="flex items-center gap-4 font-semibold"
+          href={links.frc}
+        >
+          <img
+            src={firstLogo.src}
+            alt={firstLogo.name}
+            width={firstLogo.width}
+            height={firstLogo.height}
+            loading="lazy"
+            decoding="async"
+            className="w-20"
+          />
+          <span>
+            Team {team.number}, {team.district}
+            <br />
+            Competing since {team.rookieYear}
+          </span>
+        </AppLink>
+        <div className="flex flex-wrap items-center gap-x-5">
+          {socials.map(({ label, href }) => (
+            <AppLink key={label} href={href} className="py-2 font-semibold">
+              {label}
+            </AppLink>
           ))}
         </div>
-
-        {/* The whole bottom edge belongs to the numeral. Rendered as
-            SVG text: vector-crisp at any size, and textLength pins the
-            digits to the container's exact width, so it always runs
-            edge-to-edge no matter the screen. */}
-        <div aria-hidden className="mt-20 sm:mt-36">
-          {/* The viewBox carries ~8 units of bleed on every side —
-              digit overshoot and half the stroke land outside the
-              glyph box and were getting clipped without it. */}
-          <svg
-            viewBox="0 0 776 212"
-            preserveAspectRatio="xMidYMax meet"
-            className="block w-full"
-          >
-            <text
-              x="8"
-              y="202"
-              textLength="760"
-              lengthAdjust="spacingAndGlyphs"
-              fontFamily="'Inter Variable', sans-serif"
-              fontWeight="800"
-              fontSize="270"
-              letterSpacing="-0.04em"
-              fill="none"
-              stroke="color-mix(in oklch, var(--team-text) 60%, transparent)"
-              strokeWidth="2.5"
-            >
-              {team.number}
-            </text>
-          </svg>
-        </div>
+        <nav
+          aria-label="Site index"
+          className="flex w-full flex-wrap justify-between gap-x-6 border-t border-border/40 pt-4"
+        >
+          {groups.map((group) => (
+            <div className="flex flex-wrap gap-x-5" key={group.title}>
+              {group.links.map((link) => (
+                <AppLink
+                  key={link.href}
+                  href={link.href}
+                  className="py-3 text-sm font-semibold"
+                >
+                  {link.label}
+                </AppLink>
+              ))}
+            </div>
+          ))}
+        </nav>
       </div>
     </footer>
   )
