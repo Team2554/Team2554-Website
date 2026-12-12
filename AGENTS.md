@@ -55,7 +55,7 @@ Run `npm run lint`, `npm test`, `npm run format:check` and `npm run build` befor
 - Images use `<Picture>` with `loading="lazy"` unless they are above the fold.
 - Use square edges, green fields and gold trim. Keep normal labels in sentence case. Render links with `<AppLink>` and buttons with `<Button>` (link buttons use `nativeButton={false}` and `render={<AppLink href=… />}`).
 - No section reveals or automatic gallery motion. Limit home movement to results, portraits and explicit camera input. Respect reduced motion.
-- Keep `stage/scene.ts` behind the intersection-triggered `import()` in `RobotViewer`. The initial HTML must include the isometric capture and all five view buttons. Verify both WebGL and static views. Presentation colours, including SVG and canvas paint, come from `:root`.
+- Keep `stage/scene.ts` behind the intersection-triggered `import()` in `RobotViewer`. The initial HTML must include `/robot/view-iso.jpg` and all five view buttons. Render `public/robot/view-*.jpg` from the live presets with overlays hidden. Verify both WebGL and static views. Presentation colours, including SVG and canvas paint, come from `:root`.
 - Match the code around your change: 2-space indent, no semicolons, double quotes, and short comments that explain why.
 
 ## Deploy

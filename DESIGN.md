@@ -35,7 +35,7 @@ Measured WCAG ratios from `scripts/check-css.mjs`. Body text needs 4.5:1, large 
 
 Only three home moments: a 280ms results flip on selection, 200ms portrait zoom on hover and 450ms camera changes. The gallery steps manually. Reduced motion disables CSS movement and jumps to each camera. No page-scroll animation or automatic orbit.
 
-Keep the graphite double frame, registration marks, segmented controls, projection symbol and assembly title block. `RobotViewer` starts with `public/robot/cad-iso.jpg`. The five controls switch captures without WebGL. Only import `stage/scene` once the viewport intersects. Keep three.js out of the entry chunk and server rendering. Drag or use focused arrows; preserve vertical touch scrolling. Project named model points during camera changes and resize. Labels sit beside a wide drawing and above/below a narrow one. Resetting a preset after a custom view must work.
+Keep the graphite double frame, registration marks, segmented controls, projection symbol and assembly title block. `RobotViewer` starts with `public/robot/view-iso.jpg`. Without WebGL the five controls switch between 1620 × 796 JPEGs rendered from the live model on the charcoal viewport, without overlays. Show drag instructions only when the viewer is live. Only import `stage/scene` once the viewport intersects. Keep three.js out of the entry chunk and server rendering. Drag or use focused arrows; preserve vertical touch scrolling. Project named model points during camera changes and resize. Labels sit beside a wide drawing and above/below a narrow one. Resetting a preset after a custom view must work.
 
 ## Pages
 

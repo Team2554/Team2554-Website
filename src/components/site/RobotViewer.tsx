@@ -65,6 +65,7 @@ function useStage() {
     setView("Custom")
     stage.current.turn(dx, dy)
   }
+  const preset = view === "Custom" ? "iso" : view.toLowerCase()
   return {
     mount,
     notes,
@@ -72,12 +73,13 @@ function useStage() {
     view,
     turn,
     select,
-    capture: view === "Custom" ? "Iso" : view,
+    imageSrc: `/robot/view-${preset}.jpg` as const,
+    imageAlt: `Our ${currentSeason} robot, ${preset === "iso" ? "isometric" : preset} view`,
   }
 }
 
 function Plot({ viewer }: { viewer: ReturnType<typeof useStage> }) {
-  const { mount, notes, ready, capture, turn } = viewer
+  const { mount, notes, ready, imageSrc, imageAlt, turn } = viewer
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   function move(e: PointerEvent<HTMLDivElement>) {
     const last = drag.current
@@ -94,10 +96,10 @@ function Plot({ viewer }: { viewer: ReturnType<typeof useStage> }) {
     <div className="plot">
       {!ready && (
         <img
-          src={`/robot/cad-${capture.toLowerCase()}.jpg`}
-          alt={`${capture} view of our ${currentSeason} robot: ${parts.join(", ")}`}
-          width={1100}
-          height={capture === "Iso" ? 541 : 540}
+          src={imageSrc}
+          alt={imageAlt}
+          width={1620}
+          height={796}
           loading="lazy"
           decoding="async"
         />
@@ -152,7 +154,7 @@ function Plot({ viewer }: { viewer: ReturnType<typeof useStage> }) {
 
 export function RobotViewer() {
   const viewer = useStage()
-  const { view, select, capture } = viewer
+  const { view, select, imageSrc, ready } = viewer
   return (
     <section
       id="robot"
@@ -207,13 +209,13 @@ export function RobotViewer() {
           <div>
             Scale:<b>Not to scale</b>
           </div>
-          <AppLink href={`/robot/cad-${capture.toLowerCase()}.jpg`}>
-            {view === "Custom" ? "Open ISO capture" : "Open capture"}
+          <AppLink href={imageSrc}>
+            {view === "Custom" ? "Open isometric image" : "Open image"}
           </AppLink>
         </div>
       </div>
       <p className="mt-3 text-center text-muted-foreground">
-        Modelled from our CAD. Drag to turn it.
+        Modelled from our CAD.{ready && " Drag to turn it."}
       </p>
     </section>
   )
