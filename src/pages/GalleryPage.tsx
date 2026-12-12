@@ -1,24 +1,20 @@
-import * as React from "react"
-import { Search } from "lucide-react"
-
+import { lazy, Suspense, useState } from "react"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Picture } from "@/components/site/Picture"
-import {
-  galleryImages,
-  type GalleryImage as GalleryImageData,
-} from "@/data/gallery"
-import { Seo } from "@/components/site/Seo"
-import { filterGallery } from "@/lib/gallery-filter"
 import { PageHeader } from "@/components/site/PageHeader"
+import { Picture } from "@/components/site/Picture"
+import { Seo } from "@/components/site/Seo"
+import { galleryImages, type GalleryImage } from "@/data/gallery"
+import { filterGallery } from "@/lib/gallery-filter"
 
-/**
- * /gallery — a masthead, a filter row (search, year, month) and a 4:3
- * photo grid. Captions slide up over a scrim on hover; below md, where
- * there is no hover, they are always shown.
- */
+const Lightbox = lazy(() =>
+  import("@/components/site/GalleryLightbox").then((m) => ({
+    default: m.GalleryLightbox,
+  }))
+)
 
 const months = [
-  "All Months",
+  "All months",
   "January",
   "February",
   "March",
@@ -33,136 +29,182 @@ const months = [
   "December",
 ]
 
-// From the data, newest first, so a new photo's year shows up on its own.
-const years = [
-  "All Years",
-  ...[...new Set(galleryImages.map((i) => String(i.year)))].sort().reverse(),
-]
-
-// Matches the Input beside it.
+const years = [...new Set(galleryImages.map((photo) => photo.year))].sort(
+  (a, b) => b - a
+)
 const selectClass =
-  "h-8 shrink-0 rounded-lg border border-input bg-card px-2.5 text-base outline-none transition-colors duration-150 ease-site focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm"
+  "h-11 min-w-0 border border-input bg-background px-3 text-base font-bold"
 
-function GalleryImage({ image }: { image: GalleryImageData }) {
-  const { alt, caption, date, src, srcSet, avif, width, height } = image
+// Keep each activity together, in the order it first appears in the data.
+function seasonsFor(images: GalleryImage[]) {
+  return years.flatMap((year) => {
+    const season = images.filter((photo) => photo.year === year)
+    const categories = [...new Set(season.map((photo) => photo.category))]
+    const photos = categories.flatMap((category) =>
+      season.filter((photo) => photo.category === category)
+    )
+    return photos.length ? [{ year, photos }] : []
+  })
+}
+
+type Selection = { start: number; photos: GalleryImage[]; trigger: HTMLElement }
+
+function Tile({
+  photo,
+  onSelect,
+}: {
+  photo: GalleryImage
+  onSelect: (trigger: HTMLElement) => void
+}) {
+  const { alt, src, srcSet, avif, width, height, date, category } = photo
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-colors duration-150 ease-site hover:border-border">
-      <div className="relative aspect-[4/3] overflow-hidden">
+    <li>
+      <Button
+        variant="ghost"
+        className="group block w-full border-0 p-0 text-left"
+        aria-haspopup="dialog"
+        aria-label={`View ${alt}, ${date}`}
+        title={photo.caption}
+        onClick={(event) => onSelect(event.currentTarget)}
+      >
         <Picture
           src={src}
           srcSet={srcSet}
           avif={avif}
           width={width}
           height={height}
-          sizes="(min-width: 1024px) 357px, (min-width: 640px) 50vw, 100vw"
-          alt={alt}
+          sizes="(min-width: 1367px) 400px, (min-width: 640px) 30vw, 45vw"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="aspect-[4/3] w-full border-b-4 border-gold object-cover group-hover:border-team"
+          alt={photo.caption}
         />
-        {/* Touch screens have no hover, so below md the caption is
-            simply there; from md up it keeps the hover slide-up. */}
-        <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-scrim/90 via-scrim/50 to-transparent p-5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
-          <h3 className="mb-1 font-semibold tracking-tight text-foreground transition-transform duration-300 md:translate-y-4 md:group-hover:translate-y-0">
-            {alt}
-          </h3>
-          <p className="mb-2 text-sm text-foreground transition-transform delay-75 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
-            {caption}
-          </p>
-          <p className="text-xs text-foreground transition-transform delay-100 duration-300 md:translate-y-4 md:group-hover:translate-y-0">
-            {date}
-          </p>
-        </div>
-      </div>
-    </div>
+        <span className="mt-2 block text-team-text sm:text-xl">{alt}</span>
+        <span className="mt-1 block text-sm font-semibold text-muted-foreground">
+          {category !== alt && <span>{category}, </span>}
+          {date}
+        </span>
+      </Button>
+    </li>
   )
 }
 
 export function GalleryPage() {
-  const [searchQuery, setSearchQuery] = React.useState("")
-  const [selectedYear, setSelectedYear] = React.useState("All Years")
-  const [selectedMonth, setSelectedMonth] = React.useState("All Months")
-
-  const filteredImages = React.useMemo(() => {
-    return filterGallery(galleryImages, {
-      query: searchQuery,
-      year: selectedYear === "All Years" ? "all" : Number(selectedYear),
-      // months[0] is "All Months", so the index is the 1-based month.
-      month: months.indexOf(selectedMonth) || "all",
+  const [query, setQuery] = useState("")
+  const [year, setYear] = useState("")
+  const [month, setMonth] = useState("")
+  const [selection, select] = useState<Selection>()
+  const seasons = seasonsFor(
+    filterGallery(galleryImages, {
+      query,
+      year: Number(year) || "all",
+      month: Number(month) || "all",
     })
-  }, [searchQuery, selectedYear, selectedMonth])
+  )
+  const photos = seasons.flatMap((season) => season.photos)
 
   return (
-    <div className="min-h-screen">
+    <>
       <Seo page="gallery" />
-      <PageHeader
-        title="Life as a Warhawk"
-        lead="Some of our favorite photos from the lab, competitions, and everywhere in between."
-      />
-
-      <section className="border-b pb-16 sm:pb-20">
-        <div className="mx-auto w-full max-w-6xl px-6 pt-8 sm:pt-10">
-          {/* Filters — one row at every width: the search field takes
-              the remaining space and the two selects stay compact
-              beside it. */}
-          <div className="mb-8 flex items-center gap-2 md:gap-4">
-            <div className="relative min-w-0 flex-1">
-              <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                type="search"
-                aria-label="Search photos"
-                placeholder="Search gallery..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                // text-base below md stops iOS Safari zooming the page
-                // when the field takes focus; md+ keeps the shadcn size.
-                className="pl-10 text-base md:text-sm"
-              />
-            </div>
-
-            {/* Native selects: right picker on every phone, and no
-                popover library in the bundle for two short lists. */}
-            <select
-              aria-label="Year"
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
-              className={selectClass}
-            >
-              {years.map((year) => (
-                <option key={year}>{year}</option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Month"
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className={selectClass}
-            >
-              {months.map((month) => (
-                <option key={month}>{month}</option>
-              ))}
-            </select>
+      <div className="program-width pt-16 pb-8">
+        <PageHeader
+          compact
+          title="Life as a Warhawk"
+          lead="Browse build sessions, outreach events, and competitions by date or activity."
+        />
+      </div>
+      <section className="results" aria-label="Filter photos">
+        <div className="season">
+          <h2>Photos</h2>
+          <span role="status" className="font-bold tabular-nums">
+            {photos.length} of {galleryImages.length}
+          </span>
+        </div>
+        <div className="program-width grid grid-cols-2 items-center gap-3 py-5 sm:grid-cols-[1fr_auto_auto]">
+          <div className="col-span-2 min-w-0 sm:col-span-1">
+            <Input
+              type="search"
+              aria-label="Search photos"
+              placeholder="Search photos, activities, or dates"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="bg-background md:text-base"
+            />
           </div>
-
-          {filteredImages.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredImages.map((image) => (
-                <GalleryImage key={image.id} image={image} />
-              ))}
-            </div>
-          ) : (
-            <div className="py-16 text-center">
-              <p className="text-lg text-muted-foreground">
-                No images found matching your filters.
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Try adjusting your search or filters.
-              </p>
-            </div>
-          )}
+          <select
+            aria-label="Year"
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            className={selectClass}
+          >
+            <option value="">All years</option>
+            {years.map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Month"
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
+            className={selectClass}
+          >
+            {months.map((name, index) => (
+              <option key={name} value={index || ""}>
+                {name}
+              </option>
+            ))}
+          </select>
         </div>
       </section>
-    </div>
+      <div className="program-width pb-16">
+        {seasons.map((season) => (
+          <section key={season.year} className="mt-9">
+            <h2 className="cta-display mb-5 text-section">
+              {season.year} season
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+              {season.photos.map((photo) => (
+                <Tile
+                  key={photo.id}
+                  photo={photo}
+                  onSelect={(trigger) =>
+                    select({ trigger, photos, start: photos.indexOf(photo) })
+                  }
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+        {!photos.length && (
+          <div className="mt-9 text-center">
+            <p className="text-lg">No photos match this search.</p>
+            <Button
+              className="mt-4"
+              onClick={() => {
+                setQuery("")
+                setYear("")
+                setMonth("")
+              }}
+            >
+              Clear filters
+            </Button>
+          </div>
+        )}
+      </div>
+      {selection && (
+        <Suspense
+          fallback={
+            <span
+              role="status"
+              className="fixed inset-x-0 bottom-0 bg-team p-4 text-center font-bold text-team-foreground"
+            >
+              Loading photo...
+            </span>
+          }
+        >
+          <Lightbox {...selection} onClose={() => select(undefined)} />
+        </Suspense>
+      )}
+    </>
   )
 }

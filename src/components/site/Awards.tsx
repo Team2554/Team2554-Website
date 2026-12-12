@@ -1,41 +1,55 @@
-import { ArrowUpRight } from "lucide-react"
-
-import { AwardRow } from "@/components/site/AwardRow"
-import { Reveal } from "@/components/site/Reveal"
+import { useState } from "react"
+import { ChevronDown } from "lucide-react"
 import { awards } from "@/data/site"
-import { AppLink } from "@/components/site/AppLink"
 
-/**
- * Recent recognition on the front page: the newest few awards as a
- * ledger, with a pointer to the complete history on /awards.
- */
+const seasons = [...new Set(awards.map((award) => award.year))].sort(
+  (a, b) => b - a
+)
+
 export function Awards() {
-  const recent = awards.slice(0, 5)
-
+  const [selected, select] = useState<number>()
+  const season = selected ?? seasons[0]
+  const results = awards.filter((a) => a.year === season)
+  const events = [...new Set(results.map((a) => a.event))]
+  if (!season) return null
   return (
-    <section id="awards" className="border-b">
-      <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="cta-display text-display">Awards and Recognition</h2>
-          <AppLink
-            href="/awards"
-            className="group -my-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    <section id="awards" className="results" aria-label="Competition results">
+      <div className="season">
+        <h2>Results</h2>
+        <label className="relative flex items-center">
+          <span className="sr-only">Season</span>
+          <select
+            aria-controls="results"
+            value={season}
+            onChange={(e) => select(Number(e.target.value))}
+            className="min-h-11 appearance-none pr-8 text-xl font-extrabold"
           >
-            See the coverage
-            <ArrowUpRight
-              strokeWidth={1.5}
-              className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </AppLink>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <ol className="mt-12 border-t">
-            {recent.map((a) => (
-              <AwardRow key={`${a.year}-${a.name}-${a.event}`} award={a} />
+            {seasons.map((year) => (
+              <option key={year}>{year}</option>
             ))}
-          </ol>
-        </Reveal>
+          </select>
+          <ChevronDown
+            aria-hidden
+            className="pointer-events-none absolute right-0 size-5"
+          />
+        </label>
+      </div>
+      <div aria-live="polite" id="results" className="min-w-0 overflow-clip">
+        <ul key={season} className={selected ? "changed" : undefined}>
+          {events.map((event) => (
+            <li key={event}>
+              <h3>{event}</h3>
+              {results
+                .filter((a) => a.event === event)
+                .map(({ name, person }) => (
+                  <div key={name}>
+                    <strong>{name.replaceAll(" \u2014 ", ", ")}</strong>
+                    {person && <p>{person}</p>}
+                  </div>
+                ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

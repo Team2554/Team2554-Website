@@ -5,7 +5,7 @@
 //   3. no pure-black box-shadow, background or token
 //   4. the contrast pairs below clear their WCAG ratio
 //   5. every :root token is referenced, and every @theme colour is used by a class
-// Plain Node, no dependencies. Fails with `src/index.css:<line>: <problem> — <fix>`.
+// Plain Node, no dependencies. Fails with `src/index.css:<line>: <problem> - <fix>`.
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 
@@ -21,7 +21,22 @@ const pairs = [
   ["--team-text", "--background", 4.5],
   ["--team-text", "--card", 4.5],
   ["--team-foreground", "--team", 4.5],
+  ["--team-foreground", "--team-hover", 4.5],
+  ["--foreground", "--gold", 4.5],
+  ["--gold", "--team", 4.5],
+  ["--gold", "--team-hover", 4.5],
+  ["--team-foreground", "--scrim", 4.5],
+  ["--popover-foreground", "--popover", 4.5],
+  ["--graphite", "--paper", 4.5],
+  ["--team-text", "--paper", 4.5],
+  ["--team-foreground", "--viewport", 4.5],
+  ["--gold", "--viewport", 3],
   ["--ring", "--background", 3],
+  ["--ring", "--card", 3],
+  ["--ring", "--paper", 3],
+  ["--ring", "--gold", 3],
+  ["--input", "--card", 3],
+  ["--destructive", "--card", 3],
   ["--input", "--background", 3],
 ]
 
@@ -29,7 +44,7 @@ const pairs = [
 const text = src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
 const errors = []
 const fail = (line, problem, fix) =>
-  errors.push(`${FILE}:${line}: ${problem} — ${fix}`)
+  errors.push(`${FILE}:${line}: ${problem} - ${fix}`)
 
 const tokens = new Map() // --name -> { value, line }
 const decls = [] // { prop, value, line, ctx }
@@ -173,8 +188,19 @@ const sources = (dir) =>
         : []
   )
 const code = sources("src").join("\n")
+// SVG paint attributes and the canvas bridge consume tokens directly, without a utility.
+const art = new Set(
+  [
+    ...code.matchAll(
+      /(?:paintColor\(\s*"|(?:fill|stroke|stopColor)="var\()(--[\w-]+)(?:"\s*\)|\)")/g
+    ),
+  ].map((m) => m[1])
+)
+for (const role of art)
+  if (!tokens.has(role))
+    fail(1, `unknown artwork token ${role}`, "define the role in :root")
 for (const [name, { line }] of tokens)
-  if (!new RegExp(`var\\(\\s*${name}\\b`).test(text))
+  if (!art.has(name) && !new RegExp(`var\\(\\s*${name}(?![\\w-])`).test(text))
     fail(line, `${name} is never referenced`, "delete the token")
 for (const d of decls) {
   const m = d.prop.match(/^--color-([\w-]+)$/)
@@ -224,7 +250,7 @@ for (const d of decls) {
         fail(
           ln,
           `pure black in \`${prop}: ${value}\``,
-          "use --scrim or a near-black token (oklch L ≥ 0.1); pure black reads as a hole on this ground"
+          "use print ink (--foreground) or the photo scrim (--scrim)"
         )
       }
     }
@@ -256,7 +282,7 @@ for (const [fg, bg, min] of pairs) {
     fail(
       ref.line,
       `${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`,
-      `lighten ${fg} (or darken ${bg}) in the :root block`
+      `increase the luminance difference between ${fg} and ${bg} in the :root block`
     )
   }
 }

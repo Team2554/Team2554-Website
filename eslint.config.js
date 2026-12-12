@@ -141,8 +141,4 @@ export default defineConfig([
     files: ["src/components/site/AppLink.tsx"],
     rules: { "no-restricted-imports": "off", "no-restricted-syntax": "off" },
   },
-  {
-    files: ["src/components/site/Hawk.tsx"],
-    rules: { "site/no-raw-colour": "off" },
-  },
 ])

@@ -3,37 +3,31 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-// One shape (pill), one hover/press motion, three sizes. DESIGN.md, "Buttons".
-// Every button-like element on the site goes through this: use
-// `render={<Link />}` / `render={<a />}` for links, never hand-rolled classes.
+// Square programme controls. Link buttons render through AppLink.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 ease-site outline-none select-none focus-visible:ring-3 focus-visible:ring-ring active:not-aria-[haspopup]:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg[data-icon=inline-end]]:opacity-60",
+  "inline-flex items-center justify-center gap-2 border-2 border-transparent text-base leading-tight font-extrabold select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        // Light primary: the default action.
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        // Team green: identity actions (Join). --team-foreground on --team is AA.
-        team: "bg-team text-team-foreground hover:bg-team-hover",
-        // Dark hairline: the secondary half of a matched pair.
-        secondary:
-          "border-border bg-muted text-foreground hover:bg-muted-hover",
-        ghost:
-          "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+        default: "bg-team text-team-foreground hover:bg-team-hover",
+        secondary: "border-team text-team-text hover:bg-muted",
+        gold: "bg-gold text-foreground hover:bg-background hover:text-team-text",
+        outline:
+          "border-current text-team-foreground hover:bg-background hover:text-team-text",
+        ghost: "hover:bg-muted aria-expanded:bg-muted",
+        photo: "bg-background text-foreground hover:bg-gold",
+        view: "border-0 font-bold hover:bg-muted aria-pressed:bg-team aria-pressed:text-team-foreground",
       },
       size: {
-        sm: "h-8 gap-1.5 px-3.5 has-data-[icon=inline-end]:pr-3",
-        default: "h-10 gap-2 px-5 has-data-[icon=inline-end]:pr-4",
-        // 44px: the touch-target floor, used for page-level CTAs.
-        lg: "h-11 gap-2 px-6 has-data-[icon=inline-end]:pr-5",
-        icon: "size-10",
-        "icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-4",
+        sm: "min-h-11 px-4 lg:px-8",
+        default: "min-h-11 px-4",
+        lg: "program-button",
+        view: "min-h-11 flex-auto px-1 sm:px-4",
+        icon: "size-11",
+        "icon-sm": "size-11",
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", size: "default" },
   }
 )
 

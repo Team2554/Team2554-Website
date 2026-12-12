@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/site/PageHeader"
 import * as React from "react"
 import { ArrowRight } from "lucide-react"
 
 import { AppLink } from "@/components/site/AppLink"
-import { Reveal } from "@/components/site/Reveal"
 import { Button } from "@/components/ui/button"
 import { notFound } from "@/lib/seo"
 
@@ -17,23 +17,24 @@ export function NotFoundPage() {
   }, [])
 
   return (
-    <section className="border-b">
-      <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24 lg:min-h-[60vh]">
-        <Reveal>
-          <h1 className="cta-display text-display">
-            This page does not exist.
-            <span className="block text-muted-foreground">
-              The link may be old or mistyped.
-            </span>
-          </h1>
-          <div className="mt-9 flex flex-wrap gap-3">
+    <section className="program-pad">
+      <div className="results">
+        <div className="season">
+          <span className="font-display text-display">404</span>
+        </div>
+        <div className="program-width program-pad">
+          <PageHeader
+            compact
+            title="Out of bounds"
+            lead="This page does not exist. The link may be old or mistyped."
+          />
+          <div className="actions justify-start">
             <Button
               size="lg"
               nativeButton={false}
               render={<AppLink href="/" />}
             >
-              Back to home
-              <ArrowRight data-icon="inline-end" />
+              Back to home <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
               size="lg"
@@ -41,11 +42,10 @@ export function NotFoundPage() {
               nativeButton={false}
               render={<AppLink href="/about" />}
             >
-              About the team
-              <ArrowRight data-icon="inline-end" />
+              About the team <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

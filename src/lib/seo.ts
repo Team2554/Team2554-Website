@@ -28,7 +28,8 @@ import {
 /** Canonical origin. No trailing slash. */
 export const SITE_URL = "https://jpsrobotics2554.org"
 
-const SITE_NAME = `${team.name} — FRC Team ${team.number}`
+export const heroSizes = "(max-width: 740px) 100vw, 58.5vw"
+const SITE_NAME = `${team.name} - FRC Team ${team.number}`
 
 /** 1440×1080 team photo; every route uses it for link previews. */
 export const OG_IMAGE = {
@@ -38,12 +39,12 @@ export const OG_IMAGE = {
   alt: `Students from FIRST Robotics Team ${team.number}, the Warhawks, with their competition robot`,
 }
 
-/** The hero wordmark; also the Organization logo in JSON-LD. */
+/** The navigation wordmark; also the Organization logo in JSON-LD. */
 export const LOGO = {
   path: "/wordmark-1509.png",
   avif: srcset(["/wordmark-800.avif", 800], ["/wordmark-1509.avif", 1509]),
-  /** The hero slot: max-w-3xl inside 24px gutters. */
-  sizes: "(min-width: 816px) 768px, calc(100vw - 48px)",
+  sizes:
+    "(max-width: 740px) 48vw, (max-width: 1050px) 230px, min(20.8vw, 312px)",
   width: 1509,
   height: 234,
 }
@@ -186,7 +187,7 @@ function organization() {
   return {
     "@type": ["Organization", "SportsTeam"],
     "@id": ORG_ID,
-    name: `FRC Team ${team.number} — ${team.name}`,
+    name: `FRC Team ${team.number} - ${team.name}`,
     alternateName: [
       `Team ${team.number}`,
       "The Warhawks",
@@ -241,7 +242,9 @@ function organization() {
       url: links.hackJps,
       description: "The Warhawks' annual student hackathon.",
     },
-    award: awards.map((a) => `${a.name}, ${a.event} (${a.year})`),
+    award: awards.map(
+      (a) => `${a.name.replaceAll(" \u2014 ", ", ")}, ${a.event} (${a.year})`
+    ),
     sponsor: sponsors.map((s) => ({ "@type": "Organization", name: s.name })),
     sameAs: [...socials.map((s) => s.href), links.blueAlliance],
     contactPoint: [
@@ -320,10 +323,10 @@ function routeNodes(key: RouteKey): unknown[] {
             // Plain name + description: the awards were presented at events
             // but we have no venue or exact date, so an Event node would
             // be invalid. The year is in the name.
-            name: `${a.name} (${a.year})`,
+            name: `${a.name.replaceAll(" \u2014 ", ", ")} (${a.year})`,
             description: a.person
-              ? `${a.name}, ${a.event} — ${a.person}`
-              : `${a.name}, ${a.event}`,
+              ? `${a.name.replaceAll(" \u2014 ", ", ")}, ${a.event} - ${a.person}`
+              : `${a.name.replaceAll(" \u2014 ", ", ")}, ${a.event}`,
           })),
         },
       ]
@@ -488,11 +491,11 @@ export function headTags(key: RouteKey) {
           .join(" ")} />`
     ),
     `<script type="application/ld+json" id="ld-json">${jsonLdString(key)}</script>`,
-    // The hero wordmark is the home page's largest contentful paint;
+    // The team photograph is the largest image on the home page;
     // preloading it anywhere else would cost bandwidth for nothing.
     ...(key === "home"
       ? [
-          `<link rel="preload" as="image" type="image/avif" imagesrcset="${LOGO.avif}" imagesizes="${LOGO.sizes}" fetchpriority="high" />`,
+          `<link rel="preload" as="image" type="image/avif" imagesrcset="${team.photo.avif}" imagesizes="${heroSizes}" fetchpriority="high" />`,
         ]
       : []),
   ].join("\n    ")

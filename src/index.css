@@ -1,217 +1,827 @@
 @import "tailwindcss" source("../src");
 @source "../index.html";
-@import "@fontsource-variable/inter";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow/latin-700.css";
+@import "@fontsource/barlow/latin-800.css";
+@import "@fontsource/russo-one/latin-400.css";
+@import "@fontsource/caveat/latin-700.css";
 
-@theme inline {
-    --font-sans: 'Inter Variable', sans-serif;
-    --text-display: clamp(1.75rem, 3.6vw, 2.75rem);
-    --text-display--line-height: 1.12;
-    --text-section: 1.75rem;
-    --text-section--line-height: 1.12;
-    --text-section-lg: 2rem;
-    --text-section-lg--line-height: 1.12;
-    --text-lead: 1.0625rem;
-    --text-lead--line-height: 1.375;
-    --text-caption: 0.8125rem;
-    --text-caption--line-height: 1.5;
-    --tracking-snug: -0.01em;
-    --color-muted-hover: var(--muted-hover);
-    --color-primary-hover: var(--primary-hover);
-    --color-team: var(--team);
-    --color-team-hover: var(--team-hover);
-    --color-team-text: var(--team-text);
-    --color-team-foreground: var(--team-foreground);
-    --color-scrim: var(--scrim);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-lg: var(--radius);
-    --radius-xl: 1rem; /* surfaces: cards, photos. See DESIGN.md, Radius */
-    --ease-site: cubic-bezier(0.16, 1, 0.3, 1);
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #151b18;
+  --card: #eff3ef;
+  --muted: var(--card);
+  --muted-foreground: #456153;
+  --border: #c7d1cb;
+  --team: #155735;
+  --team-hover: #103f2a;
+  --team-text: var(--team);
+  --team-foreground: var(--background);
+  --gold: #ffcb43;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --input: #65796e;
+  --scrim: var(--foreground);
+  --ring: var(--team-hover);
+  --destructive: #ab2424;
+  --paper: #fffef9;
+  --graphite: #222d2c;
+  --viewport: #333;
+  --walnut: #3a2516;
+  --tawny: #8a6440;
+  --throat: #d6c09c;
+  --feather: #a87c4f;
+  /* Paint and physical finishes, read by the lazy CAD renderer. */
+  --cad-cloth: #093bda;
+  --cad-seam: #002899;
+  --cad-welt: #587ceb;
+  --cad-thread: #779aff;
+  --cad-alloy: #dfe6ed;
+  --cad-glass: #f2fcff;
+  --cad-case: #20252c;
+  --cad-rubber: #0f1014;
+  --cad-roller: #50ce19;
+  --cad-steel: #e5ecf3;
+  --cad-deck: #f1f1ea;
+  --cad-lamp: #47fc81;
+  --cad-signal: #13ed58;
+  --cad-beacon: #ff7815;
+  --cad-light: #ff4300;
+  --cad-wire: #d82712;
+  --cad-corner: #103cd5;
+  --cad-ball: #ffcb0c;
+  --cad-mask: #aaa;
+  --cad-plate: #e9edf0;
+  --cad-hood: #8995a3;
+  --gutter: max(5vw, (100vw - 1230px) / 2);
+  --display: "Russo One", sans-serif;
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Near-black, dark only: there is no light mode. See DESIGN.md for
-   the measured contrast of every text token.
-
-   card vs background is 1.06 : 1 — surfaces have almost no
-   luminance separation, so a card's border is LOAD-BEARING.
-   ────────────────────────────────────────────────────────────── */
-
-/* Every colour literal on the site lives in this block (scripts/check-css.mjs
-   enforces it). Roles are named for what they do, not what they look like. */
-:root {
-    /* Neutrals */
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.185 0 0);
-    --popover: oklch(0.185 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.97 0 0);
-    --primary-hover: color-mix(in oklch, var(--primary) 85%, var(--background));
-    --primary-foreground: oklch(0.16 0 0);
-    --muted: oklch(0.24 0 0);
-    --muted-hover: color-mix(in oklch, var(--muted), var(--foreground) 6%);
-    --muted-foreground: oklch(0.68 0 0);
-    --destructive: oklch(0.68 0.19 22);
-    --border: oklch(1 0 0 / 8%);
-    /* Control borders (inputs, selects): solid, 3.3:1 on --background so the
-       edge of a field is visible (WCAG 1.4.11). Hairlines stay --border. */
-    --input: oklch(0.5 0 0);
-    /* Scrim under sheets and photo captions: --background itself, so it
-       never reads as pure black. Used with an alpha (bg-scrim/60). */
-    --scrim: oklch(0.145 0 0);
-
-    /* One green family on the oklch hue line ~150 (Tailwind v4 steps).
-       Components never use these directly; they use the roles below. */
-    --green-500: oklch(0.723 0.192 149.58);
-    --green-600: oklch(0.627 0.194 149.21);
-    --green-700: oklch(0.527 0.154 150.07);
-    --green-800: oklch(0.448 0.119 151.33);
-
-    --team: var(--green-700);              /* #008236, solid fills */
-    --team-hover: var(--green-800);        /* hover of a solid fill */
-    --team-foreground: var(--foreground);  /* label on a --team fill */
-    --team-text: var(--green-500);         /* the one accent TEXT colour */
-    --ring: var(--green-600);              /* focus ring, full strength */
-
-    --radius: 0.75rem;
-
-    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+@theme inline {
+  --font-sans: "Barlow", sans-serif;
+  --font-display: var(--display);
+  --text-display: clamp(2rem, 3.6vw, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-section: 1.75rem;
+  --text-section-lg: 2rem;
+  --text-lead: 1.0625rem;
+  --text-caption: 0.875rem;
+  --tracking-snug: -0.01em;
+  --color-team: var(--team);
+  --color-team-hover: var(--team-hover);
+  --color-team-text: var(--team-text);
+  --color-team-foreground: var(--team-foreground);
+  --color-gold: var(--gold);
+  --color-scrim: var(--scrim);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --ease-site: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring;
-    }
+    @apply border-border;
+  }
   body {
-    @apply bg-background text-foreground;
-    }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+    @apply bg-background font-sans text-foreground;
+    font-weight: 500;
+  }
+  button:not(:disabled),
+  select {
     cursor: pointer;
-    }
-  /* Headings balance their lines; body copy avoids orphans. Long
-     paragraph-like headings opt out with text-pretty. */
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p, li { text-wrap: pretty; }
-  html {
-    @apply font-sans;
-    }
-}
-
-@keyframes hero-rise {
-  from { transform: translateY(12px); }
-  to   { transform: none; }
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 0.23em;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  svg {
+    display: block;
+  }
 }
 
 @layer components {
-  /* ── Type roles ──────────────────────────────────────────────── */
-
-  /* Headline for page mastheads and closing asks. Sentence case,
-     semibold, tightly kerned: an 800-weight uppercase slab reads as a
-     poster, and these should read as sentences. */
-  .cta-display {
-    font-weight: 600;
-    letter-spacing: -0.032em;
-    line-height: 1.12;
+  .cta-display,
+  .program-heading,
+  .field h2,
+  .season h2,
+  .drawing h2,
+  .lineup h3 {
+    font: 400 clamp(34px, 3.6vw, 56px)/1.05 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--team-text);
   }
-
-  /* The one sanctioned glow on the site: a faint pool of the team green
-     behind the wordmark and the closing-CTA buttons. It marks the ask
-     and is near-subliminal: 18% accent at the core, gone by 72% of the
-     ellipse. Never on cards (DESIGN.md, rule 4). */
-  .cta-glow {
-    /* Centred ellipse, not bottom-anchored: it fades out on every side —
-       including the bottom — so there is no visible edge anywhere. */
-    background: radial-gradient(
-      ellipse 50% 50% at 50% 50%,
-      color-mix(in oklch, var(--team) 18%, transparent),
-      transparent 72%
-    );
+  .program-heading,
+  .field h2,
+  .season h2 {
+    text-transform: uppercase;
   }
-
-  /* Eyebrows and labels. Sentence-case sans — the 11px all-caps mono
-     eyebrow is retired (DESIGN.md, Type). Nothing under 12px, no
-     uppercase below display size. */
   .eyebrow {
-    font-size: 0.875rem;
-    letter-spacing: 0;
-    font-weight: 500;
-    color: var(--muted-foreground);
+    font: 400 1.25rem/1.2 var(--display);
   }
-  /* Mono is reserved for tabular numerals (years). Never labels or running text. */
-  .mono {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-  .tabular { font-variant-numeric: tabular-nums; }
-
-  /* ── Motion ──────────────────────────────────────────────────── */
-
-  .hero-rise > * {
-    animation: hero-rise 0.5s var(--ease-site) both;
-  }
-  .hero-rise > *:nth-child(2) { animation-delay: 60ms; }
-
-  /* Image edge: 1px foreground at 10%, inset so it never widens the box.
-     Gives every photo the same faint depth on the near-black ground. */
   .img-outline {
-    outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+    outline: 1px solid var(--border);
     outline-offset: -1px;
   }
-
-  .row-hover {
-    transition:
-      background-color 150ms var(--ease-site),
-      border-color 150ms var(--ease-site);
+  .row-hover:hover,
+  .label-chip {
+    background: var(--muted);
   }
-  .row-hover:hover {
-    background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
-  }
-
-  /* Scroll reveal. Reveal.tsx adds .reveal-hidden only to content that
-     starts below the fold, after JS runs, so no-JS visitors, crawlers and
-     the prerendered first screen never see hidden content. */
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  .reveal-hidden.reveal-in {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.6s var(--ease-site),
-      transform 0.6s var(--ease-site);
-  }
-
-  /* Accent label text is always --team-text (one green, 8.7:1). The chip
-     is the same colour on a faint tint of itself. */
   .label-chip {
     color: var(--team-text);
-    background: color-mix(in oklch, var(--team-text) 11%, transparent);
-    border: 1px solid color-mix(in oklch, var(--team-text) 24%, transparent);
+    border: 1px solid var(--border);
+  }
+  .program-width {
+    margin-inline: var(--gutter);
+  }
+  .program-pad {
+    padding-block: clamp(56px, 6vw, 98px);
+  }
+  .field {
+    background: var(--team);
+    color: var(--team-foreground);
+    font-size: 18px;
+  }
+  .field h2 {
+    color: inherit;
+  }
+  .field :focus-visible {
+    outline-color: var(--team-foreground);
+  }
+  .lineup a,
+  .tickets a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lineup a,
+  .tickets a,
+  .title-block a {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 3px;
+    font-weight: 700;
+  }
+  footer a:hover,
+  .tickets strong {
+    color: var(--gold);
+  }
+  .program-button {
+    min-height: 49px;
+    padding-inline: 25px;
+    font-size: 17px;
+  }
+  .mast {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3.4vw, 60px);
+    min-height: 82px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    width: clamp(224px, 20.8vw, 312px);
+    margin-right: auto;
+  }
+  .mast nav {
+    gap: clamp(18px, 2vw, 32px);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .mast nav a {
+    padding-block: 10px;
+  }
+  .mast nav :is(a:hover, [aria-current]) {
+    color: var(--team-text);
+    text-decoration: underline 4px var(--gold);
+    text-underline-offset: 9px;
+  }
+
+  /* The two clipped edges share a slope, with white piping inside the gold seam. */
+  .jersey {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 45% 55%;
+  }
+  .jersey-copy {
+    width: min(35vw, 540px);
+    margin: 0 5.1vw 0 auto;
+    padding-block: clamp(52px, 4.65vw, 84px);
+    text-align: center;
+  }
+  .jersey h1 svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .jersey p {
+    max-width: 20.5em;
+    margin: clamp(20px, 2vw, 34px) auto 0;
+    font-size: clamp(18px, 1.55vw, 23px);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 27px;
+  }
+  .team-photos {
+    position: absolute;
+    inset: 0 0 0 41.5%;
+    background: var(--background);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: -1;
+  }
+  .team-photos::before,
+  .photo-frame {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(
+      calc(12% + var(--seam)) 0,
+      100% 0,
+      100% 100%,
+      var(--seam) 100%
+    );
+  }
+  .team-photos::before {
+    content: "";
+    --seam: 5px;
+    background: var(--gold);
+  }
+  .photo-frame {
+    --seam: 15px;
+    background: var(--team-hover);
+  }
+  .photo-frame img,
+  .portrait img {
+    filter: url(#newsprint);
+  }
+  .photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 44%;
+    padding-left: var(--seam);
+  }
+  .team-photos figcaption {
+    position: absolute;
+    right: 3.2vw;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    max-width: 86%;
+    background: var(--scrim);
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .team-photos button {
+    flex: none;
+  }
+  .team-photos button svg {
+    stroke-width: 2.6;
+  }
+  .team-photos button + button {
+    border-left: 1px solid var(--border);
+  }
+  .team-photos figcaption span {
+    min-width: 0;
+  }
+  .team-photos button:focus-visible,
+  .views button:focus-visible {
+    outline-color: var(--ring);
+    outline-offset: -5px;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: calc(var(--gutter) + 176px) 1fr;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .season {
+    background: var(--gold);
+    padding: 24px 34px 20px var(--gutter);
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 4px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 21px) 100%, 0 100%);
+  }
+  .season h2 {
+    font-size: 26px;
+    color: inherit;
+  }
+  .results ul {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1.28fr;
+    padding: 26px var(--gutter) 26px 0;
+    height: 100%;
+    row-gap: 24px;
+  }
+  .results li {
+    display: grid;
+    align-content: center;
+    padding-inline: 2.35vw;
+    line-height: 1.2;
+  }
+  .results li + li {
+    border-left: 1px solid var(--border);
+  }
+  .results li:last-child {
+    padding-right: 0;
+  }
+  .results li:only-child {
+    grid-column: 1/-1;
+  }
+  .results h3 {
+    font-size: clamp(15px, 1.29vw, 20px);
+    font-weight: 700;
+    color: var(--team-text);
+    margin-bottom: 7px;
+  }
+  .results strong {
+    font-size: clamp(19px, 1.61vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .results p {
+    margin-top: 3px;
+  }
+
+  /* Double ruled drawing sheet, with registration marks in the viewport. */
+  .drawing {
+    background: var(--paper);
+    color: var(--graphite);
+    border: 2px solid;
+    padding: 7px;
+  }
+  .drawing header,
+  .title-block {
+    display: flex;
+    border: 1px solid;
+  }
+  .drawing header {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+  }
+  .drawing h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(26px, 3vw, 42px);
+  }
+  .drawing h2 svg {
+    width: 1.05em;
+    height: 1.05em;
+  }
+  .views {
+    display: flex;
+    border: 1px solid;
+  }
+  .views button + button {
+    border-left: 1px solid var(--graphite);
+  }
+  .views button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--background);
+  }
+  .plot {
+    position: relative;
+    aspect-ratio: 1100/541;
+    background: var(--viewport);
+    color: var(--team-foreground);
+  }
+  .plot img,
+  .stage,
+  .notes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .stage canvas {
+    width: 100%;
+    height: 100%;
+  }
+  .stage[data-lit] {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .stage:active {
+    cursor: grabbing;
+  }
+  .stage:focus-visible {
+    outline-color: var(--gold);
+    outline-offset: -4px;
+  }
+  .plot svg {
+    pointer-events: none;
+  }
+  .plot > svg:not(.notes) {
+    width: 17px;
+    opacity: 0.65;
+  }
+  .notes {
+    visibility: hidden;
+    stroke: var(--gold);
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linejoin: round;
+  }
+  .stage[data-lit] + .notes {
+    visibility: visible;
+  }
+  .notes text {
+    text-anchor: middle;
+    font:
+      700 clamp(22px, 2.45vw, 34px) Caveat,
+      cursive;
+    stroke: none;
+    fill: currentColor;
+  }
+  .notes circle {
+    fill: var(--viewport);
+    stroke-width: 2.5;
+  }
+  .title-block {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .title-block > * {
+    padding: 10px 16px;
+    align-content: center;
+  }
+  .title-block > * + * {
+    border-left: 1px solid;
+  }
+  .title-block svg {
+    width: 100px;
+    align-self: center;
+  }
+  .title-block b {
+    display: block;
+    font-size: 16px;
+  }
+  .title-block div:nth-of-type(2) {
+    min-width: 6.25em;
+  }
+  .title-block a {
+    color: var(--team-text);
+  }
+
+  .lineup {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+    gap: 2.1vw;
+    align-items: center;
+  }
+  .lineup p {
+    margin: 18px 0 24px;
+    font-size: 20px;
+  }
+  .lineup figure {
+    background: var(--background);
+    color: var(--foreground);
+    align-self: stretch;
+  }
+  .portrait {
+    aspect-ratio: 1/1.04;
+  }
+  .portrait img {
+    object-position: 50% 27%;
+  }
+  .lineup figcaption {
+    padding: 15px 16px 17px;
+    border-top: 5px solid var(--gold);
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .lineup h3 {
+    font-size: clamp(20px, 1.8vw, 28px);
+    line-height: 1.2;
+    margin-bottom: 3px;
+    letter-spacing: normal;
+  }
+  .marks {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .marks img {
+    width: clamp(116px, 12vw, 174px);
+    height: 80px;
+    object-fit: contain;
+  }
+  .tickets {
+    border-top: 8px solid var(--gold);
+  }
+  .tickets > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tickets article + article {
+    border-left: 1px dashed var(--border);
+    padding-left: 6vw;
+  }
+  .tickets h2 {
+    font-size: clamp(30px, 2.9vw, 47px);
+  }
+  .tickets p {
+    margin: 18px 0 24px;
+    max-width: min(92%, 415px);
+  }
+
+  @media (max-width: 1050px) {
+    .marks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+    }
+    .mast {
+      gap: 18px;
+      min-height: 70px;
+    }
+    .mast nav {
+      font-size: 16px;
+      gap: 20px;
+    }
+    .jersey-copy {
+      width: 37vw;
+      margin-right: 5.8vw;
+    }
+    .actions [data-slot] {
+      padding-inline: 10px;
+      font-size: 16px;
+    }
+    .lineup {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .lineup > div {
+      grid-column: 1/-1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .lineup p {
+      margin: 0;
+    }
+  }
+  @media (max-width: 850px) {
+    .results {
+      grid-template-columns: 1fr;
+    }
+    .season {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px var(--gutter);
+      clip-path: none;
+    }
+    .season h2 {
+      font-size: 22px;
+    }
+    .results ul {
+      padding-inline: var(--gutter);
+    }
+    .results li:first-child {
+      padding-left: 0;
+    }
+    .drawing header {
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 740px) {
+    .mast {
+      min-height: 66px;
+      padding-block: 11px;
+      gap: 12px;
+    }
+    .brand {
+      width: min(48vw, 240px);
+    }
+    .jersey {
+      display: block;
+    }
+    .jersey-copy {
+      padding: 36px 0 32px;
+      width: min(86vw, 396px);
+      margin: auto;
+    }
+    .jersey h1 {
+      width: 95%;
+      margin: auto;
+    }
+    .jersey p {
+      margin-top: 18px;
+      font-size: 17px;
+      line-height: 1.34;
+    }
+    .actions {
+      margin-top: 20px;
+      gap: 12px;
+    }
+    .actions [data-slot] {
+      flex: 1;
+      padding-inline: 3px;
+      min-height: 45px;
+    }
+    .team-photos {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      clip-path: none;
+      border-top: 7px solid var(--gold);
+      aspect-ratio: 1.53;
+    }
+    .team-photos::before {
+      display: none;
+    }
+    .photo-frame {
+      clip-path: none;
+      --seam: 0px;
+    }
+    .team-photos figcaption {
+      right: 12px;
+      bottom: 12px;
+      max-width: calc(100% - 24px);
+      font-size: 14px;
+    }
+    .results ul {
+      display: block;
+      padding-block: 5px 11px;
+    }
+    .results li {
+      padding: 16px 0;
+    }
+    .results li + li {
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+    .results h3 {
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    .results strong {
+      font-size: 20px;
+    }
+    .program-pad {
+      padding-block: 44px;
+    }
+    .drawing {
+      padding: 4px;
+    }
+    .drawing header {
+      padding: 15px 6px 10px;
+    }
+    .views {
+      width: 100%;
+    }
+    .views [data-slot] {
+      min-width: 44px;
+      font-size: 15px;
+    }
+    .plot {
+      aspect-ratio: 1/1;
+    }
+    .notes text {
+      font-size: clamp(15px, 5vw, 21px);
+    }
+    .title-block > * {
+      padding: 8px 6px;
+      font-size: 12px;
+    }
+    .title-block b {
+      font-size: 14px;
+    }
+    .title-block svg,
+    .title-block a {
+      display: none;
+    }
+    .title-block > div:first-of-type {
+      border: 0;
+    }
+    .plot > svg:not(.notes) {
+      width: 11px;
+      height: 11px;
+    }
+    .lineup,
+    .tickets > div {
+      display: block;
+    }
+    .lineup > div {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .lineup p {
+      font-size: 18px;
+    }
+    .lineup figure {
+      display: flex;
+      align-items: center;
+      background: none;
+      color: inherit;
+      border-top: 1px solid var(--input);
+      padding-block: 13px;
+      gap: 20px;
+    }
+    .portrait {
+      width: min(28vw, 142px);
+      aspect-ratio: 1;
+      flex: none;
+      border-bottom: 4px solid var(--gold);
+    }
+    .lineup figcaption {
+      padding: 0;
+      border: none;
+    }
+    .lineup h3 {
+      font-size: 23px;
+      color: inherit;
+    }
+    .lineup h2 {
+      font-size: clamp(31px, 8vw, 36px);
+    }
+    .marks {
+      display: flex;
+      gap: 15px 4vw;
+      justify-content: center;
+    }
+    .marks img {
+      width: min(36vw, 175px);
+      height: 60px;
+    }
+    .tickets article + article {
+      border: 0;
+      border-top: 1px dashed var(--border);
+      padding: 32px 0 0;
+      margin-top: 32px;
+    }
+    .tickets p {
+      margin: 14px 0;
+      max-width: none;
+    }
   }
 }
-
+@keyframes flip {
+  from {
+    transform: rotateX(-52deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changed {
+    animation: flip 0.28s ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .portrait img {
+    transition: transform 0.2s var(--ease-site);
+  }
+  .lineup figure:hover img {
+    transform: scale(1.04);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise > * { animation: none; }
-  .reveal-hidden { opacity: 1; transform: none; transition: none; }
-  /* Catch-all for hover lifts, image zooms and the sheet slide: keep
-     the colour change, drop the movement. */
-  *, ::before, ::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

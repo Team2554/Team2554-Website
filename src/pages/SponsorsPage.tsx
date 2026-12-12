@@ -1,82 +1,100 @@
-import { ClosingCta } from "@/components/site/ClosingCta"
-import { Reveal } from "@/components/site/Reveal"
-import { SponsorStrip } from "@/components/site/SponsorStrip"
-import { sponsors, sponsorship, team } from "@/data/site"
+import { ArrowUpRight } from "lucide-react"
+import { AppLink } from "@/components/site/AppLink"
+import { PageHeader } from "@/components/site/PageHeader"
 import { Seo } from "@/components/site/Seo"
+import { sponsors, sponsorship, team } from "@/data/site"
+import type { Href } from "@/lib/seo"
 import { spellCount } from "@/lib/utils"
 
-/**
- * /sponsors — the sponsor logo strip, the sponsors without a mark,
- * and the closing ask. The front page carries only the strip. The
- * sponsorship tiers live in the packet PDF (`sponsorship` in
- * data/site.ts transcribes them for structured data).
- */
-export function SponsorsPage() {
-  // Sponsors without a usable mark fill a bare name/description
-  // table beneath the shared logo strip.
-  const withoutLogos = sponsors.filter((s) => !s.logo)
+const contact: Href = `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
+  `Sponsorship inquiry - FRC Team ${team.number}`
+)}`
 
+function Support() {
+  return (
+    <section
+      className="field tickets program-pad"
+      id="support"
+      aria-label="Support the team"
+    >
+      <div className="program-width">
+        <article>
+          <h2>Sponsor the Warhawks</h2>
+          <p>
+            Help build our next robot. Our {sponsorship.packetSeason} packet
+            lists sponsorship levels and benefits.
+          </p>
+          <AppLink
+            href={sponsorship.packetUrl}
+            className="inline-flex min-h-11 items-center gap-2"
+          >
+            Sponsorship packet (PDF){" "}
+            <ArrowUpRight aria-hidden className="size-5" />
+          </AppLink>
+        </article>
+        <article>
+          <h2>Contact our team</h2>
+          <p>
+            Email us about current sponsor options. In-kind gifts of materials,
+            machining, or expertise may qualify for a higher level.
+          </p>
+          <AppLink
+            href={contact}
+            className="inline-flex min-h-11 items-center gap-2 text-base"
+          >
+            {sponsorship.contactEmail}{" "}
+            <ArrowUpRight aria-hidden className="size-5" />
+          </AppLink>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+export function SponsorsPage() {
   return (
     <>
       <Seo page="sponsors" />
-      <section className="border-b">
-        <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
-          {/* Two-tone headline: the claim in white, the elaboration in
-              gray — never inverted (DESIGN.md, composition rule 4). */}
-          <Reveal>
-            {/* Same voice as the closing CTA — .cta-display, full
-                container width, no max-w cap. */}
-            <h1 className="cta-display text-display text-pretty">
-              Powered by our community of supporters.{" "}
-              <span className="text-muted-foreground">
-                {spellCount(sponsors.length)} companies and neighbors funding
-                the engineers, the builders, and the marketers of the future.
-              </span>
-            </h1>
-          </Reveal>
-
-          {/* The logo strip — shared with the front-page About section. */}
-          <Reveal delay={80}>
-            <SponsorStrip eager className="mt-16 sm:mt-24" />
-          </Reveal>
-
-          {/* Sponsors without a usable mark. No column headers — the
-              rows are self-explanatory: name left, description right. */}
-          <Reveal delay={140}>
-            <ul className="mt-16 border-t sm:mt-20">
-              {withoutLogos.map((s) => (
-                <li
-                  key={s.name}
-                  className="row-hover grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
-                >
-                  <p className="text-sm font-semibold tracking-tight">
-                    {s.name}
-                  </p>
-                  <p className="text-sm text-pretty text-muted-foreground sm:justify-self-end sm:text-right">
-                    {s.blurb}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          {/* The tier wall is gone: the packet PDF is the canonical tier
-              list, and the page ends on one clear ask. */}
-          <ClosingCta
-            lines={["Help build the future.", "Become a sponsor today."]}
-            primary={{
-              label: "Contact Us",
-              href: `mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
-                `Sponsorship enquiry — FRC Team ${team.number}`
-              )}`,
-            }}
-            secondary={{
-              label: "Sponsorship Packet",
-              href: sponsorship.packetUrl,
-            }}
+      <section className="program-width program-pad">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <PageHeader
+            compact
+            title="Our sponsors"
+            lead={`${spellCount(sponsors.length)} companies and neighbors support our team.`}
           />
+          <AppLink
+            href="/sponsors#support"
+            className="inline-flex min-h-11 items-center font-bold text-team-text underline decoration-2 underline-offset-4"
+          >
+            How to sponsor us
+          </AppLink>
         </div>
+        <ul className="mt-9 grid gap-x-10 border-t-4 border-team lg:grid-cols-2">
+          {sponsors.map(({ name, logo, blurb }, index) => (
+            <li
+              key={name}
+              className="grid items-center gap-3 border-b py-5 text-center sm:grid-cols-[10rem_1fr] sm:text-left"
+            >
+              {logo && (
+                <img
+                  src={logo.src}
+                  width={logo.width}
+                  height={logo.height}
+                  alt=""
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="mx-auto h-16 w-40 object-contain"
+                />
+              )}
+              <div className={logo ? undefined : "sm:col-span-2"}>
+                <h2 className="eyebrow text-team-text">{name}</h2>
+                <p className="mt-2 text-muted-foreground">{blurb}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
+      <Support />
     </>
   )
 }

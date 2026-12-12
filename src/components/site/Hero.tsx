@@ -1,62 +1,111 @@
-import { ArrowRight } from "lucide-react"
-
-import { Picture } from "@/components/site/Picture"
+import { useState } from "react"
+import { Camera, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { LOGO } from "@/lib/seo"
+import { galleryImages } from "@/data/gallery"
 import { team } from "@/data/site"
-import { AppLink } from "@/components/site/AppLink"
+import { heroSizes } from "@/lib/seo"
+import { AppLink } from "./AppLink"
+import { Jersey } from "./Jersey"
+import { Picture } from "./Picture"
 
-/**
- * Hero — the Warhawks wordmark centred on the canvas with two actions
- * beneath it, nothing else. The earlier orbit of photo tiles crowded
- * the fold; the photos still appear in the sections further down.
- */
+const photos = [
+  {
+    image: team.photo,
+    description: "The Warhawks together with their medals",
+    label: "",
+  },
+  ...[7, 1, 9, 5, 4].flatMap((id) =>
+    galleryImages
+      .filter((image) => image.id === id)
+      .map((image) => ({
+        image,
+        description: image.caption,
+        label: `${image.alt}, ${image.date}`,
+      }))
+  ),
+]
+
+function TeamPhotos() {
+  const [index, setIndex] = useState(0)
+  const { image, description, label } = photos[index]
+  const step = (by: number) =>
+    setIndex((i) => (i + by + photos.length) % photos.length)
+  return (
+    <figure className="team-photos" aria-label="Team gallery">
+      <div className="photo-frame">
+        <Picture
+          src={image.src}
+          srcSet={image.srcSet}
+          avif={image.avif}
+          width={image.width}
+          height={image.height}
+          alt={description}
+          sizes={heroSizes}
+          fetchPriority="high"
+        />
+      </div>
+      <figcaption>
+        <span
+          aria-live="polite"
+          aria-atomic="true"
+          className="flex items-center gap-2 px-3"
+        >
+          {label && <span>{label}</span>}
+          <Camera aria-hidden className="hidden size-5 lg:block" />
+          <span className="shrink-0 tabular-nums">
+            {index + 1} / {photos.length}
+          </span>
+        </span>
+        <Button
+          size="icon"
+          variant="photo"
+          aria-label="Previous photo"
+          onClick={() => step(-1)}
+        >
+          <ChevronLeft />
+        </Button>
+        <Button
+          size="icon"
+          variant="photo"
+          aria-label="Next photo"
+          onClick={() => step(1)}
+        >
+          <ChevronRight />
+        </Button>
+      </figcaption>
+    </figure>
+  )
+}
+
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden border-b">
-      {/* The same backglow the closing CTAs use — one soft pool of the
-          team green behind the wordmark and its two actions. Sits
-          outside .hero-rise so it is not staggered in with the copy. */}
-      <div
-        aria-hidden
-        className="cta-glow pointer-events-none absolute top-1/2 left-1/2 h-72 w-[min(44rem,90%)] -translate-x-1/2 -translate-y-[40%] sm:h-96"
-      />
-      <div className="hero-rise relative mx-auto flex min-h-[26rem] w-full max-w-5xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[34rem] sm:py-20 lg:min-h-[42rem]">
-        {/* The wordmark is the page's h1: its alt text is the accessible name. */}
-        <h1 className="w-full max-w-3xl">
-          <Picture
-            src={LOGO.path}
-            avif={LOGO.avif}
-            sizes={LOGO.sizes}
-            width={LOGO.width}
-            height={LOGO.height}
-            alt={`${team.name}, FRC Team ${team.number}`}
-            fetchPriority="high"
-            className="w-full"
-          />
-        </h1>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-12">
+    <section id="top" className="jersey field">
+      <div className="jersey-copy" id="about">
+        <Jersey />
+        <p>
+          We’re the FIRST Robotics Competition team at {team.school} in{" "}
+          {team.location}.
+        </p>
+        <div className="actions">
           <Button
             size="lg"
-            variant="team"
+            variant="gold"
             nativeButton={false}
-            render={<AppLink href="/#about" />}
+            render={<AppLink href="/team" />}
           >
-            Learn More
-            <ArrowRight data-icon="inline-end" />
+            Meet the team
           </Button>
           <Button
             size="lg"
-            variant="secondary"
+            variant="outline"
             nativeButton={false}
-            render={<AppLink href="/about#operations" />}
+            render={<AppLink href="/#robot" />}
           >
-            Outreach
-            <ArrowRight data-icon="inline-end" />
+            See the robot
           </Button>
         </div>
       </div>
+      <TeamPhotos />
     </section>
   )
 }

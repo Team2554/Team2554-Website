@@ -1,226 +1,52 @@
-# DESIGN.md — Team 2554 Warhawks
+# Game Day | Warhawks 2554
 
-The design system for this site. It governs `src/index.css` and everything in
-`src/components/`. If code and this file disagree, one of them is a bug.
+Design the site like a varsity programme. Lead with the team's jersey, real photos and results. Use an engineering drawing for the robot, not stadium lighting behind the copy.
 
-**Direction:** Monochrome with one green. Near-black, hairline-structured,
-type-led. The team accent carries meaning and nothing else.
+## Rules
 
----
+- Light pages only. Use white for the masthead and sponsor art, mist for results, solid green for team sections and deep green for the footer. Set ink on gold. No glows, drop shadows, decorative gradients or translucent text.
+- All colour literals live in `src/index.css` under `:root`. Use semantic classes, SVG paint variables or `paintColor` for canvas materials. Never use palette utilities. Use rule grey for decoration, not as the only control edge.
+- Square controls, tickets, portraits and surfaces. Only metadata pills take `rounded-full`. Divide with a single rule, a gold seam or a ticket perforation. No stacked cards.
+- Use `<AppLink>` for links, `<Button>` for buttons. Green primary and green outline on white; gold primary and white outline on green. Inside closing actions keep directional arrows. Label icon buttons, expose active state and preserve visible focus. Controls are at least 44px tall.
+- Keep one accessible `h1`. Use `<PageHeader>` on inside pages. Use `<Picture>` with intrinsic dimensions for responsive art. Load below-fold photos lazily. Tint only the home gallery and roster; never recolour sponsor marks.
+- Programme width: 1230px maximum with 5vw gutters. Stack the jersey and photo at 740px, switch the roster to rows and split tickets vertically. Keep navigation and Join usable on phones.
 
-## The rules
+## Type and contrast
 
-1. **Near-black, never black.** `--background` is `oklch(0.145 0 0)` (`#0a0a0a`).
-   Cards sit one step up. No gradient anywhere in the chrome.
-2. **Hairlines are the structure.** 1px white at 8%. Card borders, in-card
-   dividers, section separators.
-   `--card` vs `--background` is **1.06:1** — surfaces have no luminance
-   separation, so a border is not optional on a card. Without it the card
-   does not look flat, it disappears.
-3. **Color is rationed to meaning.** The team green marks identity and
-   action: the primary CTA (`--team` fill) and small labels (`--team-text`:
-   years, group headings, eyebrows, chips, the footer numeral). Real sponsor
-   logos keep their color. Everything else — every border, label, icon tile,
-   pill — is gray. The green is never a large surface fill.
-4. **Cards have no shadow, no gradient, no glow.** Icon tiles are flat dark
-   rounded squares with a plain icon. Never a gradient tile. One sanctioned
-   exception lives outside any card: `.cta-glow`, a near-subliminal radial
-   pool of `--team` behind the hero wordmark and the closing-CTA buttons (18%
-   at the core, gone by 72%). It marks the ask; it appears nowhere else.
-5. **Pills carry metadata** — rounded-full, hairline, 12px.
-6. **Buttons come in a matched pair** — a primary (light, or `team` green for
-   identity actions) and a dark hairline `secondary`, both with a trailing
-   glyph. Never a bare label. See "Buttons" below.
-7. **Two text tiers only.** No third gray.
-8. **Decoration must be content-bearing.** If it doesn't carry information, it
-   is not allowed.
+Self-host Latin WOFF2 via Fontsource. Russo One 400 for mastheads, section titles and roster names. Barlow 500 to 800 for copy, controls and results; preload the regular 400 face. Use tabular Barlow for years. Caveat 700 is exclusive to the six drawing labels. Reserve capitals for jersey artwork and full-size programme headings. Never space out small labels. No text below 12px.
 
-## Tokens (dark only — there is no light theme)
+Measured WCAG ratios from `scripts/check-css.mjs`. Body text needs 4.5:1, large display and UI 3:1. The checked display colours also pass 4.5:1.
 
-`:root` in `src/index.css` is the only place a colour value is written; `@theme`
-maps each token to a Tailwind class (`bg-card`, `text-team-text`, …). The green
-family is one oklch hue (~150), `--green-500` to `--green-800`; components use
-the role tokens, never a step:
+| Role | Ground | Ratio |
+| --- | --- | --- |
+| Ink `--foreground` #151B18 | white `--background` / mist `--card` #EFF3EF / gold `--gold` #FFCB43 | 17.47 / 15.59 / 11.55 |
+| Secondary `--muted-foreground` #456153 | white / mist | 6.80 / 6.07 |
+| Team `--team-text` #155735 | white / mist / paper | 8.58 / 7.66 / 8.50 |
+| White `--team-foreground` | green `--team` / deep `--team-hover` #103F2A / ink scrim / charcoal `--viewport` #333333 | 8.58 / 11.89 / 17.47 / 12.63 |
+| Gold | green / deep / charcoal | 5.67 / 7.85 / 8.35 |
+| Graphite `--graphite` #222D2C | paper `--paper` #FFFEF9 | 14.05 |
+| Focus `--ring` (deep) | white / mist / paper / gold | 11.89 / 10.61 / 11.77 / 7.85 |
+| Input `--input` #65796E | white / mist | 4.65 / 4.15 |
+| Invalid `--destructive` #AB2424 | mist | 6.23 |
 
-| Role | Token | Use |
-|---|---|---|
-| Fill | `--team` (green-700, `#008236`) | Solid CTA fills |
-| Fill hover | `--team-hover` (green-800) | Hover of a `--team` fill |
-| Label on fill | `--team-foreground` | Text on `--team` |
-| Accent text | `--team-text` (green-500) | Every green label |
-| Focus | `--ring` (green-600) | Focus rings, at full strength |
-| Control edge | `--input` | Input and select borders |
-| Scrim | `--scrim` | Under the sheet and photo captions, with an alpha |
+`--border` #C7D1CB is a divider. `--popover` uses white and ink. Use white focus on fields, gold inside the viewport.
 
-`npm run lint` runs `scripts/check-css.mjs`, which prints the WCAG contrast of
-each text and control pair and fails below 4.5:1 (text) or 3:1 (ring, input).
+## Motion and robot sheet
 
-## Type
+Only three home moments: a 280ms results flip on selection, 200ms portrait zoom on hover and 450ms camera changes. The gallery steps manually. Reduced motion disables CSS movement and jumps to each camera. No page-scroll animation or automatic orbit.
 
-One face: **Inter** (variable), self-hosted via `@fontsource-variable/inter`.
-Mono (`--font-mono`, the system monospace stack) is reserved for **tabular
-numerals only** — award years. Never for labels or running text.
-
-**Eyebrows and labels are sentence-case sans.** No `text-transform: uppercase`,
-no letterspacing wider than +0.02em, nothing under 12px.
-
-| Role | Size | Weight | Tracking |
-|---|---|---|---|
-| Masthead and closing ask (`.cta-display text-display`, `PageHeader`) | `clamp(1.75rem, 3.6vw, 2.75rem)` | 600 | −0.032em, lh 1.12, **sentence case**. Closing asks are exactly two lines, one sentence per line, paired with two `size="lg"` buttons (light primary + `secondary`). |
-| Split heading (About, Legacy; `text-section sm:text-section-lg`) | 1.75rem, 2rem from `sm` | 600 | same class |
-| Lead paragraph (`text-lead`) | 17px | 600 | lh snug |
-| Body | 14–16px | 400 | lh 1.6, `--muted-foreground` |
-| Eyebrow / label (`.eyebrow`) | 14px | 500 | sentence case, `--muted-foreground` |
-| Pill / meta | 12px | 500 | sentence case |
-
-Headline: max three lines at any breakpoint, two preferred. Two-tone emphasis
-puts **distinctive** words in white and the generic phrase in
-`--muted-foreground` — never inverted.
-
-## Space & breakpoints
-
-4px base. Container `max-w-6xl` (1152px) with a 24px gutter. Section padding
-80px mobile / 96px from `sm`; closing asks 96px / 160px.
-
-```
-sm  640px   Hero and page mastheads gain height; footer columns pair up
-md  768px   Gallery filters get their desktop type size; hover captions begin
-lg  1024px  Nav shows its links; About splits into two columns
-```
-
-## Building blocks
-
-Generic primitives live in `src/components/ui/` (`Button`, `Input`, `Sheet`).
-Reuse them. Site sections live in `src/components/site/`:
-
-| Component | Job |
-|---|---|
-| `<Reveal>` | One-time fade-up on scroll. Wrap animated sections in it. |
-| `<ClosingCta>` | The two-line ask, backglow and matched button pair every page ends on. |
-| `<AwardRow>` | One line of the award ledger, shared by `/` and `/awards`. |
-| `<SponsorStrip>` | Sponsor logo row in each mark's own color; shared by `/` and `/sponsors`. |
-| `<ImageSlot>` | A framed, lazy-loaded photo with explicit `width`/`height`. |
-| `<Picture>` | The one `<picture>`: AVIF source plus a JPEG/PNG `<img>`. Variants come from `scripts/images.sh`. |
-| `<PageHeader>` | A page masthead: the one `h1` (`cta-display text-display`) and an optional gray lead. |
-| `<AppLink>` | The one link: router for pages, new tab for web links and files, same tab for `mailto:`. |
-| `<Seo>` | Keeps `<head>` in step with the route after client navigation. |
-| `<Hawk>` | The animated hawk on `/join`. Decorative, `aria-hidden`. |
+Keep the graphite double frame, registration marks, segmented controls, projection symbol and assembly title block. `RobotViewer` starts with `public/robot/view-iso.jpg`. Without WebGL the five controls switch between 1620 × 796 JPEGs rendered from the live model on the charcoal viewport, without overlays. Show drag instructions only when the viewer is live. Only import `stage/scene` once the viewport intersects. Keep three.js out of the entry chunk and server rendering. Drag or use focused arrows; preserve vertical touch scrolling. Project named model points during camera changes and resize. Labels sit beside a wide drawing and above/below a narrow one. Resetting a preset after a custom view must work.
 
 ## Pages
 
-Every route is prerendered to static HTML at build time and hydrated by the
-client (`react-router-dom`, `BrowserRouter`). Unknown URLs render
-`NotFoundPage`; the build writes it to `404.html` with `noindex` and no
-canonical, Open Graph or JSON-LD, and Firebase and Vercel serve it with a 404
-status.
+Prerender every route, then hydrate. Home: jersey and six photos, season results, drawing, presidents, sponsors, join and sponsor tickets. Use the board, awards and sponsors data rather than duplicating facts. Credit FIRST separately. Keep applications closed until the team updates the notice.
 
-| Route | Job |
-|---|---|
-| `/` | Hero wordmark and two actions, who we are with the sponsor strip, the five newest awards, the closing ask. |
-| `/about` | Story, history, and one split per subteam. `/about#operations` is the outreach anchor. |
-| `/team` | The executive board and every past president. |
-| `/awards` | The full award ledger. |
-| `/sponsors` | The logo strip, sponsors without a mark, the sponsor ask. |
-| `/press` | Every article, year-grouped, each linked to the real thing. |
-| `/gallery` | Searchable photo grid with year and month filters. |
-| `/join` | Applications notice and the hawk. |
-| `/info` | Every external link and resource. |
+About retains the story, history and subteams including `#operations`. Team retains portraits and past presidents. Awards and Press are ledgers. Sponsors retains its marks, names, contact and packet. Gallery keeps search and date filters. Info indexes resources. Join keeps the notice and hawk. Unknown paths render the noindex 404.
 
-Nav is six plain links plus a primary **Join the team** button in the accent
-green. The footer is the complete index: three link columns, a social icon
-row, and the outlined team number across the bottom. It links nothing back to
-`jpsrobotics2554.org` — this site IS that site.
+## What this branch changes
 
-Layout choices that avoid a named slop pattern: the hero is a wordmark on an
-empty canvas (not a photo orbit); awards, press and legacy are hairline
-ledgers (not badge tiles or image cards); the board is a bare portrait grid
-(not avatar cards); subteams are heading-and-copy splits (not icon cards).
-
-## Radius
-
-One scale, enforced by lint: `rounded-full`, `rounded-xl` (pinned to 16px) and
-`rounded-lg`.
-
-| Token | Value | Used for |
-|---|---|---|
-| `rounded-full` | pill | **Buttons** (every size), pills/chips, dots |
-| `rounded-xl` | 16px | Surfaces: cards, photos, image slots |
-| `rounded-lg` | 12px | Controls and small tiles: inputs, selects, member portraits, row-hover wells |
-
-Nesting: inner radius = outer radius − the gap between them. A photo clipped
-inside a bordered card (`overflow-hidden`) inherits the card's curve, so it needs
-no radius of its own. Never give a nested child the same radius as its parent
-when there is padding between them.
-
-## Buttons
-
-Every button-like element goes through `src/components/ui/button.tsx`. Links
-render through it with `render={<Link />}` / `render={<a />}` and
-`nativeButton={false}`. No hand-rolled pill classes, no `rounded-full px-7`
-overrides, no per-page colour classes.
-
-| Variant | Look | Use |
-|---|---|---|
-| `default` | light fill | Primary action |
-| `team` | `--team` fill, white label | Identity actions (Join, hero primary) |
-| `secondary` | dark fill + hairline | Second half of a pair |
-| `ghost` | text, muted fill on hover | Icon buttons (menu, close) |
-| `link` | underline on hover | Inline text actions |
-
-| Size | Height | Use |
-|---|---|---|
-| `sm` | 32px | Nav |
-| `default` | 40px | In-flow |
-| `lg` | 44px | Page-level CTAs and pairs (touch-target floor) |
-| `icon` / `icon-sm` | 40 / 32px | Icon-only (always `aria-label`) |
-
-All variants are pills. Trailing glyphs are `<Icon data-icon="inline-end" />`
-(dimmed to 60%, optical right padding is handled by the size). Internal
-destination: `ArrowRight`; external or `mailto`/file: `ArrowUpRight`. Press is
-`scale(0.96)`. Plain text links with an arrow (e.g. "See the coverage") are
-not buttons and keep their own muted-text style.
-
-## Motion
-
-One easing, `--ease-site` (`cubic-bezier(0.16, 1, 0.3, 1)`, `ease-site` in
-Tailwind). 150ms for hover/press colour changes, 200ms for the sheet slide and
-nav border, 500ms hero entrance, 600ms scroll reveal. Hover transitions name
-their properties; never `transition: all`. `prefers-reduced-motion` drops the
-entrances and, via a catch-all in `index.css`, collapses every transition so
-hover lifts and image zooms stop moving.
-
-## Images
-
-Photos carry `.img-outline` (1px white at 10%, inset). Every `<img>` has
-explicit `width` and `height` (the file's intrinsic size) so layout never
-shifts. Below-the-fold images are `loading="lazy" decoding="async"`; the nav
-logo, the hero wordmark (`fetchpriority="high"`) and the `/about` and
-`/sponsors` lead images are eager.
-
-The one gradient besides `.cta-glow` is the black scrim under gallery captions:
-a legibility aid over a photo, not chrome.
-
-## Accessibility
-
-- All text tokens clear AA (table above). Never rely on color alone.
-- `:focus-visible` ring on every interactive element.
-- Decoration (`.cta-glow`, the footer numeral, `<Hawk>`) is `aria-hidden`.
-- Touch targets ≥44px.
-- Exactly one `h1` per page (on `/` it is the wordmark image, named by its
-  alt text), section `h2`s, logical heading order.
-- Empty states **hide their section** rather than announce absence.
-
-## The test
-
-Put it beside linear.app or the shadcn/studio blocks it came from. If any section
-could appear unchanged in another AI-generated site, redesign it until it
-couldn't.
-
-## Composition rules
-
-1. **A large decorative numeral needs a reserved empty region.** Placed behind
-   content it collides every time. The footer numeral owns the bottom edge for
-   this reason.
-2. **Two-tone headline: the distinctive word takes white, the generic word takes
-   `--muted-foreground`.** Never inverted.
-3. **Nothing on the site carries a drop shadow.**
+- Replaces dark surfaces, the glow, display/stat band, lit statement and drifting photo with the light varsity programme. Replaces the footer numeral with programme credit, social links and the site index.
+- Replaces Inter and Big Shoulders with the three roles above, moves the wordmark to navigation and preloads the team photograph on home.
+- Restricts radii to metadata pills, removes the hawk paint exemption, checks SVG and canvas token references, expands contrast checks and requires a Barlow regular preload.
+- Moves the 3D scene into the drawing, removes first-visit and scroll effects, and replaces section reveals with explicit interactions.
+- Raises the largest inlined HTML limit from 16 to 17 KB gzip for the jersey paths, drawing and programme. Keeps initial JS 107, total JS 252, CSS 10 KB gzip and individual images 270 KB raw.
