@@ -270,6 +270,14 @@ over(
   heaviest.htmlFile,
   "trim the page markup or the inlined CSS, or raise budgets.htmlGzipKB deliberately"
 )
+// Large AVIFs are stored as a grid of 4:2:0 tiles, which needs even dimensions.
+// Each "ispe" box holds a width and height after its 4-byte version/flags.
+const hasInvalidGrid = (buf) => {
+  if (!buf.includes("infe") || !buf.includes("grid")) return false
+  for (let i = buf.indexOf("ispe"); i !== -1; i = buf.indexOf("ispe", i + 4))
+    if ((buf.readUInt32BE(i + 8) | buf.readUInt32BE(i + 12)) & 1) return true
+  return false
+}
 let maxImg = { size: 0, file: "-" }
 for (const f of all.filter((f) => /\.(jpe?g|png|webp|avif|svg)$/i.test(f))) {
   const size = statSync(f).size
@@ -279,6 +287,12 @@ for (const f of all.filter((f) => /\.(jpe?g|png|webp|avif|svg)$/i.test(f))) {
       f,
       `${(size / 1024).toFixed(0)} KB exceeds ${budgets.imageRawKB} KB`,
       "resize or recompress the image"
+    )
+  if (f.endsWith(".avif") && hasInvalidGrid(readFileSync(f)))
+    fail(
+      f,
+      "tiled AVIF with an odd width or height, which browsers render blank",
+      "resize it to an even width and height in scripts/images.sh"
     )
 }
 

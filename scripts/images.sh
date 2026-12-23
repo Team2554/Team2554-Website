@@ -23,4 +23,5 @@ done
 for f in exec_images/*.jpg; do avif "$f" 45 "${f%.jpg}.avif"; done
 
 resize wordmark-1509.png 800 wordmark-800.avif -s format avif -s formatOptions 70
-avif wordmark-1509.png 70 wordmark-1509.avif
+# 1484 gives an even 1484x230: sips tiles AVIFs this wide, and a tiled AVIF with an odd side renders blank
+resize wordmark-1509.png 1484 wordmark-1484.avif -s format avif -s formatOptions 70
