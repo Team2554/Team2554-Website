@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs && node scripts/check-dist.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs && npm run test:prerender && node scripts/check-dist.mjs",
     "lint": "eslint . --max-warnings 0 && knip && node scripts/check-config.mjs && node scripts/check-css.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs}\"",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "vitest run src",
+    "test:prerender": "vitest run scripts/prerender-smoke.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -41,7 +42,8 @@
     "prettier-plugin-tailwindcss": "^0.8.0",
     "typescript": "~6",
     "typescript-eslint": "^8",
-    "vite": "^8"
+    "vite": "^8",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"
