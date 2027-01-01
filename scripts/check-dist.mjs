@@ -215,9 +215,7 @@ else {
 
 // Budgets
 const gz = (f) => gzipSync(readFileSync(f), { level: 9 }).length
-const assets = all.filter((f) =>
-  f.startsWith(join(dist, "assets") + sep)
-)
+const assets = all.filter((f) => f.startsWith(join(dist, "assets") + sep))
 const sum = (ext) =>
   assets.filter((f) => f.endsWith(ext)).reduce((n, f) => n + gz(f), 0)
 const js = sum(".js")
