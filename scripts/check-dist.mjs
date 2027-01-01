@@ -1,6 +1,6 @@
 // Deterministic checks over the built site (dist/). Run after `npm run build`.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs"
-import { join, relative } from "node:path"
+import { join, relative, sep } from "node:path"
 import { gzipSync } from "node:zlib"
 
 const budgets = {
@@ -29,7 +29,7 @@ const htmlFiles = all.filter(
   (f) => f.endsWith(".html") && !existsSync(f.replace(/\.html$/, "/index.html"))
 )
 const pageKey = (f) => {
-  const r = relative(dist, f)
+  const r = relative(dist, f).split(sep).join("/")
   return r === "index.html" ? "" : r.replace(/(\/index)?\.html$/, "")
 }
 const html = new Map(htmlFiles.map((f) => [f, readFileSync(f, "utf8")]))
@@ -215,7 +215,7 @@ else {
 
 // Budgets
 const gz = (f) => gzipSync(readFileSync(f), { level: 9 }).length
-const assets = all.filter((f) => f.startsWith(join(dist, "assets") + "/"))
+const assets = all.filter((f) => f.startsWith(join(dist, "assets") + sep))
 const sum = (ext) =>
   assets.filter((f) => f.endsWith(ext)).reduce((n, f) => n + gz(f), 0)
 const js = sum(".js")

@@ -1,5 +1,4 @@
-import assert from "node:assert/strict"
-import { test } from "node:test"
+import { describe, expect, it } from "vitest"
 
 import { galleryImages, type GalleryImage } from "../data/gallery.ts"
 import { filterGallery } from "./gallery-filter.ts"
@@ -21,44 +20,52 @@ const photo = (over: Partial<GalleryImage>): GalleryImage => ({
   ...over,
 })
 
-await test("all filters off returns every image", () => {
-  assert.deepEqual(filterGallery(galleryImages, all), galleryImages)
-})
-
-await test("year keeps only that year", () => {
-  const result = filterGallery(galleryImages, { ...all, year: 2024 })
-  assert.ok(result.length > 0 && result.length < galleryImages.length)
-  assert.ok(result.every((i) => i.year === 2024))
-})
-
-await test("year plus month narrows further", () => {
-  const result = filterGallery(galleryImages, { ...all, year: 2025, month: 2 })
-  assert.ok(result.length > 0)
-  assert.ok(result.every((i) => i.year === 2025 && i.month === 2))
-  // Month alone must not leak other years.
-  const marchOnly = filterGallery(galleryImages, {
-    ...all,
-    year: 2025,
-    month: 3,
+describe("filterGallery", () => {
+  it("returns every image when all filters are off", () => {
+    expect(filterGallery(galleryImages, all)).toEqual(galleryImages)
   })
-  assert.deepEqual(marchOnly, [])
-})
 
-await test("query is case-insensitive over alt, caption and category", () => {
-  const images = [
-    photo({ id: 1, alt: "Robot Reveal" }),
-    photo({ id: 2, caption: "Driving the ROBOT" }),
-    photo({ id: 3, category: "Robotics" }),
-    photo({ id: 4, alt: "Pit crew" }),
-  ]
-  const ids = filterGallery(images, { ...all, query: "rObOt" }).map((i) => i.id)
-  assert.deepEqual(ids, [1, 2, 3])
-})
+  it("keeps only the selected year", () => {
+    const result = filterGallery(galleryImages, { ...all, year: 2024 })
+    expect(result.length).toBeGreaterThan(0)
+    expect(result.length).toBeLessThan(galleryImages.length)
+    expect(result.every((i) => i.year === 2024)).toBe(true)
+  })
 
-await test("no match returns an empty array", () => {
-  assert.deepEqual(
-    filterGallery(galleryImages, { ...all, query: "zzzz-nope" }),
-    []
-  )
-  assert.deepEqual(filterGallery(galleryImages, { ...all, year: 1999 }), [])
+  it("narrows by month within the selected year", () => {
+    const result = filterGallery(galleryImages, {
+      ...all,
+      year: 2025,
+      month: 2,
+    })
+    expect(result.length).toBeGreaterThan(0)
+    expect(result.every((i) => i.year === 2025 && i.month === 2)).toBe(true)
+    // Month alone must not leak other years.
+    const marchOnly = filterGallery(galleryImages, {
+      ...all,
+      year: 2025,
+      month: 3,
+    })
+    expect(marchOnly).toEqual([])
+  })
+
+  it("searches alt, caption, and category case-insensitively", () => {
+    const images = [
+      photo({ id: 1, alt: "Robot Reveal" }),
+      photo({ id: 2, caption: "Driving the ROBOT" }),
+      photo({ id: 3, category: "Robotics" }),
+      photo({ id: 4, alt: "Pit crew" }),
+    ]
+    const ids = filterGallery(images, { ...all, query: "rObOt" }).map(
+      (i) => i.id
+    )
+    expect(ids).toEqual([1, 2, 3])
+  })
+
+  it("returns no images when there is no match", () => {
+    expect(
+      filterGallery(galleryImages, { ...all, query: "zzzz-nope" })
+    ).toEqual([])
+    expect(filterGallery(galleryImages, { ...all, year: 1999 })).toEqual([])
+  })
 })

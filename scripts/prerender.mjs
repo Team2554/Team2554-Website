@@ -192,7 +192,7 @@ const sections = {
 
 async function spliceSection(file, heading, lines) {
   const full = path.join(dist, file)
-  const all = (await readFile(full, "utf8")).split("\n")
+  const all = (await readFile(full, "utf8")).split(/\r?\n/)
   const start = all.findIndex((l) => l === `## ${heading}`)
   if (start === -1) throw new Error(`no "## ${heading}" section in ${file}`)
   let end = all.findIndex((l, i) => i > start && l.startsWith("## "))

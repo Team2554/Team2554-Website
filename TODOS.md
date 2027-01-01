@@ -8,9 +8,9 @@ prerender checks (`scripts/check-dist.mjs`) are done.
 **What:** Testing Library tests for `<Reveal>` observer cleanup and the mobile
 menu closing on navigation.
 
-**Why:** `npm test` covers the gallery filter and `check-dist` covers each built
-page, but neither runs a component in a browser-like DOM. Both behaviours were
-checked by hand.
+**Why:** Vitest now covers gallery filtering and server-rendered routes, and the
+build smoke-tests prerendered pages while `check-dist` checks links. These
+interactive behaviors still need a browser-like DOM; both were checked by hand.
 
 **Depends on:** a DOM test environment (jsdom or happy-dom) as a devDependency.
 
